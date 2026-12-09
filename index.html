@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motorleads 2026 · Retrospectiva</title>
+<meta name="description" content="A retrospectiva Motorleads 2026: o nosso ano em poucos cliques.">
+<meta property="og:title" content="Motorleads 2026">
+<meta property="og:description" content="O nosso ano em poucos cliques.">
+<meta property="og:type" content="website">
+<!-- Pré-visualização do link (1200 x 630 px). Trocar pelo endereço absoluto da imagem final. -->
+<meta property="og:image" content="https://retrospectiva.motorleads.co/og-motorleads-2026.png">
+<meta name="theme-color" content="#071D2B">
+<link rel="icon" type="image/png" href="assets/img/6a10e9e588.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>
+  // Define o layout antes de pintar: "wide" = palco 16:9 (desktop), "tall" = história em pé (celular/tablet)
+  (function () {
+    function setMode() {
+      var w = innerWidth, h = innerHeight, c = document.documentElement.classList;
+      var wide = w >= 900 && h >= 520 && w > h * 1.2;
+      c.toggle('wide', wide); c.toggle('tall', !wide); c.toggle('tablet', !wide && w >= 768);
+    }
+    setMode(); window.__setMode = setMode;
+  })();
+</script>
+<style>
+:root{
+  --red:#FF0000; --navy:#071D2B; --gray:#D7D7D5; --white:#FFFFFF;
+  /* Logotipos oficiais Motorleads (pasta Motorleads-Logotipos-RGB) */
+  --logo-escuro:url(assets/img/86364f5faa.png);
+  --logo-branco:url(assets/img/d6cd22162a.png);
+  --logo-claro:url(assets/img/237b1f7054.png);
+
+  --ease:cubic-bezier(.2,.8,.2,1);          /* desacelera no fim, como um carro freando suave */
+  --ease-car:cubic-bezier(.15,.85,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--navy);color:#fff;overflow:hidden;-webkit-font-smoothing:antialiased;transition:background-color .35s ease}
+button{font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Palco ---------- */
+.app{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:relative;overflow:hidden;container-type:size;background:var(--bg);color:var(--fg);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y pinch-zoom}
+html.tall .stage{width:100vw;height:100vh;height:100dvh}
+html.tall.tablet .stage{width:min(100vw, calc(100dvh * 9 / 16));border-radius:0}
+html.wide{--w:min(1280px, calc(100vw - 168px), calc((100dvh - 56px) * 16 / 9))}
+html.wide .stage{width:var(--w);height:calc(var(--w) * 9 / 16);border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.22)}
+
+[data-theme=dark]{--logo-img:var(--logo-escuro);--bg:var(--navy);--fg:#fff;--muted:rgba(255,255,255,.68);--faint:rgba(255,255,255,.16);--accent:var(--red);--logo-mark:var(--red);--logo-text:#fff}
+[data-theme=red]{--logo-img:var(--logo-branco);--bg:var(--red);--fg:#fff;--muted:rgba(255,255,255,.88);--faint:rgba(255,255,255,.32);--accent:var(--navy);--logo-mark:#fff;--logo-text:#fff}
+[data-theme=gray]{--logo-img:var(--logo-claro);--bg:var(--gray);--fg:var(--navy);--muted:rgba(7,29,43,.72);--faint:rgba(7,29,43,.18);--accent:var(--red);--logo-mark:var(--red);--logo-text:var(--navy)}
+[data-theme=white]{--logo-img:var(--logo-claro);--bg:#fff;--fg:var(--navy);--muted:rgba(7,29,43,.68);--faint:rgba(7,29,43,.14);--accent:var(--red);--logo-mark:var(--red);--logo-text:var(--navy)}
+
+/* Escala tipográfica: desktop 120-160 px no número; celular 64-88 px */
+html.wide .stage{--pt:14cqh;--px:7.5cqw;--pb:11cqh;--num:11.5cqw;--title:3.6cqw;--text:max(14px,1.5cqw);--small:max(11px,1.02cqw);--label:max(10px,.86cqw);--gap:2.4cqh}
+html.tall .stage{--pt:calc(86px + env(safe-area-inset-top));--px:clamp(22px,6.4cqw,44px);--pb:calc(72px + env(safe-area-inset-bottom));--num:min(22cqw,11cqh);--title:min(7.6cqw,4.2cqh);--text:max(14px,min(4.4cqw,2.45cqh));--small:max(11px,min(3.3cqw,1.8cqh));--label:max(10px,min(2.8cqw,1.55cqh));--gap:min(2.2cqh,18px)}
+
+/* ---------- Barra de progresso, topo e rodapé ---------- */
+.progress{position:absolute;z-index:30;left:var(--px);right:var(--px);top:calc(12px + env(safe-area-inset-top));display:flex;gap:4px}
+html.wide .progress{top:3.4cqh}
+.progress i{flex:1;height:3px;border-radius:3px;background:var(--faint);overflow:hidden}
+.progress b{display:block;height:100%;width:0;background:var(--fg)}
+.topbar{position:absolute;z-index:30;left:var(--px);right:calc(var(--px) - 10px);top:calc(24px + env(safe-area-inset-top));height:48px;display:flex;align-items:center;justify-content:space-between}
+html.wide .topbar{top:5.4cqh}
+.logo{display:inline-block;font-size:15px;height:1.45em;aspect-ratio:9805/1490;background:var(--logo-img) left center/contain no-repeat;flex:none}
+html.wide .topbar .logo{font-size:max(14px,1.3cqw)}
+.tools{display:flex;gap:2px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--fg);cursor:pointer;opacity:.8;transition:opacity .2s, background .2s}
+.icon-btn:hover{opacity:1;background:var(--faint)}
+.icon-btn:focus-visible,.btn:focus-visible,.nav-arrow:focus-visible,.links button:focus-visible,.links a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stage .i-play{display:none}.stage.user-paused .i-play{display:block}.stage.user-paused .i-pause{display:none}
+
+.hud{position:absolute;z-index:30;right:calc(var(--px) - 10px);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--fg);font-size:13px;font-weight:700;letter-spacing:.06em}
+html.wide .hud{bottom:2.6cqh;font-size:max(13px,1.1cqw)}
+.gearhud{display:grid;grid-template-columns:repeat(3,auto);gap:4px}
+.gearhud b{width:20px;height:20px;border:1.5px solid color-mix(in srgb,var(--fg) 40%,transparent);border-radius:4px;font-size:11px;line-height:17px;text-align:center;font-weight:700;color:color-mix(in srgb,var(--fg) 75%,transparent);transition:border-color .2s,color .2s}
+.gearhud b.on{background:var(--red);border-color:var(--red)!important;color:#fff!important}
+.stage[data-theme=red] .gearhud b.on{background:#fff;color:var(--red)!important}
+.gearhud b.on{border-color:var(--red);color:var(--red)}
+.stage[data-theme=red] .gearhud b.on{border-color:#fff;color:#fff}
+.gearhud.shift{animation:jolt 320ms ease-out}
+.foot{position:absolute;z-index:3;left:var(--px);right:var(--px);bottom:calc(18px + env(safe-area-inset-bottom));font-size:11.5px;line-height:1.4;color:color-mix(in srgb,var(--fg) 78%,transparent);font-weight:400}
+html.wide .foot{bottom:3.6cqh;font-size:max(12px,.95cqw);right:var(--px)}
+
+.nav-arrow{position:fixed;z-index:40;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;display:none;place-items:center;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;transition:background .2s, transform .2s, opacity .2s}
+.nav-arrow:hover{background:rgba(255,255,255,.26);transform:scale(1.06)}
+.nav-arrow[disabled]{opacity:.25;cursor:default;transform:none}
+.nav-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html.wide .nav-arrow{display:grid}
+.nav-arrow.prev{left:calc(50vw - var(--w) / 2 - 68px)}
+.nav-arrow.next{right:calc(50vw - var(--w) / 2 - 68px)}
+body.light .nav-arrow{background:rgba(7,29,43,.1);color:var(--navy)}
+body.light .nav-arrow:hover{background:rgba(7,29,43,.2)}
+
+.toast{position:absolute;z-index:60;left:50%;bottom:76px;transform:translate(-50%,10px);background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.2);padding:10px 16px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Telas ---------- */
+.slide{position:absolute;inset:0;padding:var(--pt) var(--px) var(--pb);visibility:hidden;background:var(--bg);color:var(--fg);z-index:1}
+.slide.is-active{visibility:visible;z-index:3}
+.slide.is-leaving{visibility:visible;z-index:2}
+.layout{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:var(--gap)}
+html.wide .layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:5cqw}
+.txt,.vis{display:flex;flex-direction:column;gap:var(--gap);min-width:0;position:relative}
+html.wide .only-tall,html.tall .only-wide{display:none!important}
+
+.kicker{font-size:var(--label);font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.title{font-size:var(--title);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.title-xl{font-size:calc(var(--title) * 1.35);font-weight:700;line-height:1.05;letter-spacing:-.015em}
+.text{font-size:var(--text);line-height:1.5;color:var(--muted);font-weight:400;max-width:30em}
+.text b{color:var(--fg);font-weight:600}
+.small{font-size:var(--small);line-height:1.45;color:var(--muted)}
+.red{color:var(--red)}
+.emote{display:inline-block;font-size:max(22px,calc(var(--num) / 5));line-height:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:0 1.6em;border-radius:6px;border:0;cursor:pointer;text-decoration:none;font-weight:600;font-size:var(--text);line-height:1;transition:transform .2s var(--ease), box-shadow .2s, background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{box-shadow:0 10px 30px rgba(255,0,0,.35)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-dark{background:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 .9em;border-radius:4px;font-size:var(--small);font-weight:700;letter-spacing:.02em}
+.chip-light{background:#fff;color:var(--navy)}
+.chip-dark{background:var(--navy);color:#fff}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:0 1.1em;border:1.5px solid var(--faint);border-radius:999px;font-size:var(--small);font-weight:600}
+
+/* Animações genéricas: só rodam na tela ativa */
+.is-active .a-up{animation:up 420ms var(--ease) var(--d,0ms) both}
+.is-active .a-fade{animation:fade 450ms ease var(--d,0ms) both}
+.is-active .a-car{animation:car 480ms var(--ease-car) var(--d,0ms) both}
+.is-active .emote{animation:pop 220ms cubic-bezier(.3,1.6,.5,1) var(--d,0ms) both, bob 2.6s ease-in-out calc(var(--d,0ms) + 220ms) infinite alternate}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes car{from{opacity:0;transform:translateX(80px) skewX(-10deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes bob{to{transform:translateY(-6px)}}
+@keyframes jolt{0%{transform:none}30%{transform:translateX(12px)}62%{transform:translateX(-4px)}100%{transform:none}}
+
+/* Faixas de velocidade (fundo) */
+.speedlines{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.speedlines i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,0,0,.55),transparent);transform:rotate(-7deg)}
+[data-theme=red] .speedlines i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+.is-active .speedlines i{animation:drift 5.5s linear var(--t) infinite}
+@keyframes drift{0%{opacity:0;translate:40% 0}20%{opacity:1}80%{opacity:1}100%{opacity:0;translate:-60% 0}}
+html.tall .speedlines i:nth-child(n+4){display:none}
+
+/* Grafismo (faixas inclinadas da marca) */
+.graf{position:absolute;z-index:1;pointer-events:none}
+.graf svg{width:100%;height:100%;display:block;overflow:visible}
+.graf polygon{transform-box:fill-box}
+.is-active .graf polygon{animation:gIn 650ms var(--ease) calc(var(--k) * 35ms + var(--gd,0ms)) both}
+@keyframes gIn{from{opacity:0;transform:translate(50px,-120px)}}
+
+/* Transição: faixas de velocidade cruzam a tela */
+.warp{position:absolute;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.warp i{position:absolute;top:-15%;height:130%;left:0;width:var(--wd);background:var(--c);opacity:0}
+.stage.warping .warp i{animation:warp 380ms cubic-bezier(.55,0,.45,1) var(--dl) both}
+.stage.warping.back .warp i{animation-name:warpBack}
+@keyframes warp{0%{opacity:1;transform:translateX(115cqw) skewX(20deg)}100%{opacity:1;transform:translateX(-45cqw) skewX(20deg)}}
+@keyframes warpBack{0%{opacity:1;transform:translateX(-45cqw) skewX(20deg)}100%{opacity:1;transform:translateX(115cqw) skewX(20deg)}}
+
+/* ---------- 01 Capa ---------- */
+.s-cover .layout{display:flex}
+.s-cover .txt{height:100%;justify-content:center;gap:var(--gap);align-items:flex-start;max-width:58%}
+.cover-main,.cover-cta{display:flex;flex-direction:column;gap:var(--gap);align-items:flex-start}
+.lights{display:flex;gap:.55em;font-size:max(16px,2.1cqw);margin-bottom:.4em}
+.lights i{width:1em;height:1em;border-radius:50%;background:rgba(255,255,255,.13)}
+.lights i:nth-child(1){--la:l0}.lights i:nth-child(2){--la:l1}.lights i:nth-child(3){--la:l2}.lights i:nth-child(4){--la:l3}.lights i:nth-child(5){--la:l4}
+.is-active .lights i{animation:var(--la) 4s linear infinite}
+@keyframes l0{0%,4.9%{background:rgba(255,255,255,.13);box-shadow:none}5%,44.8%{background:var(--red);box-shadow:0 0 .7em .12em rgba(255,0,0,.75)}45%,100%{background:rgba(255,255,255,.13);box-shadow:none}}
+@keyframes l1{0%,9.9%{background:rgba(255,255,255,.13);box-shadow:none}10%,44.8%{background:var(--red);box-shadow:0 0 .7em .12em rgba(255,0,0,.75)}45%,100%{background:rgba(255,255,255,.13);box-shadow:none}}
+@keyframes l2{0%,14.9%{background:rgba(255,255,255,.13);box-shadow:none}15%,44.8%{background:var(--red);box-shadow:0 0 .7em .12em rgba(255,0,0,.75)}45%,100%{background:rgba(255,255,255,.13);box-shadow:none}}
+@keyframes l3{0%,19.9%{background:rgba(255,255,255,.13);box-shadow:none}20%,44.8%{background:var(--red);box-shadow:0 0 .7em .12em rgba(255,0,0,.75)}45%,100%{background:rgba(255,255,255,.13);box-shadow:none}}
+@keyframes l4{0%,24.9%{background:rgba(255,255,255,.13);box-shadow:none}25%,44.8%{background:#00D84A;box-shadow:0 0 .8em .16em rgba(0,216,74,.8)}45%,100%{background:rgba(255,255,255,.13);box-shadow:none}}
+
+@keyframes lightOn{to{background:var(--red);box-shadow:0 0 .7em .12em rgba(255,0,0,.75)}}
+@keyframes lightOff{to{background:rgba(255,255,255,.13);box-shadow:none}}
+.cover-title{font-weight:700;line-height:.95}
+.cover-title span{display:block;font-size:calc(var(--title) * 1.4);letter-spacing:-.01em}
+.cover-title em{display:block;font-style:normal;color:var(--red);font-size:calc(var(--num) * 1.1);letter-spacing:-.03em}
+.s-cover .lead{font-size:calc(var(--text) * 1.1);color:var(--muted);font-weight:300}
+.btn-start{box-shadow:0 0 0 0 rgba(255,0,0,.6)}
+.is-active .btn-start{animation:up 420ms var(--ease) 1350ms both, ring 700ms ease-out 1650ms 1}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,0,0,.65)}100%{box-shadow:0 0 0 18px rgba(255,0,0,0)}}
+.hint{font-size:var(--small);color:var(--muted)}
+.s-cover .graf{right:-3%;bottom:-4%;width:50%;height:82%}
+html.tall .s-cover .txt{max-width:none;width:100%}
+html.tall .cover-main{margin-top:auto}
+html.tall .cover-cta{margin-top:auto;width:100%;position:relative;z-index:3}
+html.tall .btn-start{width:60%;box-shadow:0 0 0 5px var(--navy)}
+html.tall .s-cover .lights{font-size:min(6.6cqw,3.6cqh)}
+html.tall .s-cover .graf{width:52%;height:32%;right:-12%;bottom:15%;opacity:.95}
+
+/* ---------- 02 Frase ---------- */
+.frase{font-size:calc(var(--title) * 1.22);font-weight:700;line-height:1.16;letter-spacing:-.01em}
+.frase .w{display:inline-block}
+.is-active .frase .w{animation:wordIn 240ms var(--ease) var(--d) both}
+@keyframes wordIn{from{opacity:0;transform:translateY(.3em)}}
+.keywords{display:flex;flex-direction:column;gap:1.3em;font-size:max(14px,2.15cqw);font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+html.wide .s-frase .vis{padding-left:4.5cqw;border-left:1px solid var(--faint)}
+html.wide .s-frase .layout{grid-template-columns:1.25fr .75fr}
+html.tall .keywords{font-size:var(--text);gap:.75em;margin-top:1em}
+
+/* ---------- Odômetro ---------- */
+.odo{display:inline-flex;gap:.07em;font-size:var(--num);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.odo .d{position:relative;display:inline-block;height:1.12em;width:.66em;overflow:hidden}
+.odo .strip{display:flex;flex-direction:column}
+.odo .strip span{height:1.12em;display:flex;align-items:center;justify-content:center}
+.odo.boxes .d{width:.8em;background:var(--navy);color:#fff;border-radius:.06em}
+.odo.plain{color:var(--red)}
+
+/* ---------- 03 Blogs ---------- */
+.num-row{display:flex;align-items:flex-start;gap:.5em}
+.s-blogs .cap{font-size:var(--title);font-weight:700;line-height:1.15;max-width:15em}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:3.2cqw;height:50cqh;position:relative}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.4cqh;height:100%;width:13cqw}
+.bar i{display:block;width:100%;height:var(--h);transform-origin:bottom}
+.bar.pt i{background:#fff}.bar.es i{background:var(--navy)}
+.bar small{font-size:var(--small);font-weight:700;letter-spacing:.06em}
+.is-active .bar i{animation:grow 750ms var(--ease) var(--d) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.s-blogs .vis .emote{position:absolute;top:-4cqh;right:0}
+html.tall .s-blogs .emote{margin-top:.2em}
+
+/* ---------- 04 Velocímetro ---------- */
+.money{font-size:calc(var(--num) * .64);font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.leads{font-size:var(--text);font-weight:600}
+.gauge{width:100%;height:auto;display:block;overflow:visible}
+.g-track{fill:none;stroke:rgba(215,215,213,.22);stroke-width:14;stroke-linecap:round}
+.g-prog{fill:none;stroke:var(--red);stroke-width:14;stroke-linecap:round}
+.g-zone{fill:none;stroke:var(--red);stroke-width:4;opacity:.22;transition:opacity .25s, filter .25s}
+.g-zone.lit{opacity:1;filter:drop-shadow(0 0 6px rgba(255,0,0,.95))}
+.tick{stroke:rgba(255,255,255,.32);stroke-width:3;stroke-linecap:round;transition:stroke .12s}
+.tick.lit{stroke:var(--red)}
+.g-needle line{stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.s-perf .vis .emote{position:absolute;top:0;right:0}
+html.wide .s-perf .layout{grid-template-columns:1.05fr .95fr}
+html.wide .s-perf .gauge{max-height:60cqh}
+html.tall .s-perf .vis{order:-1;width:100%;max-width:440px;align-self:center}
+html.tall .s-perf .txt{align-items:center;text-align:center;gap:calc(var(--gap) * .6)}
+html.tall .s-perf .money{font-size:min(12.5cqw,6.6cqh)}
+
+/* ---------- 05 MotorCore ---------- */
+.beam{position:absolute;z-index:1;left:0;top:16%;width:78%;height:68%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.26) 28%,rgba(255,255,255,.07) 80%,rgba(255,255,255,0));
+  clip-path:polygon(0 43%,100% 0,100% 100%,0 57%)}
+.is-active .beam{animation:beam 1100ms var(--ease) 150ms both}
+@keyframes beam{0%{opacity:0;transform:translateX(-70%)}25%{opacity:1}100%{opacity:.5;transform:translateX(12%)}}
+.mc-title{font-size:calc(var(--num) * .64);font-weight:700;line-height:1;letter-spacing:-.025em}
+.is-active .mc-title{animation:reveal 700ms var(--ease) 200ms both}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0);text-shadow:0 0 30px rgba(255,255,255,.8)}to{clip-path:inset(0 -10% 0 0)}}
+.agents{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.agent{border:1.5px solid var(--faint);border-top:3px solid var(--faint);padding:2cqh 1.4cqw;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.025)}
+.agent b{font-size:var(--text);font-weight:700}
+.agent span{font-size:var(--small);color:var(--muted)}
+.is-active .agent{animation:panelLight 520ms ease-out var(--d) both}
+@keyframes panelLight{0%{opacity:.25}45%{box-shadow:0 0 26px rgba(255,0,0,.5);border-top-color:var(--red)}100%{opacity:1;border-color:rgba(255,255,255,.32);border-top-color:var(--red)}}
+.agents .more{grid-column:1/-1;margin-top:.4em}
+.s-mc .vis .emote{position:absolute;top:calc(-1 * max(30px,4.5cqw));right:0}
+.s-mc .graf,.s-events .graf,.s-thanks .graf{right:-3%;bottom:17%;width:9%;height:36%}
+html.wide .s-mc .layout{grid-template-columns:1.1fr .9fr}
+html.tall .s-mc .mc-title{font-size:min(15cqw,8.5cqh)}
+html.tall .agents{display:flex;flex-wrap:wrap;gap:8px}
+html.tall .agent{flex-direction:row;align-items:baseline;gap:6px;border-radius:999px;border-width:1.5px;padding:7px 14px}
+html.tall .agent b{font-size:var(--small)}
+html.tall .is-active .agent{animation-name:pillLight}
+@keyframes pillLight{0%{opacity:.25}45%{box-shadow:0 0 18px rgba(255,0,0,.55)}100%{opacity:1;border-color:var(--red)}}
+html.tall .s-mc .vis .emote{position:static;order:-1;align-self:flex-end}
+html.tall .s-mc .graf{width:18%;height:20%;right:-8%;bottom:13%}
+
+/* ---------- 06 MMS ---------- */
+.mms-title{font-size:calc(var(--num) * .74);font-weight:700;line-height:1;letter-spacing:-.025em}
+.mms-title em{font-style:normal;color:var(--red)}
+.dots{display:flex;gap:.5em;font-size:max(12px,1.15cqw)}
+.dots i{width:1em;height:1em;border-radius:50%;background:rgba(7,29,43,.2)}
+.is-active .dots i{animation:dotOn 140ms ease-out calc(var(--i) * 120ms) forwards}
+@keyframes dotOn{to{background:var(--red);box-shadow:0 0 .7em rgba(255,0,0,.55)}}
+.sectors{font-size:var(--small);color:var(--muted);letter-spacing:.02em}
+.panel{position:relative;background:#fff;border:1.5px solid var(--navy);border-radius:8px;padding:2.6cqh 1.6cqw 2.2cqh;display:flex;flex-direction:column;gap:2.2cqh}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
+.kpis div{border:1px solid rgba(7,29,43,.22);padding:1.4cqh .9cqw;display:flex;flex-direction:column;gap:1cqh}
+.sk{display:block;height:1.7cqh;width:62%;background:var(--navy);border-radius:2px}
+.kpis small{font-size:var(--small);color:var(--muted);font-weight:600}
+.pbars{display:flex;align-items:flex-end;gap:1.1cqw;height:24cqh;border-bottom:1.5px solid var(--navy)}
+.pbars i{flex:1;height:var(--h);background:var(--navy);transform-origin:bottom}
+.pbars i.hot{background:var(--red)}
+.is-active .pbars i{animation:grow 650ms var(--ease) var(--d) both}
+.panel .tag{position:absolute;bottom:calc(100% + 8px);left:0;font-size:max(9.5px,.75cqw);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.s-mms .panel .emote{position:absolute;top:calc(-1 * max(34px,4.6cqw));right:0}
+html.tall .s-mms .kpis{display:none}
+html.tall .s-mms .pbars{height:15cqh}
+html.tall .s-mms .panel{padding:14px;margin-top:22px}
+html.tall .s-mms .mms-title{font-size:min(17cqw,8.5cqh)}
+
+/* ---------- 07 Site novo ---------- */
+.browser{border:2px solid var(--navy);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 22px 50px rgba(7,29,43,.12)}
+.bbar{height:3.6cqh;min-height:18px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--gray)}
+.bbar i{width:8px;height:8px;border-radius:50%;background:#fff}
+.bbar span{margin-left:8px;height:55%;flex:1;max-width:55%;border-radius:4px;background:#fff;font-size:max(9px,.75cqw);color:var(--muted);display:flex;align-items:center;padding:0 8px}
+.bbody{padding:2.2cqh;display:flex;flex-direction:column;gap:1.6cqh}
+.b-nav{height:2.8cqh;width:32%;background:var(--navy)}
+.b-hero{height:16cqh;background:var(--red)}
+.b-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqh}
+.b-cards i{height:12cqh;background:var(--gray)}
+.is-active .drop{animation:drop 560ms cubic-bezier(.3,1.35,.5,1) var(--d) both}
+@keyframes drop{from{opacity:0;transform:translateY(-34px)}}
+.langs{font-size:var(--small);font-weight:700;letter-spacing:.24em}
+.s-site .vis .emote{position:absolute;top:calc(-1 * max(30px,4.2cqw));right:0}
+.s-site .btn{align-self:flex-start}
+html.tall .s-site .b-hero{height:8cqh}
+html.tall .s-site .b-cards i{height:6cqh}
+html.tall .s-site .bbody{padding:10px;gap:8px}
+html.tall .s-site .vis .emote{top:-34px}
+
+/* ---------- 08 Flora ---------- */
+.redbar{position:absolute;z-index:3;left:0;right:0;top:0;height:5px;background:var(--red);transform-origin:left}
+.is-active .redbar{animation:barIn 600ms var(--ease) both}
+@keyframes barIn{from{transform:scaleX(0)}}
+.checker{position:absolute;z-index:1;top:0;right:0;width:26%;height:36%;opacity:.32;transform-origin:100% 0;
+  background:repeating-conic-gradient(rgba(255,255,255,.9) 0 25%,transparent 0 50%) 0 0/2.4cqw 2.4cqw;
+  -webkit-mask-image:radial-gradient(circle at 100% 0,#000 18%,transparent 72%);mask-image:radial-gradient(circle at 100% 0,#000 18%,transparent 72%)}
+.is-active .checker{animation:fade 500ms ease 300ms both, wave 1.5s ease-in-out 300ms infinite alternate}
+@keyframes wave{from{transform:perspective(500px) rotateY(-12deg) skewY(-3deg)}to{transform:perspective(500px) rotateY(8deg) skewY(2deg)}}
+html.tall .checker{background-size:5cqw 5cqw;width:40%;height:22%}
+blockquote{border-left:4px solid var(--red);padding-left:1em;font-size:var(--text);font-weight:600;line-height:1.4}
+blockquote cite{display:block;font-style:normal;font-weight:400;font-size:var(--small);color:var(--muted);margin-top:.3em}
+.podium{align-items:center;text-align:center}
+.trophy{font-size:max(46px,8.5cqw);line-height:1;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}
+.is-active .trophy{animation:rise 650ms var(--ease) 600ms both, glow 2.2s ease-in-out 1250ms infinite alternate}
+@keyframes rise{from{opacity:0;transform:translateY(45%) scale(.85)}}
+@keyframes glow{to{filter:drop-shadow(0 0 22px rgba(255,214,90,.55))}}
+.top3{font-size:calc(var(--num) * .62);font-weight:700;line-height:1;color:var(--red);padding:0 .25em .22em;border-bottom:4px solid #fff}
+.is-active .top3{animation:plate 500ms cubic-bezier(.3,1.4,.5,1) 1300ms both}
+@keyframes plate{from{opacity:0;transform:translateY(40px)}}
+html.tall .s-flora .trophy{font-size:min(15cqw,7.5cqh)}
+html.tall .s-flora .top3{font-size:min(15cqw,7.4cqh)}
+html.tall .s-flora .podium{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;align-items:center;column-gap:14px;row-gap:6px}
+html.tall .s-flora .podium .small{flex-basis:100%}
+
+/* ---------- 09 Cases ---------- */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.case{display:flex;flex-direction:column}
+.case article{border:1.5px solid var(--navy);border-top:6px solid var(--red);padding:2.4cqh 1.3cqw;display:flex;flex-direction:column;gap:.9cqh;background:#fff;min-height:31cqh}
+.case h3{font-size:var(--small);font-weight:700;line-height:1.25}
+.case .n{font-size:calc(var(--title) * .95);font-weight:700;line-height:1;margin-top:auto;white-space:nowrap}
+.case small{font-size:var(--small);color:var(--muted)}
+.case .emote{font-size:calc(var(--title) * 1.1);margin-top:auto}
+.tread{height:10px;margin-top:1.4cqh;background:repeating-linear-gradient(110deg,rgba(7,29,43,.55) 0 4px,transparent 4px 9px);transform-origin:left}
+.is-active .case{animation:up 420ms var(--ease) var(--d) both}
+.is-active .tread{animation:tread 520ms ease-out calc(var(--d) + 120ms) both}
+@keyframes tread{from{transform:scaleX(0)}}
+html.wide .s-cases .layout{grid-template-columns:.8fr 1.2fr}
+html.tall .cases{grid-template-columns:1fr;gap:10px}
+html.tall .case article{min-height:0;padding:10px 14px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"h n" "s n";align-items:center;column-gap:12px;row-gap:2px}
+html.tall .case h3{grid-area:h}
+html.tall .case small{grid-area:s}
+html.tall .case .n,html.tall .case .emote{grid-area:n;margin:0;font-size:min(7.5cqw,4cqh)}
+html.tall .tread{height:7px;margin-top:5px}
+
+/* ---------- 10 Eventos ---------- */
+.pista{--row:max(7.6cqh,48px);--dot:14px;position:relative;list-style:none;display:grid;grid-auto-rows:var(--row);padding-left:calc(var(--dot) + 1.4em)}
+.pista::before{content:"";position:absolute;left:calc(var(--dot) / 2 - 1px);top:calc(var(--row) / 2);bottom:calc(var(--row) / 2);border-left:2px dashed var(--faint)}
+.pista li{position:relative;display:flex;flex-direction:column;justify-content:center}
+.pista li::before{content:"";position:absolute;left:calc(-1 * (var(--dot) + 1.4em));top:calc(50% - var(--dot) / 2);width:var(--dot);height:var(--dot);border-radius:50%;background:var(--navy);border:2px solid rgba(255,255,255,.4);box-sizing:border-box}
+.is-active .pista li::before{animation:dotLit 260ms ease-out calc(300ms + var(--i) * 375ms) forwards}
+@keyframes dotLit{to{background:var(--red);border-color:var(--red);box-shadow:0 0 12px rgba(255,0,0,.75)}}
+.pista b{font-size:var(--text);font-weight:700;line-height:1.2;display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.pista small{font-size:var(--small);color:var(--muted);line-height:1.3}
+.own{font-size:max(9px,.72cqw);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:.15em .5em}
+.car{position:absolute;z-index:2;left:calc(var(--dot) / 2 - 13px);top:calc(var(--row) / 2 - 13px);width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,0,0,.25);opacity:0}
+.car img{width:17px;height:auto;display:block}
+.is-active .car{animation:drive 1500ms cubic-bezier(.45,.05,.4,1) 300ms both}
+@keyframes drive{0%{opacity:1;transform:translateY(0)}92%{opacity:1}100%{opacity:1;transform:translateY(calc(var(--row) * 4))}}
+.s-events .count-big{display:flex;align-items:flex-end;gap:.4em}
+
+html.wide .s-events .layout{grid-template-columns:.9fr 1.1fr}
+html.tall .pista{--row:min(7cqh,58px);--dot:12px}
+html.tall .own{font-size:8.5px}
+html.tall .s-events .odo{font-size:min(16cqw,8cqh)}
+html.tall .s-events .graf{display:none}
+
+/* ---------- 11 Parcerias ---------- */
+.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw}
+.plate{position:relative;overflow:hidden;background:#fff;border:1.5px solid var(--navy);min-height:10cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5em;font-size:var(--small);font-weight:700;line-height:1.15}
+.plate small{font-weight:400;font-size:.76em;color:var(--muted);letter-spacing:.05em;margin-top:.2em}
+.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(215,215,213,.95) 50%,transparent 65%);transform:translateX(-130%)}
+.is-active .plate{animation:plateIn 380ms cubic-bezier(.3,1.35,.5,1) var(--d) both}
+.is-active .plate::after{animation:shine 750ms ease-out calc(var(--d) + 180ms) both}
+@keyframes plateIn{from{opacity:0;transform:scale(1.2)}}
+@keyframes shine{to{transform:translateX(130%)}}
+.seals{display:flex;flex-wrap:wrap;gap:6px}
+.seals .chip{min-height:30px}
+.is-active .seals .chip{animation:up 380ms var(--ease) var(--d) both}
+.newline{font-size:var(--small);color:var(--muted)}
+.newline b{color:var(--fg)}
+html.tall .plates{gap:6px}
+html.tall .plate{min-height:42px;font-size:10.5px;padding:4px}
+html.tall .s-parc .odo{font-size:min(16cqw,8cqh)}
+html.tall .seals .chip{font-size:10.5px;min-height:28px;padding:0 .7em}
+
+/* ---------- 12 Time ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw .2cqw}
+.tile{position:relative;aspect-ratio:4/3.3;background:var(--gray) center/cover no-repeat;clip-path:polygon(0 0,80% 0,100% 100%,20% 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:0 18% 1.6cqh 25%;overflow:hidden}
+.tile .ini{display:none;position:absolute;left:14%;top:10%;font-size:calc(var(--title) * .8);font-weight:700;color:rgba(7,29,43,.16)}
+.tile b{font-size:var(--small);font-weight:700;line-height:1.2;position:relative}
+.tile small{font-size:max(9px,.78cqw);color:var(--muted);line-height:1.25;position:relative}
+.tile.photo .ini{display:none}
+.tile.photo b,.tile.photo small{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tile.all{background:var(--red)}.tile.all b{color:#fff}
+.is-active .tile{animation:tileIn 450ms var(--ease) var(--d) both}
+@keyframes tileIn{from{opacity:0;transform:translateX(-36px);clip-path:polygon(0 0,0 0,20% 100%,20% 100%)}}
+.vagas{font-size:var(--text);font-weight:700;color:var(--red);text-decoration:none;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center}
+.vagas:hover{text-decoration:underline}
+.s-team .txt .emote{position:absolute;top:calc(-1 * max(34px,4.5cqw));left:0}
+html.tall .tile{padding:0 14% 8px 24%}
+html.tall .tile small{display:none}
+html.tall .tile b{font-size:10px}
+html.tall .s-team .txt .emote{position:static;align-self:flex-end}
+
+/* ---------- 13 Vídeo ---------- */
+.vframe{position:relative;aspect-ratio:9/16;height:66cqh;margin:0 auto;border:1.5px solid var(--faint);background:rgba(255,255,255,.04);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{width:0;height:0;border-left:30px solid var(--red);border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px}
+.vnote{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;color:var(--muted);padding:0 12px}
+.sound{display:inline-flex;align-items:center;gap:.6em;min-height:44px;background:none;border:0;color:var(--muted);font-size:var(--small);cursor:pointer;align-self:flex-start;padding:0}
+.sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.tall .s-video .layout{justify-content:flex-start}
+html.tall .vframe{height:auto;width:auto;max-width:100%;flex:1;min-height:0}
+html.tall .sound{align-self:center}
+
+/* ---------- 14 Obrigado ---------- */
+.thanks{width:100%;max-width:100%;overflow:visible;display:block}
+.thanks text{font-family:Poppins,sans-serif;font-weight:700;font-size:130px;fill:transparent;stroke:#fff;stroke-width:2.5;stroke-dasharray:900;stroke-dashoffset:900}
+.is-active .thanks text{animation:draw 900ms ease-in-out both, fillIn 320ms ease 820ms forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillIn{to{fill:#fff}}
+.thanks-lines{display:flex;flex-direction:column;gap:.5em;font-size:calc(var(--text) * 1.15);font-weight:600;line-height:1.35}
+.floaty{position:absolute;z-index:3;font-size:max(24px,2.6cqw);opacity:0;pointer-events:none}
+.is-active .floaty{animation:floatUp 1300ms ease-out var(--d) both}
+@keyframes floatUp{0%{opacity:0;transform:translateY(24px) scale(.6)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-110px)}}
+
+html.wide .s-thanks .layout{grid-template-columns:1.15fr .85fr}
+html.tall .s-thanks .graf{width:22%;height:22%;right:-8%;bottom:13%}
+
+/* ---------- 15 2027 ---------- */
+.shifter{display:grid;grid-template-columns:repeat(3,auto);gap:.45em;font-size:max(14px,1.55cqw);width:max-content}
+.shifter span{width:2em;height:2em;display:grid;place-items:center;border:1.5px solid var(--faint);border-radius:5px;font-weight:600;color:var(--muted)}
+.shifter .g4{border-color:var(--red);color:var(--red)}
+.is-active .shifter .g4{animation:g4off 1ms linear 300ms forwards}
+.is-active .shifter .g5{animation:g5on 160ms ease-out 300ms both}
+@keyframes g4off{to{border-color:var(--faint);color:var(--muted)}}
+@keyframes g5on{from{border-color:var(--faint);color:var(--muted)}to{border-color:var(--red);color:var(--red);box-shadow:0 0 14px rgba(255,0,0,.55)}}
+.is-active.s-2027 .layout{animation:jolt 320ms ease-out 300ms}
+.y2027{font-size:calc(var(--num) * 1.12);font-weight:700;line-height:.95;color:var(--red);letter-spacing:-.03em}
+.is-active .y2027{animation:car 520ms var(--ease-car) 400ms both}
+.zip{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.zip i{position:absolute;left:0;height:2px;width:40%;top:var(--y);background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:0}
+.is-active .zip i{animation:zipIn 520ms ease-out calc(400ms + var(--k) * 60ms) both}
+@keyframes zipIn{0%{opacity:0;transform:translateX(160%) rotate(-7deg)}30%{opacity:1}100%{opacity:0;transform:translateX(-60%) rotate(-7deg)}}
+.focos{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.is-active .focos .pill{animation:up 380ms var(--ease) var(--d) both}
+html.wide .s-2027 .vis{align-items:flex-start;padding-left:4cqw}
+html.wide .s-2027 .shifter{margin-bottom:2cqh}
+html.tall .s-2027 .vis{order:-1;display:contents}
+html.tall .s-2027 .shifter{order:-2}
+html.tall .s-2027 .focos{order:5;flex-direction:row;flex-wrap:wrap;gap:8px}
+html.tall .s-2027 .focos .pill{min-height:32px}
+.s-2027 .txt .emote{position:absolute;right:0;top:0}
+html.wide .s-2027 .txt .emote{right:auto;left:calc(var(--num) * 2.6);top:calc(var(--num) * .05)}
+
+/* ---------- 16 Ação ---------- */
+.flag-sweep{position:absolute;z-index:5;top:-10%;bottom:-10%;left:0;width:22%;pointer-events:none;
+  background:repeating-conic-gradient(#fff 0 25%,var(--navy) 0 50%) 0 0/3.2cqh 3.2cqh;transform:translateX(-140%) skewX(20deg)}
+.is-active .flag-sweep{animation:sweep 650ms cubic-bezier(.5,0,.5,1) both}
+@keyframes sweep{from{transform:translateX(-140%) skewX(20deg)}to{transform:translateX(580%) skewX(20deg)}}
+.end-logo{font-size:max(22px,3.6cqw)}
+.end-logo svg{fill:var(--red)}
+.slogan{font-size:calc(var(--text) * 1.15);font-weight:300;line-height:1.4;max-width:20em}
+.ctas{display:flex;flex-direction:column;gap:1.5cqh}
+.ctas .btn{width:100%;min-height:54px}
+.is-active .ctas .btn{animation:btnLight 520ms ease-out var(--d) both}
+@keyframes btnLight{0%{opacity:.2;filter:grayscale(1)}55%{opacity:1;box-shadow:0 0 30px rgba(255,0,0,.6);filter:none}100%{opacity:1}}
+.links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 1.2em;font-size:var(--small);color:var(--muted)}
+.links button,.links a{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;min-height:44px;padding:0 .5em;text-decoration:none;display:inline-flex;align-items:center}
+.links button:hover,.links a:hover{color:var(--fg)}
+.links .sep{opacity:.4}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .2em}
+html.tall .s-end .layout{justify-content:flex-start}
+html.tall .s-end .txt{margin-top:auto;margin-bottom:auto}
+html.tall .s-end .vis{width:100%}
+
+
+/* Transição: onda de logos de redes sociais subindo e revelando a próxima tela */
+.wave{position:absolute;inset:0;z-index:45;pointer-events:none;overflow:hidden;display:none}
+.wave.on{display:block}
+.soc{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);will-change:transform}
+.soc svg{width:54%;height:54%;fill:currentColor}
+.soc.c-red{background:#FF0000;color:#fff}
+.soc.c-white{background:#fff;color:#071D2B}
+.soc.c-navy{background:#071D2B;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 10px 26px rgba(0,0,0,.3)}
+html.static .wave{display:none!important}
+
+/* Velocidade da luz */
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.static .sky{display:none}
+/* Capa centralizada */
+.s-cover .cover-glow{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(255,0,0,.22),rgba(255,0,0,.06) 45%,transparent 70%)}
+.is-active .cover-glow{animation:glowPulse 4s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.s-cover .layout{display:flex!important;align-items:center;justify-content:center}
+.s-cover .txt{max-width:none!important;width:100%;height:auto!important;align-items:center!important;text-align:center;justify-content:center;gap:calc(var(--gap) * 1.1)}
+.s-cover .lights{justify-content:center;margin:0}
+.cv-logo{font-size:max(26px,3.6cqw)}
+.cv-title{font-size:calc(var(--title) * 1.75);font-weight:700;line-height:1.05;letter-spacing:-.015em;text-shadow:0 4px 30px rgba(7,29,43,.8)}
+.cv-title em{font-style:normal;color:var(--red)}
+.cv-lead{font-size:calc(var(--text) * 1.2);font-weight:400;color:#fff;text-shadow:0 2px 16px rgba(7,29,43,.9)}
+.s-cover .btn-start{width:auto;min-width:220px}
+.s-cover .hint{text-shadow:0 2px 10px rgba(7,29,43,.9)}
+html.tall .cv-logo{font-size:min(8.4cqw,4.4cqh)}
+html.tall .cv-title{font-size:min(9.6cqw,5.2cqh)}
+html.tall .s-cover .btn-start{width:70%;box-shadow:none}
+html.tall .s-cover .lights{font-size:min(6cqw,3.2cqh)}
+.stage[data-idx="1"] .topbar .logo{visibility:hidden}
+/* Contagem do slide 3 */
+.odo.count .d{display:inline-flex;align-items:center;justify-content:center;transition:opacity .2s}
+.odo.count .d.dim{opacity:.35}
+.odo.count.done{animation:thunk 380ms cubic-bezier(.3,1.6,.5,1)}
+@keyframes thunk{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* Logos de imagem na onda */
+.soc.img{background:#fff!important;box-shadow:0 10px 26px rgba(0,0,0,.3)!important}
+.soc.bare{background:transparent!important;box-shadow:0 10px 26px rgba(0,0,0,.3)!important}
+.soc img{display:block;height:auto;pointer-events:none}
+.soc.shape{background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+
+/* Ícones oficiais Motorleads (pasta Motorleads-Icones), pintados na cor de destaque da tela */
+.bi{display:inline-block;width:2em;height:2em;margin:0 .9em 0 0;vertical-align:-.72em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.is-active .bi{animation:biPop 700ms cubic-bezier(.3,1.6,.5,1) calc(var(--d, 0ms) + 150ms) both}
+@keyframes biPop{0%{transform:scale(0) rotate(-25deg)}100%{transform:none}}
+html.static .bi{animation:none}
+.bi-alerta{--m:url(assets/img/b5e34da3c2.png)}
+.bi-carro{--m:url(assets/img/56e3eb5b3a.png)}
+.bi-check{--m:url(assets/img/61e20e4434.png)}
+.bi-click{--m:url(assets/img/f6185c4803.png)}
+.bi-dinheiro{--m:url(assets/img/7c0af8553e.png)}
+.bi-email{--m:url(assets/img/a50979ff30.png)}
+.bi-experiencia{--m:url(assets/img/93c9c260a4.png)}
+.bi-paises{--m:url(assets/img/c32fae90e0.png)}
+
+/* Sem marcador de marcha e contador no rodapé */
+.hud{display:none!important}
+
+/* Tela 2: vitrine de reels */
+.s-reels .layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;gap:3cqh;padding-top:2cqh}
+.s-reels .txt{max-width:none}
+html.wide .s-reels .txt{display:grid;grid-template-columns:auto 1fr;column-gap:3cqw;align-items:end}
+html.wide .s-reels .txt .kicker{grid-column:1 / -1}
+html.wide .s-reels .txt .text{max-width:40ch;padding-bottom:.3em}
+html.wide .s-reels .txt .kicker{margin-bottom:1.2cqh}
+.reels{position:relative;margin:0 calc(-1 * var(--px));overflow:hidden;height:48cqh;flex:none}
+html.tall .reels{height:50cqh}
+.reels::before,.reels::after{content:"";position:absolute;top:0;bottom:0;width:var(--px);z-index:2;pointer-events:none}
+.reels::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.reels::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.reel-track{display:flex;gap:max(12px,1.4cqw);height:100%;padding:0 var(--px);width:max-content;will-change:transform}
+.reel{position:relative;display:block;height:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0e2b3e;box-shadow:0 14px 34px rgba(0,0,0,.45);outline:2px solid rgba(255,255,255,.08);transition:outline-color .2s,transform .2s}
+.reel:hover{outline-color:var(--red);transform:translateY(-4px)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.reel-ig{position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.is-active .reel{animation:reelIn 600ms cubic-bezier(.3,1.3,.5,1) var(--d) both}
+@keyframes reelIn{from{opacity:0;transform:translateY(40px) scale(.9)}}
+
+/* Tela do site: print real, flutuando */
+.site-float{position:relative;perspective:1400px}
+.site-float .browser{transform-style:preserve-3d}
+.is-active .site-float .browser{animation:fade 500ms ease var(--d,0ms) both, siteFloat 6s ease-in-out 600ms infinite}
+@keyframes siteFloat{0%,100%{transform:rotateY(-7deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(-3deg) rotateX(1deg) translateY(-14px)}}
+.site-shot{display:block;width:100%;height:auto}
+.site-shadow{height:22px;margin:16px auto 0;width:78%;border-radius:50%;background:radial-gradient(closest-side,rgba(7,29,43,.28),transparent)}
+.is-active .site-shadow{animation:siteShadow 6s ease-in-out 600ms infinite}
+@keyframes siteShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.6}}
+html.static .site-float .browser{transform:rotateY(-7deg) rotateX(3deg)}
+
+/* Tela 2027: contagem regressiva */
+.countdown{display:flex;gap:max(8px,1cqw);margin-top:.4em}
+.cd{min-width:4.2em;padding:.55em .5em .45em;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-align:center;font-size:max(13px,1.1cqw)}
+.cd b{display:block;font-size:2.3em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.cd small{display:block;margin-top:.35em;font-size:.78em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.cd b.tickd{animation:tickd 380ms cubic-bezier(.3,1.5,.5,1)}
+@keyframes tickd{from{transform:translateY(-35%);opacity:.2}}
+.cd-note{font-size:var(--small);color:var(--muted)}
+html.wide .cd{font-size:max(14px,1.5cqw)}
+html.tall .cd{font-size:min(3.4cqw,1.9cqh);min-width:0;flex:1}
+html.tall .countdown{width:100%}
+
+/* Capas dos reels */
+.reel-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{position:relative}
+
+/* Telas de dados (receita) */
+.mega{font-size:calc(var(--num) * 1.05);font-weight:700;line-height:.92;letter-spacing:-.035em;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-theme=red] .mega{color:#fff}
+.mega.landed,.mega-s.landed{animation:thunk 380ms cubic-bezier(.3,1.6,.5,1)}
+.mega-s{font-size:calc(var(--num) * .72);font-weight:700;line-height:.95;letter-spacing:-.03em;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lead{font-size:calc(var(--text) * 1.15);color:var(--muted)}
+.cap{font-size:var(--title);font-weight:700;line-height:1.1}
+.up{display:inline-flex;align-self:flex-start;align-items:center;gap:.4em;padding:.38em .8em;border-radius:6px;background:var(--red);color:#fff;font-size:var(--small);font-weight:700}
+.up::before{content:"▲";font-size:.75em}
+[data-theme=red] .up{background:var(--navy)}
+.k-logo{width:2em;height:2em;margin-right:.9em;vertical-align:-.72em;border-radius:.45em}
+.s-data .txt{position:relative;z-index:2}
+/* visitas: clique pulsando */
+.pulse{position:relative;width:min(34cqw,46cqh);aspect-ratio:1;margin:auto;display:grid;place-items:center}
+.pulse i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0}
+.is-active .pulse i{animation:ring 2.4s ease-out infinite}
+.pulse i:nth-child(2){animation-delay:.8s!important}.pulse i:nth-child(3){animation-delay:1.6s!important}
+@keyframes ring{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+.pulse .bi{width:28%;height:28%;margin:0;color:var(--red)}
+.is-active .pulse .bi{animation:biPop 700ms cubic-bezier(.3,1.6,.5,1) 300ms both}
+html.tall .pulse{width:46cqw}
+/* pessoas: 44 pontos */
+.dots44{display:grid;grid-template-columns:repeat(11,1fr);gap:max(6px,.9cqw);width:100%;max-width:min(44cqw,520px)}
+.dots44 i{aspect-ratio:1;border-radius:50%;background:#fff;opacity:0}
+.is-active .dots44 i{animation:dotIn 380ms cubic-bezier(.3,1.6,.5,1) calc(300ms + var(--k) * 30ms) both}
+@keyframes dotIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+html.static .dots44 i{opacity:1}
+.s-pessoas .vis{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+html.tall .dots44{max-width:none}
+/* origem: barras */
+.hbars{display:flex;flex-direction:column;gap:2.4cqh;width:100%}
+.hbar{display:grid;grid-template-columns:5.5em 1fr auto;align-items:center;gap:1em;font-size:var(--text)}
+.hb-l{font-weight:700}
+.hb-t{height:max(18px,3.4cqh);border-radius:4px;background:var(--gray);overflow:hidden}
+.hb-t i{display:block;height:100%;width:var(--w);background:var(--red);transform-origin:left}
+.is-active .hb-t i{animation:grow 1300ms cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.hbar b{font-size:calc(var(--title) * .9);font-weight:700;min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.curio{margin-top:3cqh;padding:1.2em 1.4em;border-radius:12px;background:var(--navy);color:#fff;display:grid;grid-template-columns:auto 1fr;column-gap:1em;align-items:center}
+.curio small{grid-column:1 / -1;font-size:var(--label);font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#ff6b6b;margin-bottom:.4em}
+.curio b{font-size:calc(var(--title) * 1.2);font-weight:700;font-variant-numeric:tabular-nums}
+.curio span{font-size:var(--text);line-height:1.35}
+.s-origem .vis{display:flex;flex-direction:column}
+/* latam */
+.flags{display:flex;flex-direction:column;gap:1.6cqh;width:100%}
+.flag{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:1em;align-items:center;padding:1em 1.2em;border:1px solid var(--faint);border-radius:12px;background:rgba(255,255,255,.04)}
+.flag .cc{grid-row:1 / 3;display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:50%;background:var(--red);color:#fff;font-size:var(--small);font-weight:700;letter-spacing:.05em}
+.flag b{font-size:var(--title);font-weight:700;font-variant-numeric:tabular-nums}
+.flag small{font-size:var(--small);color:var(--muted)}
+/* instagram: divisão */
+.split{width:100%}
+.split-bar{display:flex;height:max(26px,5cqh);border-radius:6px;overflow:hidden;gap:3px}
+.split-bar i{display:block;width:var(--w);transform-origin:left}
+.sb-ads{background:var(--red)}.sb-org{background:#fff}
+.is-active .split-bar i{animation:grow 1400ms cubic-bezier(.2,.8,.2,1) 700ms both}
+.is-active .split-bar .sb-org{animation-delay:1000ms}
+.split-leg{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;margin-top:1.4em}
+.split-leg div{display:grid;grid-template-columns:auto 1fr;column-gap:.6em;align-items:center}
+.split-leg .dot{width:.9em;height:.9em;border-radius:50%;grid-row:1 / 3}
+.dot.ads{background:var(--red)}.dot.org{background:#fff}
+.split-leg b{font-size:var(--title);font-weight:700;font-variant-numeric:tabular-nums}
+.split-leg small{font-size:var(--small);color:var(--muted)}
+/* alcance: ondas */
+.rings{position:absolute;right:-12%;top:50%;width:70cqh;aspect-ratio:1;transform:translateY(-50%);z-index:1;pointer-events:none}
+.rings i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);opacity:0}
+.is-active .rings i{animation:ring 4s ease-out infinite}
+.rings i:nth-child(2){animation-delay:1s!important}.rings i:nth-child(3){animation-delay:2s!important}.rings i:nth-child(4){animation-delay:3s!important}
+html.tall .rings{right:-30%;top:auto;bottom:-10%;transform:none;width:90cqw}
+/* conversa: duas metades */
+.s-conversa .layout{display:flex!important;flex-direction:column;justify-content:center;gap:4cqh}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.half{display:flex;flex-direction:column;gap:1.4cqh;padding:0 3cqw}
+.half:first-child{padding-left:0;border-right:2px solid var(--faint)}
+html.tall .halves{grid-template-columns:1fr;gap:4cqh}
+html.tall .half{padding:0}
+html.tall .half:first-child{border-right:0;border-bottom:2px solid var(--faint);padding-bottom:4cqh}
+/* seguidores */
+.perfil{padding:1.2em 1.4em;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;gap:.2em;align-self:flex-start}
+.perfil b{font-size:calc(var(--title) * 1.3);font-weight:700;font-variant-numeric:tabular-nums}
+.perfil span{font-size:var(--text);opacity:.8}
+.s-seguidores .vis{display:flex;flex-direction:column;gap:3cqh;position:relative}
+.plus{position:relative;height:16cqh}
+.plus i{position:absolute;left:calc(var(--k) * 11%);bottom:0;font-style:normal;font-weight:700;color:var(--red);font-size:max(14px,1.4cqw);opacity:0}
+.is-active .plus i{animation:plusUp 2.6s ease-out calc(var(--k) * 330ms) infinite}
+@keyframes plusUp{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-14cqh)}}
+/* facebook */
+.fb-float{width:min(26cqw,40cqh);height:auto;display:block;margin:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
+.is-active .fb-float{animation:fbIn 700ms cubic-bezier(.3,1.5,.5,1) 200ms both, fbBob 3.2s ease-in-out 900ms infinite}
+@keyframes fbIn{from{opacity:0;transform:scale(.4) rotate(-20deg)}}
+@keyframes fbBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+/* resumão */
+.s-resumo .layout{display:flex!important;flex-direction:column;justify-content:center;gap:4cqh}
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:max(10px,1.2cqw)}
+.sum{padding:1.4em 1.2em;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;gap:.5em}
+.sum b{font-size:calc(var(--title) * 1.15);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum span{font-size:var(--small);line-height:1.35;opacity:.85}
+.sum small{align-self:flex-start;margin-top:auto;font-size:calc(var(--small) * .9);font-weight:700;color:#ff6b6b}
+html.tall .sumgrid{grid-template-columns:1fr 1fr}
+html.tall .sum b{font-size:calc(var(--title) * .95)}
+
+/* Mosaico do time */
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%}
+.face{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--gray);transition:transform .7s cubic-bezier(.3,1.3,.5,1),filter .7s ease,box-shadow .7s ease}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.is-active .face{animation:faceIn 500ms cubic-bezier(.3,1.4,.5,1) var(--d) both}
+@keyframes faceIn{from{opacity:0;transform:scale(.6)}}
+.mosaic.picking .face:not(.on):not(.all){filter:brightness(.42) saturate(.5);transform:scale(.93)}
+.face.on{transform:scale(1.1);z-index:2;box-shadow:0 0 0 3px var(--red),0 12px 26px rgba(7,29,43,.35)}
+.face.all{background:var(--red);display:grid;place-items:center;text-align:center;padding:6px}
+.face.all b{color:#fff;font-size:max(10px,.95cqw);font-weight:700;line-height:1.15}
+html.wide .s-team .layout{grid-template-columns:.8fr 1.2fr}
+html.tall .mosaic{grid-template-columns:repeat(5,1fr);gap:3px}
+html.tall .face.all{grid-column:span 2;aspect-ratio:auto}
+html.tall .face.all b{font-size:13px}
+
+/* Menu de compartilhar */
+.share-menu{position:absolute;z-index:60;top:calc(24px + 52px + env(safe-area-inset-top));right:calc(var(--px) - 10px);display:none;flex-direction:column;min-width:190px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 18px 40px rgba(7,29,43,.35)}
+.share-menu.open{display:flex;animation:fade 160ms ease}
+.share-menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--navy);font:600 14px Poppins,sans-serif;cursor:pointer;text-align:left}
+.share-menu button:hover{background:#f1f1ef}
+.share-menu img{width:22px;height:22px}
+.share-menu .li{width:22px;height:22px;border-radius:4px;background:#0A66C2;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.share-menu .cp{width:22px;text-align:center}
+
+html.tall .mega{font-size:min(calc(var(--num) * 1.05), 19cqw)}
+html.tall .s-facebook .vis{position:absolute;right:var(--px);top:13cqh;width:22cqw;z-index:3}
+html.tall .fb-float{width:100%;position:static;margin:0}
+
+.end-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:3cqh}
+.end-actions .btn{min-height:48px}
+html.tall .s-2027 .end-actions{order:6}
+
+/* Modo estático (?estatico=1): tudo pronto, sem animação. Útil para revisão e para gerar imagens. */
+html.static body,html.static .stage *,html.static .stage *::before,html.static .stage *::after{animation:none!important;transition:none!important}
+html.static .speedlines,html.static .warp,html.static .zip,html.static .flag-sweep,html.static .floaty,html.static .car{display:none}
+html.static .lights i{background:var(--red);box-shadow:0 0 .7em .12em rgba(255,0,0,.75)}
+html.static .lights i:nth-child(5){background:#00D84A;box-shadow:0 0 .8em .16em rgba(0,216,74,.8)}
+html.static .thanks text{stroke-dashoffset:0;fill:#fff}
+html.static .dots i{background:var(--red)}
+html.static .pista li::before{background:var(--red);border-color:var(--red)}
+html.static .shifter .g4{border-color:var(--faint);color:var(--muted)}
+html.static .shifter .g5{border-color:var(--red);color:var(--red)}
+html.static .beam{opacity:.5}
+html.static .agent{border-top-color:var(--red)}
+</style>
+</head>
+<body>
+
+<!-- Símbolo provisório. Trocar pelo SVG oficial do manual (símbolo + logotipo). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ml-mark" viewBox="0 0 36 24"><path d="M0 24 L8 0 H14 L18 12 L22 0 H28 L36 24 H30 L25 9 L21 21 H15 L11 9 L6 24 Z"/></symbol>
+</svg>
+
+<div class="app">
+  <button class="nav-arrow prev" type="button" aria-label="Tela anterior" data-action="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+
+  <main class="stage" id="stage" data-theme="dark" aria-roledescription="retrospectiva" aria-label="Retrospectiva Motorleads 2026">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="topbar">
+      <span class="logo" role="img" aria-label="Motorleads"></span>
+      <div class="tools">
+        <button class="icon-btn" type="button" data-action="pause" aria-label="Pausar ou continuar">
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-action="share" aria-label="Compartilhar">
+          <svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 01 CAPA · Ato 1 -->
+    <section class="slide s-cover" data-theme="dark" data-act="1" data-auto="0" data-name="Capa">
+      <div class="cover-glow" aria-hidden="true"></div>
+      <div class="layout">
+        <div class="txt">
+          <div class="lights" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+          <span class="logo cv-logo a-up" style="--d:1200ms" role="img" aria-label="Motorleads"></span>
+          <h1 class="cv-title a-up" style="--d:1300ms">Retrospectiva <em>2026</em></h1>
+          <p class="cv-lead a-up" style="--d:1400ms">O nosso ano em poucos cliques.</p>
+          <button class="btn btn-red btn-start" type="button" data-action="start">Começar <span aria-hidden="true">→</span></button>
+          <p class="hint a-fade" style="--d:1700ms"><span class="only-tall">Toque nas laterais para avançar e voltar</span><span class="only-wide">Use as setas ← → do teclado</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 CONTEÚDO EM VÍDEO · Ato 1 -->
+    <section class="slide s-reels" data-theme="dark" data-act="1" data-auto="24000" data-name="Conteúdos em vídeo">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-click" aria-hidden="true"></i>Conteúdo em vídeo</p>
+          <h2 class="title a-up" style="--d:150ms">Tudo o que a gente criou em 2026</h2>
+        </div>
+        <div class="reels" aria-label="Reels da Motorleads"><div class="reel-track" id="reelTrack"></div></div>
+      </div>
+      <p class="foot">Fonte: Instagram @motorleads.co, 10 reels publicados entre abril e dezembro de 2026.</p>
+    </section>
+
+    <!-- 03 BLOGS · Ato 2 -->
+    <section class="slide s-blogs" data-theme="red" data-act="2" data-name="Blogs publicados">
+      <div class="speedlines" aria-hidden="true"><i style="--x:10%;--y:18%;--w:40%;--t:-.5s"></i><i style="--x:50%;--y:80%;--w:35%;--t:-2.5s"></i><i style="--x:35%;--y:90%;--w:40%;--t:-4s"></i></div>
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-paises" aria-hidden="true"></i>Conteúdo</p>
+          <div class="num-row">
+            <div class="odo boxes count" data-count-bind="blogs.total"></div>
+            <span class="emote only-tall" style="--d:1900ms" aria-hidden="true">✍️</span>
+          </div>
+          <h2 class="cap a-up" style="--d:1500ms">blogs publicados no blog da Motorleads em 2026</h2>
+          <p class="text a-up" style="--d:1600ms">Em português e espanhol.</p>
+          <div class="chips only-tall a-up" style="--d:1600ms"><span class="chip chip-light" data-bind="blogs.ptChip">PT ~87</span><span class="chip chip-dark" data-bind="blogs.esChip">ES ~48</span></div>
+        </div>
+        <div class="vis only-wide">
+          <span class="emote" style="--d:1900ms" aria-hidden="true">✍️</span>
+          <div class="bars" aria-hidden="true">
+            <div class="bar pt"><i id="barPT" style="--h:100%;--d:1600ms"></i><small data-bind="blogs.ptChip">PT ~87</small></div>
+            <div class="bar es"><i id="barES" style="--h:55%;--d:1700ms"></i><small data-bind="blogs.esChip">ES ~48</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Blog institucional Motorleads, posts em PT e ES marcados como 2026 (sem blogs de clientes). Fonte: inventário do site novo (01/12/2026) e posts de 08/12/2026.</p>
+    </section>
+
+    <!-- 04 VELOCÍMETRO · Ato 2 -->
+    <section class="slide s-perf" data-theme="dark" data-act="2" data-auto="9000" data-name="Performance">
+      <div class="speedlines" aria-hidden="true"><i style="--x:0%;--y:24%;--w:45%;--t:0s"></i><i style="--x:40%;--y:62%;--w:40%;--t:-1.4s"></i><i style="--x:20%;--y:84%;--w:50%;--t:-2.8s"></i><i style="--x:60%;--y:12%;--w:30%;--t:-3.9s"></i><i style="--x:5%;--y:46%;--w:30%;--t:-4.8s"></i></div>
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-dinheiro" aria-hidden="true"></i>Performance</p>
+          <p class="money" data-gauge-value>R$ 800 mil</p>
+          <p class="text" style="color:var(--fg)">gerenciados em mídia em 2026</p>
+          <p class="small">Google, Meta, TikTok e ChatGPT Ads. Cada real medido até a venda.</p>
+        </div>
+        <div class="vis">
+          <span class="emote" style="--d:2400ms" aria-hidden="true">🏁</span>
+          <svg class="gauge" viewBox="0 0 320 250" data-gauge aria-hidden="true"></svg>
+        </div>
+      </div>
+      <p class="foot">Mídia gerenciada: investimento dos clientes administrado pela Motorleads, não faturamento. Período: <span data-bind="periodo">[a confirmar]</span>. Resultados internos Motorleads.</p>
+    </section>
+
+    <!-- 05 MOTORCORE · Ato 3 -->
+    <section class="slide s-mc" data-theme="dark" data-act="3" data-name="MotorCore">
+      <div class="beam" aria-hidden="true"></div>
+      <div class="graf" data-graf="accent"></div>
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade" style="--d:600ms"><i class="bi bi-alerta" aria-hidden="true"></i>Marco do ano</p>
+          <h2 class="mc-title">MotorCore</h2>
+          <p class="text a-up" style="--d:800ms">O cérebro da operação: sites, campanhas, IA e atendimento em um só lugar.</p>
+        </div>
+        <div class="vis">
+          <span class="emote" style="--d:1700ms" aria-hidden="true">🤖</span>
+          <div class="agents">
+            <div class="agent" style="--d:1000ms"><b>Bia</b><span>triagem</span></div>
+            <div class="agent" style="--d:1150ms"><b>Estrategista</b><span class="only-wide">agente de IA</span></div>
+            <div class="agent" style="--d:1300ms"><b>Analista</b><span class="only-wide">agente de IA</span></div>
+            <div class="agent" style="--d:1450ms"><b>QA</b><span class="only-wide">agente de IA</span></div>
+            <p class="small more a-fade" style="--d:1600ms">E mais: Copywriter, Designers, Performance e o agente de sites. Decisões importantes passam por aprovação humana.</p>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Fonte: post "MotorCore: IA da Motorleads" (11/09/2026).</p>
+    </section>
+
+    <!-- 06 MMS 2 · Ato 3 -->
+    <section class="slide s-mms" data-theme="gray" data-act="3" data-name="A MMS 2 e o MMS CRM">
+      <div class="layout">
+        <div class="txt">
+          <div class="dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+          <h2 class="mms-title a-up" style="--d:600ms">A MMS <em>2</em></h2>
+          <p class="text a-up" style="--d:700ms"><b>Do clique à nota fiscal:</b> custo por venda e ROAS real, cruzando a nota do DMS com o lead que originou a compra.</p>
+          <p class="text a-up" style="--d:800ms"><b>MMS CRM:</b> um agente de IA por setor.</p>
+          <p class="sectors a-fade" style="--d:900ms">Novos · Seminovos · Oficina · Peças · Acessórios · F&amp;I</p>
+        </div>
+        <div class="vis">
+          <div class="panel a-up" style="--d:300ms">
+            <span class="tag">dados ilustrativos</span>
+            <span class="emote" style="--d:1700ms" aria-hidden="true">📊</span>
+            <div class="kpis">
+              <div><span class="sk"></span><small>Vendas</small></div>
+              <div><span class="sk"></span><small>Custo por venda</small></div>
+              <div><span class="sk"></span><small>ROAS real</small></div>
+            </div>
+            <div class="pbars" aria-hidden="true">
+              <i style="--h:32%;--d:800ms"></i><i style="--h:50%;--d:1000ms"></i><i style="--h:68%;--d:1200ms"></i><i class="hot" style="--h:94%;--d:1400ms"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Fonte: páginas MMS Dashboard e MMS CRM em motorleads.co. Painel com dados ilustrativos.</p>
+    </section>
+
+    <!-- 07 SITE NOVO · Ato 3 -->
+    <section class="slide s-site" data-theme="white" data-act="3" data-name="O novo site">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade" style="--d:1300ms"><i class="bi bi-click" aria-hidden="true"></i>No ar</p>
+          <h2 class="title-xl a-up" style="--d:1300ms">O novo site da Motorleads</h2>
+          <p class="text a-up" style="--d:1400ms">Feito na nossa própria plataforma, a mesma que entregamos aos clientes. 3 idiomas e todos os posts migrados.</p>
+          <p class="langs a-fade" style="--d:1400ms">PT · ES · EN</p>
+          <a class="btn btn-dark a-up" style="--d:1500ms" href="https://motorleads.co/" data-utm target="_blank" rel="noopener">Conhecer o site <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="vis">
+          <span class="emote" style="--d:1500ms" aria-hidden="true">🚀</span>
+          <div class="site-float">
+            <div class="browser a-fade" role="img" aria-label="Página inicial do novo site motorleads.co">
+              <div class="bbar"><i></i><i></i><i></i><span>motorleads.co</span></div>
+              <img class="site-shot" src="assets/img/70ce8900a6.jpg" alt="">
+            </div>
+            <div class="site-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">299 posts migrados (190 PT e 109 ES). Fonte: inventário do site novo (01/12/2026).</p>
+    </section>
+
+    <!-- DADOS 1 · VISITAS -->
+    <section class="slide s-data s-visitas" data-theme="dark" data-act="3" data-name="Visitas ao site">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-click" aria-hidden="true"></i>Nosso site em 2026</p>
+          <p class="lead a-up" style="--d:100ms">Nosso site recebeu aproximadamente</p>
+          <p class="mega" data-num="53" data-suf=" mil">53 mil</p>
+          <p class="cap a-up" style="--d:1500ms">visitas</p>
+        </div>
+        <div class="vis"><div class="pulse" aria-hidden="true"><i></i><i></i><i></i><span class="bi bi-click"></span></div></div>
+      </div>
+      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Valor aproximado: soma dos canais, arredondada pelo GA4.</p>
+    </section>
+
+    <!-- DADOS 2 · PESSOAS -->
+    <section class="slide s-data s-pessoas" data-theme="red" data-act="3" data-name="Pessoas no site">
+      <div class="layout">
+        <div class="txt">
+          <p class="mega" data-num="44" data-suf=" mil">44 mil</p>
+          <h2 class="title a-up" style="--d:1500ms">pessoas passaram por aqui</h2>
+        </div>
+        <div class="vis">
+          <div class="dots44" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i><i style="--k:30"></i><i style="--k:31"></i><i style="--k:32"></i><i style="--k:33"></i><i style="--k:34"></i><i style="--k:35"></i><i style="--k:36"></i><i style="--k:37"></i><i style="--k:38"></i><i style="--k:39"></i><i style="--k:40"></i><i style="--k:41"></i><i style="--k:42"></i><i style="--k:43"></i></div>
+          <p class="small a-fade" style="--d:1800ms">cada ponto representa mil pessoas</p>
+        </div>
+      </div>
+      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Usuários no site.</p>
+    </section>
+
+    <!-- DADOS 3 · DE ONDE VIERAM -->
+    <section class="slide s-data s-origem" data-theme="white" data-act="3" data-name="De onde vieram as visitas">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-email" aria-hidden="true"></i>De onde vieram</p>
+          <h2 class="title-xl a-up" style="--d:100ms">E-mail e Google trouxeram a maior parte</h2>
+        </div>
+        <div class="vis">
+          <div class="hbars">
+            <div class="hbar" style="--w:100%;--d:400ms"><span class="hb-l">E-mail</span><span class="hb-t"><i></i></span><b data-num="12" data-suf=" mil" data-delay="400">12 mil</b></div>
+            <div class="hbar" style="--w:83%;--d:600ms"><span class="hb-l">Google</span><span class="hb-t"><i></i></span><b data-num="10" data-suf=" mil" data-delay="600">10 mil</b></div>
+          </div>
+          <div class="curio a-up" style="--d:1300ms"><small>Curiosidade</small><b data-num="240" data-delay="1300">240</b><span>visitas vieram de assistentes de IA 🤖</span></div>
+        </div>
+      </div>
+      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Visitas por canal de origem.</p>
+    </section>
+
+    <!-- DADOS 4 · BRASIL E LATAM -->
+    <section class="slide s-data s-latam" data-theme="dark" data-act="3" data-name="Do Brasil à América Latina">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-paises" aria-hidden="true"></i>Do Brasil à América Latina</p>
+          <p class="mega" data-num="22" data-suf=" mil">22 mil</p>
+          <h2 class="title a-up" style="--d:1500ms">pessoas do Brasil no nosso site</h2>
+          <p class="text a-up" style="--d:1600ms">E a Colômbia e o México já estão na mesa.</p>
+        </div>
+        <div class="vis">
+          <div class="flags">
+            <div class="flag a-car" style="--d:500ms"><span class="cc" aria-hidden="true">BR</span><b data-num="22" data-suf=" mil" data-delay="500">22 mil</b><small>Brasil</small></div>
+            <div class="flag a-car" style="--d:800ms"><span class="cc" aria-hidden="true">CO</span><b data-num="947" data-delay="800">947</b><small>Colômbia</small></div>
+            <div class="flag a-car" style="--d:1100ms"><span class="cc" aria-hidden="true">MX</span><b data-num="498" data-delay="1100">498</b><small>México</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Pessoas por país.</p>
+    </section>
+
+    <!-- DADOS 5 · INSTAGRAM VISUALIZAÇÕES -->
+    <section class="slide s-data s-igviews" data-theme="dark" data-act="3" data-name="Instagram: visualizações">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><img class="k-logo" data-logo="instagram" alt="">Instagram</p>
+          <p class="mega" data-num="476616">476.616</p>
+          <h2 class="title a-up" style="--d:1500ms">visualizações no Instagram</h2>
+          <p class="up a-up" style="--d:1700ms">aumento de 145,1%</p>
+        </div>
+        <div class="vis">
+          <div class="split a-up" style="--d:600ms">
+            <div class="split-bar"><i class="sb-ads" style="--w:64.9%"></i><i class="sb-org" style="--w:35.1%"></i></div>
+            <div class="split-leg">
+              <div><span class="dot ads"></span><b data-num="309336" data-delay="700">309.336</b><small>de anúncios · aumento de 337,2%</small></div>
+              <div><span class="dot org"></span><b data-num="167280" data-delay="900">167.280</b><small>do orgânico · aumento de 35,3%</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026. Percentuais: aumento informado pela Meta.</p>
+    </section>
+
+    <!-- DADOS 6 · ALCANCE -->
+    <section class="slide s-data s-alcance" data-theme="red" data-act="3" data-name="Instagram: alcance">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><img class="k-logo" data-logo="instagram" alt="">Instagram</p>
+          <p class="mega" data-num="227.2" data-dec="1" data-suf=" mil">227,2 mil</p>
+          <h2 class="title a-up" style="--d:1500ms">de alcance</h2>
+          <p class="up a-up" style="--d:1700ms">aumento de 239,5%</p>
+        </div>
+        <div class="vis"></div>
+      </div>
+      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026. Percentuais: aumento informado pela Meta.</p>
+    </section>
+
+    <!-- DADOS 7 · CONVERSA -->
+    <section class="slide s-data s-conversa" data-theme="gray" data-act="3" data-name="Instagram: conversa">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><img class="k-logo" data-logo="instagram" alt="">Instagram: a conversa</p>
+        </div>
+        <div class="halves">
+          <div class="half a-up" style="--d:200ms"><p class="mega-s" data-num="7.5" data-dec="1" data-suf=" mil" data-delay="200">7,5 mil</p><p class="cap">interações com o conteúdo</p><p class="up">aumento de 98,3%</p></div>
+          <div class="half a-up" style="--d:500ms"><p class="mega-s" data-num="2.3" data-dec="1" data-suf=" mil" data-delay="500">2,3 mil</p><p class="cap">cliques no link do Instagram</p><p class="up">aumento de 171,8%</p></div>
+        </div>
+      </div>
+      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026. Percentuais: aumento informado pela Meta.</p>
+    </section>
+
+    <!-- DADOS 8 · SEGUIDORES -->
+    <section class="slide s-data s-seguidores" data-theme="white" data-act="3" data-name="Novos seguidores">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><img class="k-logo" data-logo="instagram" alt="">Instagram</p>
+          <p class="mega" data-num="1.3" data-dec="1" data-suf=" mil">1,3 mil</p>
+          <h2 class="title a-up" style="--d:1500ms">novos seguidores entraram na nossa história em 2026</h2>
+        </div>
+        <div class="vis">
+          <div class="perfil a-up" style="--d:900ms"><b data-num="6.4" data-dec="1" data-suf=" mil" data-delay="900">6,4 mil</b><span>visitas ao nosso perfil</span></div>
+          <div class="plus" aria-hidden="true"><i style="--k:0">+1</i><i style="--k:1">+1</i><i style="--k:2">+1</i><i style="--k:3">+1</i><i style="--k:4">+1</i><i style="--k:5">+1</i><i style="--k:6">+1</i><i style="--k:7">+1</i></div>
+        </div>
+      </div>
+      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026.</p>
+    </section>
+
+    <!-- DADOS 9 · FACEBOOK -->
+    <section class="slide s-data s-facebook" data-theme="dark" data-act="3" data-name="Pitada de Facebook">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade">Pitada de Facebook</p>
+          <h2 class="title-xl a-up" style="--d:100ms">O Facebook também veio pra festa</h2>
+          <p class="mega" data-num="453">453</p>
+          <p class="cap a-up" style="--d:1500ms">visualizações</p>
+          <p class="text a-up" style="--d:1600ms">Gente que chegou na hora certa, pegou um café e ficou olhando o movimento. Convidado discreto, mas que marcou presença. ☕</p>
+        </div>
+        <div class="vis"><img class="fb-float" data-logo="facebook" alt=""></div>
+      </div>
+      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026.</p>
+    </section>
+
+    <!-- DADOS 10 · RESUMÃO -->
+    <section class="slide s-data s-resumo" data-theme="red" data-act="3" data-name="Resumão do ano">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade">Resumão</p>
+          <h2 class="title-xl a-up" style="--d:100ms">2026 num prato só</h2>
+        </div>
+        <div class="sumgrid">
+          <div class="sum a-up" style="--d:300ms"><b data-num="477.1" data-dec="1" data-suf=" mil" data-delay="300">477,1 mil</b><span>visualizações no Instagram e no Facebook</span><small>aumento de 145,4%</small></div>
+          <div class="sum a-up" style="--d:450ms"><b data-num="227.2" data-dec="1" data-suf=" mil" data-delay="450">227,2 mil</b><span>de alcance no Instagram</span><small>aumento de 239,5%</small></div>
+          <div class="sum a-up" style="--d:600ms"><b data-num="53" data-suf=" mil" data-delay="600">53 mil</b><span>visitas ao site (aproximadamente)</span></div>
+          <div class="sum a-up" style="--d:750ms"><b data-num="44" data-suf=" mil" data-delay="750">44 mil</b><span>pessoas passaram pelo nosso site</span></div>
+        </div>
+      </div>
+      <p class="foot">Google Analytics e Meta Insights, 1º jan a 9 dez de 2026.</p>
+    </section>
+
+    <!-- 08 FLORA · Ato 4 -->
+    <section class="slide s-flora" data-theme="dark" data-act="4" data-name="Flora Motors e o prêmio HPD 2026">
+      <div class="redbar" aria-hidden="true"></div>
+      <div class="checker" aria-hidden="true"></div>
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade" style="--d:200ms"><i class="bi bi-check" aria-hidden="true"></i>Prêmio HPD 2026 · Honda</p>
+          <h2 class="title-xl a-up" style="--d:300ms">Honda Flora Motors</h2>
+          <blockquote class="a-up" style="--d:500ms">“A Motorleads faz parte desse prêmio.”<cite>Sérgio Roveri, diretor</cite></blockquote>
+        </div>
+        <div class="vis podium">
+          <span class="trophy" aria-hidden="true">🏆</span>
+          <p class="top3">Top 3</p>
+          <p class="small a-fade" style="--d:1500ms">da rede Honda no Brasil, segundo a concessionária</p>
+        </div>
+      </div>
+      <p class="foot">Prêmio HPD 2026 da Honda Automóveis do Brasil. Top 3 conforme declaração da concessionária. Fonte: post de 29/10/2026.</p>
+    </section>
+
+    <!-- 09 CASES · Ato 4 -->
+    <section class="slide s-cases" data-theme="white" data-act="4" data-name="Mais resultados de clientes">
+      <div class="layout">
+        <div class="txt">
+          <h2 class="title-xl a-up">Mais resultados</h2>
+          <p class="text a-up" style="--d:100ms">Carros, caminhões e pneus.</p>
+          <p class="kicker a-fade" style="--d:1200ms"><i class="bi bi-carro" aria-hidden="true"></i>Resultados internos Motorleads</p>
+        </div>
+        <div class="vis">
+          <div class="cases">
+            <div class="case" style="--d:300ms"><article><h3>Nicola Chevrolet</h3><p class="n">R$ 6,19</p><small>CPL no Meta, jun/2026</small></article><div class="tread"></div></div>
+            <div class="case" style="--d:600ms"><article><h3>Revenda Continental (PB)</h3><p class="n">10,9x</p><small>ROAS geral, ago/2026</small></article><div class="tread"></div></div>
+            <div class="case" style="--d:900ms"><article><h3>Minasmáquinas e Blu Star</h3><span class="emote" style="--d:1100ms" aria-hidden="true">🎙️</span><small>depoimentos em áudio, dez/2026</small></article><div class="tread"></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Nicola Chevrolet: 767 leads no Meta, jun/2026. Continental PB: 889 leads e 108 vendas atribuídas, ago/2026. Caminhões Mercedes-Benz: dez/2026.</p>
+    </section>
+
+    <!-- 10 EVENTOS · Ato 4 -->
+    <section class="slide s-events" data-theme="dark" data-act="4" data-name="Eventos">
+      <div class="graf" data-graf="gray"></div>
+      <div class="layout">
+        <div class="txt">
+          <div class="count-big"><div class="odo plain" data-odo="5" data-delay="0" data-dur="900"></div><span class="emote" style="--d:2000ms" aria-hidden="true">📍</span></div>
+          <h2 class="title a-up" style="--d:300ms">eventos em 2026</h2>
+          <p class="text a-up" style="--d:400ms">2 deles feitos pela Motorleads. Onde o mercado se encontrou, a gente estava.</p>
+        </div>
+        <div class="vis">
+          <ol class="pista">
+            <span class="car" aria-hidden="true"><img src="assets/img/6a10e9e588.png" alt=""></span>
+            <li style="--i:0"><b>NADA Show</b><small>Las Vegas · 2º ano seguido</small></li>
+            <li style="--i:1"><b>2º Digital Day <span class="own">evento Motorleads</span></b><small>sede do TikTok · São Paulo</small></li>
+            <li style="--i:2"><b>ExpoFenabrave</b><small>17 a 19/08 · São Paulo Expo</small></li>
+            <li style="--i:3"><b>Dealer Night <span class="own">evento Motorleads</span></b><small>18/08 · Hotel Unique · São Paulo</small></li>
+            <li style="--i:4"><b>Fenatran</b><small>9 a 13/11 · São Paulo Expo</small></li>
+          </ol>
+        </div>
+      </div>
+      <p class="foot">Fontes: posts do blog Motorleads de 18/02, 24/02, 28/08, 31/08 e 06/11/2026.</p>
+    </section>
+
+    <!-- 11 PARCERIAS · Ato 4 -->
+    <section class="slide s-parc" data-theme="gray" data-act="4" data-name="Parcerias e homologações">
+      <div class="layout">
+        <div class="txt">
+          <div class="odo plain" data-odo="12" data-delay="0" data-dur="1000"></div>
+          <h2 class="title a-up" style="--d:300ms">homologações de marcas e associações</h2>
+          <div class="seals">
+            <span class="chip chip-dark" style="--d:1900ms">Google Partner</span>
+            <span class="chip chip-dark" style="--d:1980ms">Meta Business Partner</span>
+            <span class="chip chip-dark" style="--d:2060ms">Meta Certified Media Buying</span>
+            <span class="chip chip-dark" style="--d:2140ms">TikTok Gold Partner</span>
+          </div>
+          <p class="newline a-fade" style="--d:2200ms"><b>Novo em 2026:</b> ChatGPT Ads, que chegou ao Brasil em agosto e a Motorleads opera ponta a ponta.</p>
+        </div>
+        <div class="vis">
+          <div class="plates" id="plates"></div>
+        </div>
+      </div>
+      <p class="foot">Fonte: motorleads.co, dezembro de 2026. ChatGPT Ads no Brasil desde 04/08/2026 (post de 01/09/2026).</p>
+    </section>
+
+    <!-- 12 TIME · Ato 5 -->
+    <section class="slide s-team" data-theme="white" data-act="5" data-name="O time">
+      <div class="layout">
+        <div class="txt">
+          <span class="emote" style="--d:1400ms" aria-hidden="true">🙌</span>
+          <h2 class="title-xl a-up">Quem fez <span class="red">2026</span> acontecer</h2>
+          <p class="text a-up" style="--d:100ms">Por trás de cada número, gente. Um só time. Cliente em primeiro lugar.</p>
+          <a class="vagas a-up" style="--d:1300ms" href="https://motorleads.co/trabalhe-conosco" data-utm target="_blank" rel="noopener"><span>Vem com a gente: <span data-bind="vagas">4</span> vagas abertas →</span></a>
+        </div>
+        <div class="vis">
+          <div class="mosaic" id="mosaic" aria-label="Fotos do time Motorleads"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 OBRIGADO · Ato 5 -->
+    <section class="slide s-thanks" data-theme="red" data-act="5" data-name="Obrigado">
+      <div class="graf" data-graf="light"></div>
+      <span class="floaty" style="--d:1200ms;left:58%;top:30%" aria-hidden="true">❤️</span>
+      <span class="floaty" style="--d:1600ms;left:22%;top:68%" aria-hidden="true">🤝</span>
+      <div class="layout">
+        <div class="txt">
+          <svg class="thanks" viewBox="0 0 640 150" role="img" aria-label="Obrigado"><text x="2" y="118" textLength="630" lengthAdjust="spacingAndGlyphs">Obrigado</text></svg>
+        </div>
+        <div class="vis thanks-lines">
+          <p class="a-up" style="--d:1000ms">Para quem vende com a gente.</p>
+          <p class="a-up" style="--d:1100ms">Para quem constrói a Motorleads todos os dias.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 2027 · Ato 5 -->
+    <section class="slide s-2027" data-theme="dark" data-act="5" data-name="2027 com força total">
+      <div class="zip" aria-hidden="true"><i style="--y:30%;--k:0"></i><i style="--y:48%;--k:1"></i><i style="--y:64%;--k:2"></i><i style="--y:80%;--k:3"></i></div>
+      <div class="layout">
+        <div class="txt">
+          <span class="emote" style="--d:1400ms" aria-hidden="true">🔥</span>
+          <p class="y2027">2027</p>
+          <h2 class="title a-up" style="--d:700ms">começa com força total</h2>
+          <p class="text a-up" style="--d:800ms">A nossa meta: ajudar você a vender ainda mais.</p>
+          <div class="countdown a-up" style="--d:900ms" data-countdown="2027-01-01T00:00:00-03:00" role="timer" aria-label="Contagem regressiva para 2027">
+            <div class="cd"><b data-u="d">00</b><small>dias</small></div>
+            <div class="cd"><b data-u="h">00</b><small>horas</small></div>
+            <div class="cd"><b data-u="m">00</b><small>min</small></div>
+            <div class="cd"><b data-u="s">00</b><small>seg</small></div>
+          </div>
+          <p class="cd-note a-fade" style="--d:1000ms">até a virada para 2027 (horário de Brasília)</p>
+        </div>
+        <div class="vis">
+          <div class="focos">
+            <span class="pill" style="--d:1000ms">Leads que viram venda</span>
+            <span class="pill" style="--d:1150ms">IA a favor da operação</span>
+            <span class="pill" style="--d:1300ms">Dados do clique à venda</span>
+          </div>
+          <div class="end-actions a-up" style="--d:1500ms">
+            <button class="btn btn-red" type="button" data-action="share">Compartilhar</button>
+            <button class="btn btn-white" type="button" data-action="replay">Ver de novo</button>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Visão publicada em Quem somos: ser a principal referência em tecnologia para marketing digital e vendas automotivas nas Américas.</p>
+    </section>
+
+    <div class="hud" aria-hidden="true">
+      <div class="gearhud" id="gearhud"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div>
+      <span id="counter">01 / 16</span>
+    </div>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </main>
+
+  <button class="nav-arrow next" type="button" aria-label="Próxima tela" data-action="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO: preencha aqui os dados que ainda faltam (ver receita, p. 4).
+   Enquanto um valor estiver null, a tela mostra [X] em vez de estimar.
+   ===================================================================== */
+// Capas dos reels (um quadro de cada vídeo), embutidas para aparecer mesmo sem a pasta conteudo/
+const REEL_POSTERS = ["assets/img/dc2c51f485.jpg", "assets/img/ab1a65fbdb.jpg", "assets/img/a8f87a8c12.jpg", "assets/img/b6abbbee8f.jpg", "assets/img/34625d380d.jpg", "assets/img/2279116620.jpg", "assets/img/2dea74eef7.jpg", "assets/img/9c58e34955.jpg", "assets/img/99ac549149.jpg", "assets/img/efded4be7f.jpg"];
+// Fotos do time, recortadas em quadrado no rosto
+const TEAM_PHOTOS = ["assets/img/e930e11fa7.jpg", "assets/img/34a9788b42.jpg", "assets/img/24c7cbf155.jpg", "assets/img/d8ec16f97f.jpg", "assets/img/1f6ad5ffc9.jpg", "assets/img/0cf7963b05.jpg", "assets/img/e902f03615.jpg", "assets/img/adb44c97e2.jpg", "assets/img/e34b76b652.jpg", "assets/img/2fdab83994.jpg", "assets/img/5904a64ad7.jpg", "assets/img/54d7a52fb9.jpg", "assets/img/7717fd0dab.jpg", "assets/img/f4ee3fa5c3.jpg", "assets/img/c2113f9ab0.jpg", "assets/img/f4b30192bd.jpg", "assets/img/d4d1f67a11.jpg", "assets/img/cbfb374a0c.jpg", "assets/img/159b177058.jpg", "assets/img/5c65574020.jpg", "assets/img/283f056f94.jpg", "assets/img/d8d618c172.jpg", "assets/img/430042c0fe.jpg"];
+
+const CONFIG = {
+  midiaGerenciada2026Mi: 0.8,    // R$ 800 mil em mídia gerenciada (informado pelo Vitor, dez/2026)   // R$ em milhões, ex.: 15.4 (Alisson). Velocímetro não vai ao ar com estimativa.
+  leads2026: null,               // ex.: 1180000 (Alisson)
+  periodo2026: null,             // ex.: "jan a nov/2026"
+  blogs: { total: 135, pt: 87, es: 48, aproximado: true },  // regra de contagem: só blog institucional (Victor)
+  vagasAbertas: 4,               // conferir na semana de publicação
+  whatsapp: '555140637807',      // site (Maya). Newsletter BR usa 5511936215804. Decisão: José
+  whatsappTexto: 'Olá! Vi a retrospectiva Motorleads 2026 e quero conversar.',
+  video: { src: null, poster: null },   // vídeo vertical 30 a 45 s, com legenda queimada
+  // Fotos só com autorização de imagem. Sem "foto", a tela mostra as iniciais.
+  time: [
+    { nome: 'José Albrecht', cargo: 'CEO', foto: null },
+    { nome: 'Alexandre Steinert', cargo: 'CSO', foto: null },
+    { nome: 'Alisson Lima', cargo: 'Head de Performance & Growth', foto: null },
+    { nome: 'Gabriel Carvalho', cargo: 'Channel Sales Manager', foto: null },
+    { nome: 'Bruno Estevam', cargo: 'Latam Sales Manager', foto: null }
+  ],
+  homologacoes: [
+    ['Mitsubishi'], ['DFM'], ['Toyota'], ['Suzuki'], ['Royal Enfield'], ['GAC'],
+    ['Bridgestone'], ['Continental'], ['Vipal'], ['Foton'],
+    ['AutoHonda', 'associação'], ['Assocom / Assobens', 'associação']
+  ],
+  // Preencha as URLs oficiais; redes sem URL não aparecem.
+  redes: [
+    { nome: 'Instagram', url: null }, { nome: 'YouTube', url: null }, { nome: 'LinkedIn', url: null },
+    { nome: 'TikTok', url: null }, { nome: 'Substack', url: null }
+  ],
+  // Reels exibidos na tela 2 (arquivos na pasta conteudo/, ao lado deste index.html)
+  reels: ['DgaMtr2EnpC', 'DdwTps_BZzJ', 'DeCHjDVh_7N', 'Dc6PAYehJgU', 'DaDY0xJhTQJ', 'DZnFzdhB-Ld', 'DXNPVpAvpge', 'DXppG3wjcgw', 'Dezk7gBBiHZ', 'Df4xv8Vh8kb']
+    .map((code, i) => ({ code, src: `conteudo/reel-${String(i + 1).padStart(2, '0')}.mp4`, poster: REEL_POSTERS[i] })),
+  utm: 'utm_source=emm&utm_medium=email&utm_campaign=retrospectiva-2026'
+};
+
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const STATIC = new URLSearchParams(location.search).has('estatico');
+  if (STATIC) document.documentElement.classList.add('static');
+  const RMq = matchMedia('(prefers-reduced-motion: reduce)');
+  const RM = { matches: STATIC };   // as animações sempre rodam; só o modo ?estatico=1 desliga
+  const stage = $('#stage');
+  const slides = $$('.slide', stage);
+  const N = slides.length;
+  const BG = { dark: '#071D2B', red: '#FF0000', gray: '#D7D7D5', white: '#FFFFFF' };
+  const fmtMi = v => v < 1 ? 'R$ ' + Math.round(v * 1000).toLocaleString('pt-BR') + ' mil' : 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- Dados nas telas ---------- */
+  const B = CONFIG.blogs, til = B.aproximado ? '~' : '';
+  $$('[data-bind="blogs.ptChip"]').forEach(e => e.textContent = 'PT ' + til + B.pt);
+  $$('[data-bind="blogs.esChip"]').forEach(e => e.textContent = 'ES ' + til + B.es);
+  $('#barES').style.setProperty('--h', Math.round(B.es / Math.max(B.pt, B.es) * 100) + '%');
+  $('#barPT').style.setProperty('--h', Math.round(B.pt / Math.max(B.pt, B.es) * 100) + '%');
+  $$('[data-count-bind="blogs.total"]').forEach(e => e.dataset.count = B.total);
+  $$('[data-bind="leads"]').forEach(e => e.textContent = CONFIG.leads2026 ? '+ ' + CONFIG.leads2026.toLocaleString('pt-BR') + ' leads gerados' : '+ [X] leads gerados');
+  $$('[data-bind="periodo"]').forEach(e => e.textContent = CONFIG.periodo2026 || '[a confirmar]');
+  $$('[data-bind="vagas"]').forEach(e => e.textContent = CONFIG.vagasAbertas);
+  $$('a[data-utm]').forEach(a => a.href += (a.href.includes('?') ? '&' : '?') + CONFIG.utm);
+  if ($('#ctaWhats')) $('#ctaWhats').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.whatsappTexto);
+  const soc = CONFIG.redes.filter(r => r.url);
+  if ($('#socials')) {
+    $('#socials').innerHTML = soc.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>`).join('<span class="sep">·</span>');
+    if (!soc.length) $('#socials').remove();
+  }
+
+  // Placas de homologação
+  $('#plates').innerHTML = CONFIG.homologacoes.map(([n, t], i) =>
+    `<div class="plate" style="--d:${600 + i * 100}ms">${esc(n)}${t ? `<small>${esc(t)}</small>` : ''}</div>`).join('');
+  // Mosaico do time (fotos na pasta "fotos de funcionarios", recortadas no rosto). Publicar só com autorização de imagem.
+  $('#mosaic').innerHTML = TEAM_PHOTOS.map((src, i) => `<div class="face" style="--d:${120 + i * 35}ms"><img src="${src}" alt=""></div>`).join('')
+    + `<div class="face all" style="--d:${120 + TEAM_PHOTOS.length * 35}ms"><b>e todo o time</b></div>`;
+
+  // Frase digitada palavra por palavra (0,2 a 1,4 s)
+  $$('[data-typing]').forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    const step = Math.min(120, 1200 / words.length);
+    el.innerHTML = words.map((w, i) => `<span class="w" style="--d:${200 + Math.round(i * step)}ms">${esc(w)}</span>`).join(' ');
+  });
+
+  // Vídeo
+  let video = null;
+  if (CONFIG.video.src && $('#vframe')) {
+    const vf = $('#vframe');
+    vf.innerHTML = '';
+    video = document.createElement('video');
+    Object.assign(video, { src: CONFIG.video.src, muted: true, playsInline: true, preload: 'none', loop: false });
+    if (CONFIG.video.poster) video.poster = CONFIG.video.poster;
+    video.setAttribute('playsinline', '');
+    vf.appendChild(video);
+  }
+
+  /* ---------- Grafismos (faixas inclinadas no ângulo da marca) ---------- */
+  const R = '#FF0000', G = '#D7D7D5', W = '#FFFFFF';
+  const GRAFS = {
+    cover: { vb: '0 0 420 420', items: [
+      [10, 40, 30, 120, R], [20, 190, 34, 230, R], [62, 0, 36, 160, R], [78, 175, 42, 245, R],
+      [122, 0, 40, 140, R], [136, 150, 46, 270, R], [176, 0, 244, 74, R], [222, 74, 54, 120, R],
+      [300, 74, 120, 46, R], [262, 214, 42, 206, R], [332, 150, 44, 270, R],
+      [112, 250, 20, 96, G, .92], [150, 262, 20, 104, G, .92], [186, 246, 20, 126, G, .92],
+      [218, 270, 20, 112, G, .88], [130, 356, 18, 64, G, .9], [170, 362, 18, 58, G, .9]] },
+    accent: { vb: '0 0 190 300', items: [[10, 0, 60, 300, R]] },
+    gray: { vb: '0 0 200 300', items: [[10, 0, 70, 300, G, .85]] },
+    light: { vb: '0 0 240 300', items: [[0, 30, 44, 270, W, .55], [64, 0, 60, 300, G, .7]] }
+  };
+  $$('[data-graf]').forEach(el => {
+    const g = GRAFS[el.dataset.graf];
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<svg viewBox="${g.vb}" preserveAspectRatio="xMaxYMax meet">` + g.items.map(([x, y, w, h, c, o], k) => {
+      const s = h * .36;
+      return `<polygon style="--k:${k}" points="${x},${y} ${x + w},${y} ${x + w + s},${y + h} ${x + s},${y + h}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+    }).join('') + '</svg>';
+  });
+
+  /* ---------- Odômetro ---------- */
+  function buildOdo(el) {
+    const s = String(el.dataset.odo);
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', s);
+    el.innerHTML = [...s].map(ch => /\d/.test(ch)
+      ? `<span class="d" aria-hidden="true"><span class="strip">${Array.from({ length: 20 }, (_, k) => `<span>${k % 10}</span>`).join('')}</span></span>`
+      : `<span class="d" aria-hidden="true">${esc(ch)}</span>`).join('');
+  }
+  function runOdo(el) {
+    const digits = String(el.dataset.odo).replace(/\D/g, '');
+    const delay = +(el.dataset.delay || 0), dur = +(el.dataset.dur || 1200);
+    const strips = $$('.strip', el);
+    strips.forEach((st, i) => {
+      const target = 10 + +digits[i];
+      st.getAnimations().forEach(a => a.cancel());
+      st.style.transform = `translateY(${-target * 1.12}em)`;
+      if (RM.matches) return;
+      const k = strips.length > 1 ? i / (strips.length - 1) : 1;
+      st.animate([
+        { transform: 'translateY(0)', easing: 'cubic-bezier(.45,.05,.25,1)' },
+        { transform: `translateY(${-(target + .14) * 1.12}em)`, offset: .86, easing: 'ease-out' },
+        { transform: `translateY(${-target * 1.12}em)` }
+      ], { duration: dur * (.75 + .25 * k), delay, fill: 'both' });
+    });
+  }
+  $$('[data-odo]').forEach(buildOdo);
+
+  /* ---------- Contagem 0 até o total (slide 3) ---------- */
+  function buildCount(el) {
+    const n = String(el.dataset.count).length;
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.dataset.count);
+    el.innerHTML = Array.from({ length: n }, () => '<span class="d" aria-hidden="true">0</span>').join('');
+  }
+  function runCount(el) {
+    const total = +el.dataset.count, boxes = $$('.d', el), len = boxes.length;
+    const paint = v => {
+      const str = String(v).padStart(len, '0');
+      const lead = len - String(v).length;
+      boxes.forEach((b, i) => { b.textContent = str[i]; b.classList.toggle('dim', i < lead); });
+    };
+    cancelAnimationFrame(el._raf); el.classList.remove('done');
+    if (RM.matches) { paint(total); return; }
+    paint(0);
+    const DELAY = 300, DUR = 2600, t0 = performance.now();
+    const step = now => {
+      const u = Math.max(0, Math.min(1, (now - t0 - DELAY) / DUR));
+      const v = Math.round(total * (1 - Math.pow(1 - u, 3)));
+      paint(v);
+      if (u < 1) el._raf = requestAnimationFrame(step);
+      else { el.classList.remove('done'); void el.offsetWidth; el.classList.add('done'); }   // tranco no fim
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+  $$('[data-count]').forEach(buildCount);
+
+  /* ---------- Velocidade da luz: linhas saindo do centro ---------- */
+  const sky = (() => {
+    const cv = document.createElement('canvas');
+    cv.className = 'sky'; cv.setAttribute('aria-hidden', 'true');
+    const ctx = cv.getContext('2d');
+    const PAL = { dark: ['#FF0000', '#FFFFFF', '#FF0000', '#D7D7D5'], red: ['#FFFFFF', '#071D2B', '#FFFFFF'], gray: ['#FF0000', '#071D2B', '#FFFFFF'], white: ['#FF0000', '#071D2B', '#D7D7D5'] };
+    const MAX = 260;
+    const mk = z => { let x, y; do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; } while (Math.abs(x) < .06 && Math.abs(y) < .06); return { x, y, z: z == null ? Math.random() : z, c: Math.random() }; };
+    const stars = Array.from({ length: MAX }, () => mk());
+    let W = 0, H = 0, speed = .05, target = .05, alpha = 1, count = MAX, theme = 'dark', host = null, last = performance.now(), boostUntil = 0, timer = 0;
+    function size() {
+      const r = stage.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function attach(s) {
+      host = s; s.prepend(cv); theme = s.dataset.theme; clearTimeout(timer);
+      const tall = document.documentElement.classList.contains('tall');
+      if (s.classList.contains('s-cover')) {
+        count = tall ? 170 : MAX; alpha = 1; speed = .04; target = .12;
+        timer = setTimeout(() => { target = .95; }, 1200);          // luzes apagam: largada para a velocidade da luz
+      } else {
+        count = tall ? 50 : 80; alpha = theme === 'dark' ? .4 : .3; target = .16;   // viagem continua, discreta, no fundo
+      }
+      size();
+    }
+    function boost() { boostUntil = performance.now() + 450; }
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (host && !STATIC) {
+        const tgt = now < boostUntil ? 3.2 : (isPaused() ? 0 : target);
+        speed += (tgt - speed) * Math.min(1, dt * (now < boostUntil ? 6 : 2.2));
+        ctx.clearRect(0, 0, W, H);
+        const cx = W / 2, cy = H / 2, f = Math.max(W, H) * .5, cols = PAL[theme] || PAL.dark;
+        const px = (s, z) => [cx + s.x * f * (.12 / z), cy + s.y * f * (.12 / z)];
+        ctx.lineCap = 'round';
+        for (let i = 0; i < count; i++) {
+          const st = stars[i];
+          st.z -= speed * dt;
+          if (st.z <= .02) Object.assign(st, mk(1));
+          const tail = Math.min(1.2, st.z + .004 + speed * .09);
+          const [x1, y1] = px(st, tail), [x2, y2] = px(st, st.z);
+          const near = 1 - st.z;
+          ctx.globalAlpha = Math.min(1, near * 1.5) * alpha;
+          ctx.strokeStyle = cols[(st.c * cols.length) | 0];
+          ctx.lineWidth = .4 + near * 2.4;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    addEventListener('resize', () => host && size());
+    requestAnimationFrame(frame);
+    return { attach, boost };
+  })();
+
+  /* ---------- Velocímetro ---------- */
+  const CX = 160, CY = 160, RAD = 128, A0 = 215, SWEEP = 250, T = .8;
+  const pt = (a, r) => { const t = a * Math.PI / 180; return [(CX + r * Math.cos(t)).toFixed(2), (CY - r * Math.sin(t)).toFixed(2)]; };
+  const arc = (f0, f1, r) => { const a = pt(A0 - SWEEP * f0, r), b = pt(A0 - SWEEP * f1, r); return `M${a[0]} ${a[1]} A${r} ${r} 0 ${SWEEP * (f1 - f0) > 180 ? 1 : 0} 1 ${b[0]} ${b[1]}`; };
+  $$('[data-gauge]').forEach(svg => {
+    let h = `<path class="g-track" d="${arc(0, 1, RAD)}"/>`;
+    h += `<path class="g-zone" d="${arc(.86, 1, RAD + 15)}"/>`;
+    h += `<path class="g-prog" d="${arc(0, 1, RAD)}" pathLength="100" style="stroke-dasharray:0 1000"/>`;
+    for (let i = 0; i <= 10; i++) {
+      const a = A0 - SWEEP * i / 10, p1 = pt(a, RAD - 24), p2 = pt(a, RAD - (i % 5 ? 32 : 38));
+      h += `<line class="tick" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/>`;
+    }
+    h += `<g class="g-needle" transform="rotate(${-A0} ${CX} ${CY})"><line x1="${CX - 16}" y1="${CY}" x2="${CX + RAD - 30}" y2="${CY}"/></g>`;
+    h += `<circle cx="${CX}" cy="${CY}" r="11" fill="#fff"/><circle cx="${CX}" cy="${CY}" r="4.5" fill="#FF0000"/>`;
+    svg.innerHTML = h;
+  });
+  let gaugeRAF = 0;
+  const easeInOut = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const easeOut = u => 1 - Math.pow(1 - u, 3);
+  function runGauge(slide) {
+    const svg = $('[data-gauge]', slide); if (!svg) return;
+    const prog = $('.g-prog', svg), needle = $('.g-needle', svg), zone = $('.g-zone', svg), ticks = $$('.tick', svg);
+    const valEl = $('[data-gauge-value]', slide), V = CONFIG.midiaGerenciada2026Mi;
+    const set = f => {
+      prog.style.strokeDasharray = `${(f * 100).toFixed(2)} 1000`;
+      needle.setAttribute('transform', `rotate(${-(A0 - SWEEP * f)} ${CX} ${CY})`);
+      ticks.forEach((t, i) => t.classList.toggle('lit', f > 0 && f + 1e-6 >= i / 10));
+      zone.classList.toggle('lit', f >= .84);
+      valEl.textContent = V == null ? 'R$ [X] mi' : fmtMi(V * f / T);
+    };
+    cancelAnimationFrame(gaugeRAF);
+    if (RM.matches) { set(T); return; }
+    set(0);
+    const t0 = performance.now();
+    const step = now => {
+      const t = (now - t0) / 1000;
+      let f;
+      if (t < .3) f = 0;
+      else if (t < 1.9) f = 1.08 * T * easeInOut((t - .3) / 1.6);          // acelera e passa um pouco
+      else if (t < 2.3) f = T * (1.08 - .08 * easeOut((t - 1.9) / .4));    // volta e assenta no valor real
+      else f = T;
+      set(f);
+      if (t < 2.3) gaugeRAF = requestAnimationFrame(step);
+    };
+    gaugeRAF = requestAnimationFrame(step);
+  }
+
+  /* ---------- Navegação ---------- */
+  const prog = $('#progress');
+  prog.innerHTML = slides.map(() => '<i><b></b></i>').join('');
+  const fills = $$('b', prog);
+  const counter = $('#counter'), gearBoxes = $$('#gearhud b'), gearhud = $('#gearhud'), live = $('#live');
+  let idx = -1, elapsed = 0, last = performance.now(), userPaused = false, holding = false, busy = false;
+  const dur = () => { const v = slides[idx] && slides[idx].dataset.auto; return v == null ? 8000 : +v; };
+  const isPaused = () => userPaused || holding || document.hidden;
+  const applyPause = () => {
+    if (typeof reelsPause === 'function') reelsPause(isPaused());
+    stage.classList.toggle('paused', isPaused());
+    stage.classList.toggle('user-paused', userPaused);
+    if (video && slides[idx].classList.contains('s-video')) isPaused() ? video.pause() : video.play().catch(() => {});
+  };
+
+  function enter(s) {
+    s.classList.remove('is-active'); void s.offsetWidth;      // reinicia todas as animações da tela
+    s.classList.add('is-active');
+    s.removeAttribute('aria-hidden');
+    $$('[data-odo]', s).forEach(runOdo);
+    $$('[data-count]', s).forEach(runCount);
+    $$('[data-num]', s).forEach(runNum);
+    if (s.classList.contains('s-team')) teamStart();
+    if (s.classList.contains('s-reels')) reelsStart();
+    sky.attach(s);
+    runGauge(s);
+    if (video && s.classList.contains('s-video')) { video.currentTime = 0; video.play().catch(() => {}); }
+  }
+  function leave(s) {
+    s.classList.remove('is-active', 'is-leaving');
+    s.style.clipPath = '';
+    s.setAttribute('aria-hidden', 'true');
+    if (s.classList.contains('s-perf')) cancelAnimationFrame(gaugeRAF);
+    if (video && s.classList.contains('s-video')) video.pause();
+    if (s.classList.contains('s-reels')) reelsStop();
+    if (s.classList.contains('s-team')) teamStop();
+  }
+  function chrome(prev) {
+    const s = slides[idx], theme = s.dataset.theme;
+    stage.dataset.theme = theme;
+    stage.dataset.idx = idx + 1;
+    document.body.style.backgroundColor = BG[theme];
+    document.body.classList.toggle('light', theme === 'gray' || theme === 'white');
+    document.querySelector('meta[name=theme-color]').content = BG[theme];
+    counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + N;
+    const act = +s.dataset.act;
+    gearBoxes.forEach((b, i) => b.classList.toggle('on', i + 1 === act));
+    if (prev >= 0 && slides[prev].dataset.act !== s.dataset.act && !RM.matches) {
+      gearhud.classList.remove('shift'); void gearhud.offsetWidth; gearhud.classList.add('shift');
+    }
+    $('.nav-arrow.prev').disabled = idx === 0;
+    $('.nav-arrow.next').disabled = idx === N - 1;
+    fills.forEach((f, i) => f.style.width = i < idx ? '100%' : i > idx ? '0%' : (dur() ? '0%' : '100%'));
+    live.textContent = `Tela ${idx + 1} de ${N}: ${s.dataset.name}`;
+    history.replaceState(null, '', '#' + (idx + 1));
+    // Google Analytics: registra cada tela vista (funciona quando a tag do GA4 for colada no <head>)
+    if (typeof window.gtag === 'function') window.gtag('event', 'retrospectiva_tela', { tela: idx + 1, nome_tela: s.dataset.name });
+  }
+  /* ---------- Onda de redes sociais ---------- */
+  const ICONS = {
+    instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 9.1v5.8l5-2.9z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13.5 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13.5 3.5c.6 2.5 2.4 4 5 4.2"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.8l4.5-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.4c.3 2.9 2.6 5.4 5.6 6.2l1.2-1.4-1.9-.9-.8.8c-1-.5-2-1.5-2.5-2.5l.8-.8-.9-1.9z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24"><text x="12.5" y="19.5" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="20">f</text></svg>',
+    motorleads: '<svg viewBox="0 0 36 24" style="width:60%"><use href="#ml-mark"/></svg>'
+  };
+  // Logos oficiais (embutidos; cópias em assets/). WhatsApp, Instagram, TikTok, YouTube e Facebook oficiais.
+  const LOGO_IMG = {
+    instagram: { src: 'assets/img/1f71632860.png', w: '62%' },
+    youtube: { src: 'assets/img/69501bd0ef.webp', w: '64%' },
+    tiktok: { src: 'assets/img/9a2d71312d.avif', w: '70%' },
+    facebook: { src: 'assets/img/6460443819.webp', w: '100%', bare: true },
+    whatsapp: { src: 'assets/img/7cdcec828c.png', w: '100%', shape: true },
+    motorleads: { src: 'assets/img/6a10e9e588.png', w: '56%' }
+  };
+  const wave = $('#wave');
+  const iconKeys = Object.keys(ICONS), colors = ['c-red', 'c-white', 'c-navy'];
+  const ROWS = 4, COLS = 11, SOC_N = ROWS * COLS;
+  const socs = Array.from({ length: SOC_N }, (_, k) => {
+    const el = document.createElement('span');
+    el.className = 'soc ' + colors[k % 3];
+    const key = iconKeys[(k * 5) % iconKeys.length], img = LOGO_IMG[key];
+    if (img) { el.classList.add(img.shape ? 'shape' : img.bare ? 'bare' : 'img'); el.innerHTML = `<img src="${img.src}" alt="" style="width:${img.w}">`; }
+    else el.innerHTML = ICONS[key];
+    wave.appendChild(el);
+    const row = k % ROWS, col = Math.floor(k / ROWS);
+    return { el, x: -0.04 + 1.08 * (col + .25 + (row % 2) * .5) / COLS + (Math.random() - .5) * .025, dy: -.95 + row * .78, r: 8 + Math.random() * 14, sc: .74 + Math.random() * .34 };
+  });
+  let trans = null;
+
+  /* ---------- Contador genérico: todo número sobe de 0 até o valor ---------- */
+  function runNum(el) {
+    const V = +el.dataset.num, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', pre = el.dataset.pre || '';
+    const fmt = v => pre + v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    cancelAnimationFrame(el._raf);
+    if (RM.matches) { el.textContent = fmt(V); return; }
+    const delay = +(el.dataset.delay || 250), DUR = V > 1000 ? 2200 : 1700, t0 = performance.now();
+    el.textContent = fmt(0);
+    const step = now => {
+      const u = Math.max(0, Math.min(1, (now - t0 - delay) / DUR));
+      const v = V * (1 - Math.pow(1 - u, 3));
+      el.textContent = fmt(dec ? Math.round(v * 10 ** dec) / 10 ** dec : Math.round(v));
+      if (u < 1) el._raf = requestAnimationFrame(step); else { el.classList.remove('landed'); void el.offsetWidth; el.classList.add('landed'); }
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+
+  /* ---------- Mosaico do time: 5 rostos em destaque, trocando ---------- */
+  const mosaicEl = $('#mosaic');
+  let teamTimer = 0, teamDelay = 0, teamLast = [], teamQueue = [];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function teamPick() {
+    if (isPaused()) return;
+    const faces = $$('.face:not(.all)', mosaicEl), sel = [];
+    let guard = 0;
+    while (sel.length < 5 && guard++ < 200) {
+      if (!teamQueue.length) teamQueue = shuffle([...faces.keys()]);      // todo mundo passa pelo destaque
+      const k = teamQueue.shift();
+      if (!teamLast.includes(k) && !sel.includes(k)) sel.push(k); else teamQueue.push(k);
+    }
+    faces.forEach((f, k) => f.classList.toggle('on', sel.includes(k)));
+    mosaicEl.classList.add('picking');
+    teamLast = sel;
+  }
+  function teamStart() {
+    teamStop();
+    if (STATIC) return;
+    teamDelay = setTimeout(() => { teamPick(); teamTimer = setInterval(teamPick, 2600); }, 1400);
+  }
+  function teamStop() {
+    clearTimeout(teamDelay); clearInterval(teamTimer);
+    mosaicEl.classList.remove('picking'); $$('.face', mosaicEl).forEach(f => f.classList.remove('on'));
+    teamLast = [];
+  }
+
+  /* ---------- Contagem regressiva para 2027 ---------- */
+  $$('[data-countdown]').forEach(el => {
+    const target = new Date(el.dataset.countdown).getTime();
+    const u = k => $(`[data-u="${k}"]`, el);
+    const tick2 = () => {
+      let t = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      if (t === 0) { el.classList.add('done'); el.nextElementSibling.textContent = '2027 chegou. Bora vender!'; }
+      const d = Math.floor(t / 86400); t -= d * 86400;
+      const h = Math.floor(t / 3600); t -= h * 3600;
+      const m = Math.floor(t / 60), sec = t - m * 60;
+      const set = (k, v) => { const b = u(k), str = String(v).padStart(2, '0'); if (b.textContent !== str) { b.textContent = str; b.classList.remove('tickd'); void b.offsetWidth; b.classList.add('tickd'); } };
+      set('d', d); set('h', h); set('m', m); set('s', sec);
+    };
+    tick2(); setInterval(tick2, 1000);
+  });
+
+  $$('[data-logo]').forEach(i => { const L = LOGO_IMG[i.dataset.logo]; if (L) i.src = L.src; });
+
+  /* ---------- Vitrine de reels (tela 2) ---------- */
+  const reelTrack = $('#reelTrack');
+  const reelBox = reelTrack.parentElement;
+  reelTrack.innerHTML = CONFIG.reels.map((r, i) =>
+    `<a class="reel" style="--d:${250 + i * 70}ms" href="https://www.instagram.com/reel/${r.code}/" target="_blank" rel="noopener" aria-label="Reel ${i + 1} no Instagram">
+      <img class="reel-poster" src="${r.poster}" alt=""><video data-src="${r.src}" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <img class="reel-ig" src="${LOGO_IMG.instagram.src}" alt="">
+    </a>`).join('');
+  const reelVids = $$('video', reelTrack);
+  reelVids.forEach(v => { v.muted = true; });
+  let reelAnim = null, reelOn = false;
+  const reelIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && reelOn && !isPaused()) v.play().catch(() => {}); else v.pause();
+  }), { root: reelBox, threshold: .05 }) : null;
+  function reelsStart() {
+    reelOn = true;
+    reelVids.forEach(v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; v.load(); } });   // carrega os vídeos só agora
+    if (reelAnim) reelAnim.cancel();
+    const dist = reelTrack.scrollWidth - reelBox.clientWidth;
+    if (dist > 4 && !RM.matches) {
+      reelAnim = reelTrack.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-dist}px)` }],
+        { duration: Math.max(3500, dist / 150 * 1000), delay: 700, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out', fill: 'both' });
+    }
+    if (reelIO) reelVids.forEach(v => { reelIO.unobserve(v); reelIO.observe(v); });
+    else reelVids.forEach(v => v.play().catch(() => {}));
+  }
+  function reelsStop() {
+    reelOn = false;
+    if (reelAnim) { reelAnim.cancel(); reelAnim = null; }
+    reelVids.forEach(v => v.pause());
+  }
+  function reelsPause(p) {
+    if (!reelOn) return;
+    if (reelAnim) p ? reelAnim.pause() : reelAnim.play();
+    if (p) reelVids.forEach(v => v.pause()); else if (reelIO) reelVids.forEach(v => { reelIO.unobserve(v); reelIO.observe(v); });
+  }
+
+
+  function go(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    if (i === idx) return;
+    if (trans) trans.finish();
+    const prev = idx;
+    if (prev < 0 || RM.matches) { if (prev >= 0) leave(slides[prev]); idx = i; elapsed = 0; enter(slides[i]); chrome(prev); return; }
+    const from = slides[prev], to = slides[i];
+    idx = i; elapsed = 0; busy = true;
+    from.classList.add('is-leaving');
+    to.style.clipPath = 'inset(100% 0 0 0)';
+    enter(to);                                               // o conteúdo novo já anima enquanto a onda revela
+    const H = stage.clientHeight, Wd = stage.clientWidth;
+    const size = Math.max(40, Math.min(80, Wd * .052));
+    const amp = size * .6, ph0 = Math.random() * 6, DUR = 1050, t0 = performance.now();
+    const waveY = (xf, edge, ph) => edge + amp * Math.sin(xf * Math.PI * 2.6 + ph);
+    wave.style.setProperty('--s', size + 'px');
+    wave.classList.add('on');
+    let themed = false, raf = 0;
+    const finish = () => {
+      cancelAnimationFrame(raf);
+      to.style.clipPath = '';
+      leave(from);
+      wave.classList.remove('on');
+      if (!themed) chrome(prev);
+      busy = false; trans = null;
+    };
+    const step = now => {
+      const u = Math.min(1, (now - t0) / DUR), p = easeInOut(u);
+      const edge = H + size * 2.4 - p * (H + size * 5);  // sobe de baixo para cima
+      const ph = ph0 + u * 7;
+      const pts = [];
+      for (let k = 0; k <= 30; k++) { const xf = k / 30; pts.push(`${(xf * 100).toFixed(2)}% ${waveY(xf, edge, ph).toFixed(1)}px`); }
+      to.style.clipPath = `polygon(${pts.join(',')},100% ${H + 40}px,0% ${H + 40}px)`;
+      socs.forEach(o => {
+        const y = waveY(o.x, edge, ph) + o.dy * size;
+        o.el.style.transform = `translate(${(o.x * Wd).toFixed(1)}px,${y.toFixed(1)}px) rotate(${(o.r * Math.sin(ph * 1.4 + o.x * 9)).toFixed(1)}deg) scale(${o.sc.toFixed(2)})`;
+      });
+      if (!themed && u >= .5) { themed = true; chrome(prev); }
+      if (u < 1) raf = requestAnimationFrame(step); else finish();
+    };
+    raf = requestAnimationFrame(step);
+    trans = { finish };
+  }
+
+
+  const next = () => go(idx + 1), prevS = () => go(idx - 1);
+
+  function tick(now) {
+    const dt = Math.min(100, now - last); last = now;
+    const d = dur();
+    if (d && !isPaused() && !busy && idx >= 0) {
+      elapsed += dt;
+      fills[idx].style.width = Math.min(100, elapsed / d * 100) + '%';
+      if (elapsed >= d && idx < N - 1) next();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* Toque: lados avançam/voltam, deslizar troca, segurar pausa */
+  let pd = null, holdTimer = 0;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button > 0 || e.target.closest('a,button,video,.share-menu')) { pd = null; return; }
+    pd = { x: e.clientX, y: e.clientY };
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => { holding = true; applyPause(); }, 220);
+  });
+  addEventListener('pointerup', e => {
+    clearTimeout(holdTimer);
+    if (!pd) return;
+    const p = pd; pd = null;
+    if (holding) { holding = false; applyPause(); return; }
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prevS(); return; }
+    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
+    if (idx === 0) return;                                   // na capa, só o botão Começar avança
+    const r = stage.getBoundingClientRect();
+    (e.clientX - r.left < r.width / 2) ? prevS() : next();
+  });
+  addEventListener('pointercancel', () => { clearTimeout(holdTimer); pd = null; if (holding) { holding = false; applyPause(); } });
+  stage.addEventListener('contextmenu', e => e.preventDefault());
+
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); prevS(); break;
+      case ' ': if (!e.target.closest('button,a')) { e.preventDefault(); userPaused = !userPaused; applyPause(); } break;
+      case 'Escape': case 'Home': go(0); break;
+      case 'End': go(N - 1); break;
+    }
+  });
+  document.addEventListener('visibilitychange', applyPause);
+
+  const toast = $('#toast'); let toastT = 0;
+  const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 2200); };
+  const shareMenu = document.createElement('div');
+  shareMenu.className = 'share-menu'; shareMenu.setAttribute('role', 'menu');
+  shareMenu.innerHTML = `<button type="button" data-share="whatsapp" role="menuitem"><img data-logo="whatsapp" alt="">WhatsApp</button>
+    <button type="button" data-share="linkedin" role="menuitem"><span class="li">in</span>LinkedIn</button>
+    <button type="button" data-share="copy" role="menuitem"><span class="cp">🔗</span>Copiar link</button>`;
+  stage.appendChild(shareMenu);
+  $$('[data-logo]', shareMenu).forEach(i => { i.src = LOGO_IMG[i.dataset.logo].src; });
+  const shareUrl = () => location.href.split('#')[0];
+  function share() { shareMenu.classList.toggle('open'); }
+  shareMenu.addEventListener('click', async e => {
+    const b = e.target.closest('[data-share]'); if (!b) return;
+    e.stopPropagation();
+    const url = shareUrl(), txt = 'Olha a retrospectiva 2026 da Motorleads: ';
+    if (b.dataset.share === 'whatsapp') open('https://wa.me/?text=' + encodeURIComponent(txt + url), '_blank', 'noopener');
+    else if (b.dataset.share === 'linkedin') open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url), '_blank', 'noopener');
+    else { try { await navigator.clipboard.writeText(url); say('Link copiado'); } catch (_) { say(url); } }
+    shareMenu.classList.remove('open');
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.share-menu,[data-action=share]')) shareMenu.classList.remove('open'); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-action]'); if (!b) return;
+    const a = b.dataset.action;
+    if (a === 'start') { if (busy || trans) return; sky.boost(); setTimeout(() => go(1), 420); }
+    else if (a === 'next') next();
+    else if (a === 'prev') prevS();
+    else if (a === 'replay') go(0);
+    else if (a === 'share') share();
+    else if (a === 'pause') { userPaused = !userPaused; applyPause(); }
+    else if (a === 'sound') {
+      if (!video) { say('O vídeo ainda está em produção'); return; }
+      video.muted = !video.muted; if (!video.muted) video.play().catch(() => {});
+      $$('[data-action=sound] span').forEach(s => s.textContent = video.muted ? 'Ativar o som' : 'Som ligado');
+    }
+  });
+  addEventListener('resize', () => window.__setMode());
+
+  slides.forEach(s => s.setAttribute('aria-hidden', 'true'));
+  const start = parseInt(location.hash.slice(1), 10);
+  go(start >= 1 && start <= N ? start - 1 : 0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
