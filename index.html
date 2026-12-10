@@ -49,7 +49,7 @@ button{font-family:inherit}
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y pinch-zoom}
 html.tall .stage{width:100vw;height:100vh;height:100dvh}
 html.tall.tablet .stage{width:min(100vw, calc(100dvh * 9 / 16));border-radius:0}
-html.wide{--w:min(1280px, calc(100vw - 168px), calc((100dvh - 56px) * 16 / 9))}
+html.wide{--w:min(calc(100vw - 152px), calc((100dvh - 24px) * 16 / 9))}
 html.wide .stage{width:var(--w);height:calc(var(--w) * 9 / 16);border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.22)}
 
 [data-theme=dark]{--logo-img:var(--logo-escuro);--bg:var(--navy);--fg:#fff;--muted:rgba(255,255,255,.68);--faint:rgba(255,255,255,.16);--accent:var(--red);--logo-mark:var(--red);--logo-text:#fff}
@@ -833,7 +833,7 @@ html.static .agent{border-top-color:var(--red)}
       <div class="layout">
         <div class="txt">
           <p class="kicker a-fade"><i class="bi bi-dinheiro" aria-hidden="true"></i>Performance</p>
-          <p class="money" data-gauge-value>R$ 800 mil</p>
+          <p class="money" data-gauge-value>R$ 5 milhões</p>
           <p class="text" style="color:var(--fg)">gerenciados em mídia em 2026</p>
           <p class="small">Google, Meta, TikTok e ChatGPT Ads. Cada real medido até a venda.</p>
         </div>
@@ -1255,7 +1255,7 @@ const REEL_POSTERS = ["assets/img/dc2c51f485.jpg", "assets/img/ab1a65fbdb.jpg", 
 const TEAM_PHOTOS = ["assets/img/e930e11fa7.jpg", "assets/img/34a9788b42.jpg", "assets/img/24c7cbf155.jpg", "assets/img/d8ec16f97f.jpg", "assets/img/1f6ad5ffc9.jpg", "assets/img/0cf7963b05.jpg", "assets/img/e902f03615.jpg", "assets/img/adb44c97e2.jpg", "assets/img/e34b76b652.jpg", "assets/img/2fdab83994.jpg", "assets/img/5904a64ad7.jpg", "assets/img/54d7a52fb9.jpg", "assets/img/7717fd0dab.jpg", "assets/img/f4ee3fa5c3.jpg", "assets/img/c2113f9ab0.jpg", "assets/img/f4b30192bd.jpg", "assets/img/d4d1f67a11.jpg", "assets/img/cbfb374a0c.jpg", "assets/img/159b177058.jpg", "assets/img/5c65574020.jpg", "assets/img/283f056f94.jpg", "assets/img/d8d618c172.jpg", "assets/img/430042c0fe.jpg"];
 
 const CONFIG = {
-  midiaGerenciada2026Mi: 0.8,    // R$ 800 mil em mídia gerenciada (informado pelo Vitor, dez/2026)   // R$ em milhões, ex.: 15.4 (Alisson). Velocímetro não vai ao ar com estimativa.
+  midiaGerenciada2026Mi: 5,      // R$ 5 milhões em mídia gerenciada (informado pelo Vitor, dez/2026)   // R$ em milhões, ex.: 15.4 (Alisson). Velocímetro não vai ao ar com estimativa.
   leads2026: null,               // ex.: 1180000 (Alisson)
   periodo2026: null,             // ex.: "jan a nov/2026"
   blogs: { total: 135, pt: 87, es: 48, aproximado: true },  // regra de contagem: só blog institucional (Victor)
@@ -1298,7 +1298,7 @@ const CONFIG = {
   const slides = $$('.slide', stage);
   const N = slides.length;
   const BG = { dark: '#071D2B', red: '#FF0000', gray: '#D7D7D5', white: '#FFFFFF' };
-  const fmtMi = v => v < 1 ? 'R$ ' + Math.round(v * 1000).toLocaleString('pt-BR') + ' mil' : 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi';
+  const fmtMi = v => v < 1 ? 'R$ ' + Math.round(v * 1000).toLocaleString('pt-BR') + ' mil' : 'R$ ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + (v < 2 ? ' milhão' : ' milhões');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- Dados nas telas ---------- */
