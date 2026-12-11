@@ -779,6 +779,10 @@ html.static .confra-track{animation:none}
 @keyframes moneyHot{to{text-shadow:0 0 18px rgba(255,0,0,.55)}}
 html.static .g-aura{opacity:1}
 
+/* As faixas de vídeo e de fotos ficam do tamanho da tela (sem isso elas cresciam até o tamanho de todo o conteúdo e sobrava um vão) */
+.s-reels .reels,.s-confra .confra{align-self:stretch!important;width:auto;min-width:0;max-width:none}
+.s-reels .txt{align-self:stretch!important}
+
 /* Modo estático (?estatico=1): tudo pronto, sem animação. Útil para revisão e para gerar imagens. */
 html.static body,html.static .stage *,html.static .stage *::before,html.static .stage *::after{animation:none!important;transition:none!important}
 html.static .speedlines,html.static .warp,html.static .zip,html.static .flag-sweep,html.static .floaty,html.static .car{display:none}
