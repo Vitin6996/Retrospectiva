@@ -863,13 +863,13 @@ html.static .agent{border-top-color:var(--red)}
           <h2 class="cap a-up" style="--d:1500ms">blogs publicados em 2026</h2>
           <p class="text a-up" style="--d:1600ms">Somando o blog da Motorleads e os blogs dos nossos clientes.</p>
           <p class="est a-fade" style="--d:1700ms">*Número estimado.</p>
-          <div class="chips only-tall a-up" style="--d:1600ms"><span class="chip chip-light" data-bind="blogs.totChip">Total 585</span><span class="chip chip-dark" data-bind="blogs.mlChip">Motorleads 135</span></div>
+          <div class="chips only-tall a-up" style="--d:1600ms"><span class="chip chip-light" data-bind="blogs.cliChip">Clientes 450</span><span class="chip chip-dark" data-bind="blogs.mlChip">Motorleads 135</span></div>
         </div>
         <div class="vis only-wide">
           <span class="emote" style="--d:1900ms" aria-hidden="true">✍️</span>
           <div class="bars" aria-hidden="true">
-            <div class="bar pt"><i id="barTot" style="--h:100%;--d:1600ms"></i><small data-bind="blogs.totChip">Total 585</small></div>
-            <div class="bar es"><i id="barML" style="--h:23%;--d:1700ms"></i><small data-bind="blogs.mlChip">Motorleads 135</small></div>
+            <div class="bar pt"><i id="barTot" style="--h:100%;--d:1600ms"></i><small data-bind="blogs.cliChip">Clientes 450</small></div>
+            <div class="bar es"><i id="barML" style="--h:30%;--d:1700ms"></i><small data-bind="blogs.mlChip">Motorleads 135</small></div>
           </div>
         </div>
       </div>
@@ -1363,9 +1363,10 @@ const CONFIG = {
 
   /* ---------- Dados nas telas ---------- */
   const B = CONFIG.blogs;
-  $$('[data-bind="blogs.totChip"]').forEach(e => e.textContent = 'Total ' + B.total);
+  const cli = B.total - B.motorleads;   // blogs dos clientes = total menos os da Motorleads
+  $$('[data-bind="blogs.cliChip"]').forEach(e => e.textContent = 'Clientes ' + cli);
   $$('[data-bind="blogs.mlChip"]').forEach(e => e.textContent = 'Motorleads ' + B.motorleads);
-  $('#barML').style.setProperty('--h', Math.round(B.motorleads / B.total * 100) + '%');
+  $('#barML').style.setProperty('--h', Math.round(B.motorleads / cli * 100) + '%');
   $$('[data-count-bind="blogs.total"]').forEach(e => e.dataset.count = B.total);
   $$('[data-bind="leads"]').forEach(e => e.textContent = CONFIG.leads2026 ? '+ ' + CONFIG.leads2026.toLocaleString('pt-BR') + ' leads gerados' : '+ [X] leads gerados');
   $$('[data-bind="periodo"]').forEach(e => e.textContent = CONFIG.periodo2026 || '[a confirmar]');
