@@ -736,6 +736,22 @@ html.tall .fb-float{width:100%;position:static;margin:0}
 .end-actions .btn{min-height:48px}
 html.tall .s-2027 .end-actions{order:6}
 
+/* Confraternização: carrossel infinito */
+.s-confra .layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;gap:3cqh;padding-top:2cqh}
+.s-confra .txt{max-width:none;align-self:stretch!important}
+.confra{position:relative;margin:0 calc(-1 * var(--px));overflow:hidden;height:52cqh;flex:none}
+html.tall .confra{height:54cqh}
+.confra::before,.confra::after{content:"";position:absolute;top:0;bottom:0;width:var(--px);z-index:2;pointer-events:none}
+.confra::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.confra::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.confra-track{display:flex;gap:max(12px,1.4cqw);height:100%;width:max-content;padding-right:max(12px,1.4cqw);will-change:transform}
+.is-active .confra-track{animation:confraRun var(--dur,40s) linear infinite}
+.stage.paused .confra-track,.confra:hover .confra-track{animation-play-state:paused}
+@keyframes confraRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cf{height:100%;flex:none;border-radius:14px;overflow:hidden;background:#0e2b3e;box-shadow:0 14px 34px rgba(0,0,0,.45);outline:2px solid rgba(255,255,255,.08)}
+.cf img{height:100%;width:auto;display:block}
+html.static .confra-track{animation:none}
+
 /* Modo estático (?estatico=1): tudo pronto, sem animação. Útil para revisão e para gerar imagens. */
 html.static body,html.static .stage *,html.static .stage *::before,html.static .stage *::after{animation:none!important;transition:none!important}
 html.static .speedlines,html.static .warp,html.static .zip,html.static .flag-sweep,html.static .floaty,html.static .car{display:none}
@@ -1184,6 +1200,17 @@ html.static .agent{border-top-color:var(--red)}
       </div>
     </section>
 
+    <!-- CONFRATERNIZAÇÃO · Ato 5 -->
+    <section class="slide s-confra" data-theme="dark" data-act="5" data-auto="12000" data-name="Confraternização">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade">Confraternização Motorleads</p>
+          <h2 class="title a-up" style="--d:150ms">Um brinde a 2026 🥂</h2>
+        </div>
+        <div class="confra a-fade" style="--d:300ms" aria-label="Fotos da confraternização da Motorleads"><div class="confra-track" id="confraTrack"></div></div>
+      </div>
+    </section>
+
     <!-- 14 OBRIGADO · Ato 5 -->
     <section class="slide s-thanks" data-theme="red" data-act="5" data-name="Obrigado">
       <div class="graf" data-graf="light"></div>
@@ -1547,6 +1574,7 @@ const CONFIG = {
     $$('[data-count]', s).forEach(runCount);
     $$('[data-num]', s).forEach(runNum);
     if (s.classList.contains('s-team')) teamStart();
+    if (s.classList.contains('s-confra')) confraStart();
     if (s.classList.contains('s-reels')) reelsStart();
     sky.attach(s);
     runGauge(s);
@@ -1677,6 +1705,17 @@ const CONFIG = {
   });
 
   $$('[data-logo]').forEach(i => { const L = LOGO_IMG[i.dataset.logo]; if (L) i.src = L.src; });
+
+  /* ---------- Carrossel infinito da confraternização ---------- */
+  const CONFRA = [[1, 720], [2, 540], [3, 540], [4, 540], [5, 540]].map(([n, w]) => ({ src: `assets/confra/confra-0${n}.jpg`, w }));
+  const confraTrack = $('#confraTrack');
+  const confraSet = CONFRA.map(f => `<div class="cf"><img src="${f.src}" width="${f.w}" height="960" alt="" decoding="async"></div>`).join('');
+  confraTrack.innerHTML = confraSet.repeat(4);
+  function confraStart() {
+    const half = confraTrack.scrollWidth / 2;
+    if (half > 0) confraTrack.style.setProperty('--dur', (half / 80).toFixed(1) + 's');   // cerca de 80 px por segundo
+  }
+  $$('img', confraTrack).forEach(i => i.addEventListener('load', () => { if (confraTrack.closest('.is-active')) confraStart(); }, { once: true }));
 
   /* ---------- Vitrine de reels (tela 2) ---------- */
   const reelTrack = $('#reelTrack');
