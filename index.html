@@ -225,7 +225,9 @@ html.tall .keywords{font-size:var(--text);gap:.75em;margin-top:1em}
 .bar i{display:block;width:100%;height:var(--h);transform-origin:bottom}
 .bar.pt i{background:#fff}.bar.es i{background:var(--navy)}
 .bar small{font-size:var(--small);font-weight:700;letter-spacing:.06em}
-.is-active .bar i{animation:grow 750ms var(--ease) var(--d) both}
+.is-active .bar i{animation:growUp 750ms var(--ease) var(--d) both}
+@keyframes growUp{from{transform:scaleY(0)}}
+.est{font-size:calc(var(--small) * .85);opacity:.75;margin-top:-.4em}
 @keyframes grow{from{transform:scaleY(0)}}
 .s-blogs .vis .emote{position:absolute;top:-4cqh;right:0}
 html.tall .s-blogs .emote{margin-top:.2em}
@@ -858,19 +860,20 @@ html.static .agent{border-top-color:var(--red)}
             <div class="odo boxes count" data-count-bind="blogs.total"></div>
             <span class="emote only-tall" style="--d:1900ms" aria-hidden="true">✍️</span>
           </div>
-          <h2 class="cap a-up" style="--d:1500ms">blogs publicados no blog da Motorleads em 2026</h2>
-          <p class="text a-up" style="--d:1600ms">Em português e espanhol.</p>
-          <div class="chips only-tall a-up" style="--d:1600ms"><span class="chip chip-light" data-bind="blogs.ptChip">PT ~87</span><span class="chip chip-dark" data-bind="blogs.esChip">ES ~48</span></div>
+          <h2 class="cap a-up" style="--d:1500ms">blogs publicados em 2026</h2>
+          <p class="text a-up" style="--d:1600ms">Somando o blog da Motorleads e os blogs dos nossos clientes.</p>
+          <p class="est a-fade" style="--d:1700ms">*Número estimado.</p>
+          <div class="chips only-tall a-up" style="--d:1600ms"><span class="chip chip-light" data-bind="blogs.totChip">Total 585</span><span class="chip chip-dark" data-bind="blogs.mlChip">Motorleads 135</span></div>
         </div>
         <div class="vis only-wide">
           <span class="emote" style="--d:1900ms" aria-hidden="true">✍️</span>
           <div class="bars" aria-hidden="true">
-            <div class="bar pt"><i id="barPT" style="--h:100%;--d:1600ms"></i><small data-bind="blogs.ptChip">PT ~87</small></div>
-            <div class="bar es"><i id="barES" style="--h:55%;--d:1700ms"></i><small data-bind="blogs.esChip">ES ~48</small></div>
+            <div class="bar pt"><i id="barTot" style="--h:100%;--d:1600ms"></i><small data-bind="blogs.totChip">Total 585</small></div>
+            <div class="bar es"><i id="barML" style="--h:23%;--d:1700ms"></i><small data-bind="blogs.mlChip">Motorleads 135</small></div>
           </div>
         </div>
       </div>
-      <p class="foot">Blog institucional Motorleads, posts em PT e ES marcados como 2026 (sem blogs de clientes). Fonte: inventário do site novo (01/12/2026) e posts de 08/12/2026.</p>
+      <p class="foot">Estimativa interna Motorleads: blogs publicados em 2026 no blog da Motorleads e nos blogs dos clientes. Blog da Motorleads: inventário do site novo (01/12/2026) e posts de 08/12/2026.</p>
     </section>
 
     <!-- 04 VELOCÍMETRO · Ato 2 -->
@@ -1315,7 +1318,7 @@ const CONFIG = {
   midiaGerenciada2026Mi: 5,      // R$ 5 milhões em mídia gerenciada (informado pelo Vitor, dez/2026)   // R$ em milhões, ex.: 15.4 (Alisson). Velocímetro não vai ao ar com estimativa.
   leads2026: null,               // ex.: 1180000 (Alisson)
   periodo2026: null,             // ex.: "jan a nov/2026"
-  blogs: { total: 135, pt: 87, es: 48, aproximado: true },  // regra de contagem: só blog institucional (Victor)
+  blogs: { total: 585, motorleads: 135 },  // total estimado: blog da Motorleads + blogs dos clientes (Vitor, dez/2026); 135 = só o blog da Motorleads
   vagasAbertas: 4,               // conferir na semana de publicação
   whatsapp: '555140637807',      // site (Maya). Newsletter BR usa 5511936215804. Decisão: José
   whatsappTexto: 'Olá! Vi a retrospectiva Motorleads 2026 e quero conversar.',
@@ -1359,11 +1362,10 @@ const CONFIG = {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- Dados nas telas ---------- */
-  const B = CONFIG.blogs, til = B.aproximado ? '~' : '';
-  $$('[data-bind="blogs.ptChip"]').forEach(e => e.textContent = 'PT ' + til + B.pt);
-  $$('[data-bind="blogs.esChip"]').forEach(e => e.textContent = 'ES ' + til + B.es);
-  $('#barES').style.setProperty('--h', Math.round(B.es / Math.max(B.pt, B.es) * 100) + '%');
-  $('#barPT').style.setProperty('--h', Math.round(B.pt / Math.max(B.pt, B.es) * 100) + '%');
+  const B = CONFIG.blogs;
+  $$('[data-bind="blogs.totChip"]').forEach(e => e.textContent = 'Total ' + B.total);
+  $$('[data-bind="blogs.mlChip"]').forEach(e => e.textContent = 'Motorleads ' + B.motorleads);
+  $('#barML').style.setProperty('--h', Math.round(B.motorleads / B.total * 100) + '%');
   $$('[data-count-bind="blogs.total"]').forEach(e => e.dataset.count = B.total);
   $$('[data-bind="leads"]').forEach(e => e.textContent = CONFIG.leads2026 ? '+ ' + CONFIG.leads2026.toLocaleString('pt-BR') + ' leads gerados' : '+ [X] leads gerados');
   $$('[data-bind="periodo"]').forEach(e => e.textContent = CONFIG.periodo2026 || '[a confirmar]');
