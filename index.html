@@ -752,6 +752,33 @@ html.tall .confra{height:54cqh}
 .cf img{height:100%;width:auto;display:block}
 html.static .confra-track{animation:none}
 
+/* Velocímetro no limite: aura, tremida, onda de choque e faíscas */
+.s-perf .vis{position:relative}
+.g-aura{position:absolute;left:50%;top:52%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+  background:radial-gradient(circle,rgba(255,0,0,.55) 0%,rgba(255,0,0,.22) 38%,rgba(255,0,0,0) 68%);filter:blur(8px);transition:opacity .5s}
+.s-perf .gauge{position:relative;z-index:1}
+.maxed .g-aura{opacity:1;animation:auraPulse 1.1s ease-in-out infinite}
+@keyframes auraPulse{0%,100%{transform:translate(-50%,-50%) scale(.92)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+.maxed .gauge{animation:gJitter 90ms steps(2) infinite}
+@keyframes gJitter{0%{transform:translate(.6px,-.4px)}50%{transform:translate(-.6px,.5px)}100%{transform:translate(.4px,.6px)}}
+.slam .gauge{animation:gSlam 420ms cubic-bezier(.3,.7,.4,1),gJitter 90ms steps(2) 420ms infinite}
+@keyframes gSlam{0%{transform:translate(0,0) rotate(0)}15%{transform:translate(5px,-3px) rotate(.8deg)}30%{transform:translate(-4px,3px) rotate(-.7deg)}45%{transform:translate(3px,-2px) rotate(.5deg)}60%{transform:translate(-2px,2px)}80%{transform:translate(1px,-1px)}100%{transform:translate(0,0)}}
+.maxed .g-prog{filter:drop-shadow(0 0 6px rgba(255,0,0,.9)) drop-shadow(0 0 16px rgba(255,0,0,.55));animation:progHeat .5s ease-in-out infinite alternate}
+@keyframes progHeat{to{filter:drop-shadow(0 0 10px rgba(255,0,0,1)) drop-shadow(0 0 26px rgba(255,0,0,.7))}}
+.maxed .g-zone.lit{animation:zoneFlash .32s steps(2) infinite}
+@keyframes zoneFlash{50%{opacity:.35}}
+.maxed .g-needle line{filter:drop-shadow(0 0 5px rgba(255,0,0,.95))}
+.g-wave{fill:none;stroke:var(--red);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.slam .g-wave{animation:gWave 700ms ease-out}
+.slam .g-wave.w2{animation-delay:120ms}
+@keyframes gWave{0%{opacity:.85;transform:scale(.92);stroke-width:5}100%{opacity:0;transform:scale(1.32);stroke-width:1}}
+.g-sparks circle{fill:#ffd2c2;opacity:0}
+.slam .g-sparks circle{animation:gSpark var(--t) ease-out forwards}
+@keyframes gSpark{0%{opacity:1;transform:translate(0,0);fill:#fff}70%{fill:#ff3b1f}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.maxed .money{animation:moneyHot .5s ease-in-out infinite alternate}
+@keyframes moneyHot{to{text-shadow:0 0 18px rgba(255,0,0,.55)}}
+html.static .g-aura{opacity:1}
+
 /* Modo estático (?estatico=1): tudo pronto, sem animação. Útil para revisão e para gerar imagens. */
 html.static body,html.static .stage *,html.static .stage *::before,html.static .stage *::after{animation:none!important;transition:none!important}
 html.static .speedlines,html.static .warp,html.static .zip,html.static .flag-sweep,html.static .floaty,html.static .car{display:none}
@@ -1518,35 +1545,58 @@ const CONFIG = {
     }
     h += `<g class="g-needle" transform="rotate(${-A0} ${CX} ${CY})"><line x1="${CX - 16}" y1="${CY}" x2="${CX + RAD - 30}" y2="${CY}"/></g>`;
     h += `<circle cx="${CX}" cy="${CY}" r="11" fill="#fff"/><circle cx="${CX}" cy="${CY}" r="4.5" fill="#FF0000"/>`;
+    h += `<circle class="g-wave" cx="${CX}" cy="${CY}" r="${RAD + 8}"/><circle class="g-wave w2" cx="${CX}" cy="${CY}" r="${RAD + 8}"/>`;
+    h += `<g class="g-sparks"></g>`;
     svg.innerHTML = h;
+    svg.insertAdjacentHTML('beforebegin', '<div class="g-aura" aria-hidden="true"></div>');
   });
   let gaugeRAF = 0;
   const easeInOut = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const easeOut = u => 1 - Math.pow(1 - u, 3);
   function runGauge(slide) {
     const svg = $('[data-gauge]', slide); if (!svg) return;
-    const prog = $('.g-prog', svg), needle = $('.g-needle', svg), zone = $('.g-zone', svg), ticks = $$('.tick', svg);
+    const vis = svg.parentElement;
+    const prog = $('.g-prog', svg), needle = $('.g-needle', svg), zone = $('.g-zone', svg), ticks = $$('.tick', svg), sparks = $('.g-sparks', svg);
     const valEl = $('[data-gauge-value]', slide), V = CONFIG.midiaGerenciada2026Mi;
+    const showVal = f => { valEl.textContent = V == null ? 'R$ [X] mi' : fmtMi(V * Math.min(1, f)); };
     const set = f => {
-      prog.style.strokeDasharray = `${(f * 100).toFixed(2)} 1000`;
+      prog.style.strokeDasharray = `${(Math.min(1, f) * 100).toFixed(2)} 1000`;
       needle.setAttribute('transform', `rotate(${-(A0 - SWEEP * f)} ${CX} ${CY})`);
       ticks.forEach((t, i) => t.classList.toggle('lit', f > 0 && f + 1e-6 >= i / 10));
       zone.classList.toggle('lit', f >= .84);
-      valEl.textContent = V == null ? 'R$ [X] mi' : fmtMi(V * f / T);
+    };
+    // batida no limite: tremida forte, onda de choque e faíscas saindo do fim da escala
+    const [sx, sy] = pt(A0 - SWEEP, RAD);
+    const slam = () => {
+      vis.classList.remove('slam'); void vis.offsetWidth; vis.classList.add('slam');
+      sparks.innerHTML = Array.from({ length: 10 }, () => {
+        const a = (-70 + Math.random() * 160) * Math.PI / 180, d = 26 + Math.random() * 38;
+        return `<circle cx="${sx}" cy="${sy}" r="${(1.6 + Math.random() * 2.2).toFixed(1)}" style="--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--t:${(380 + Math.random() * 320) | 0}ms"/>`;
+      }).join('');
     };
     cancelAnimationFrame(gaugeRAF);
-    if (RM.matches) { set(T); return; }
-    set(0);
-    const t0 = performance.now();
+    vis.classList.remove('maxed', 'slam'); sparks.innerHTML = '';
+    if (RM.matches) { set(1); showVal(1); vis.classList.add('maxed'); return; }
+    set(0); showVal(0);
+    const t0 = performance.now(), HIT = 2.0, CYCLE = 3.2;
+    let lastCycle = -1, frozen = 0, tPause = 0;
     const step = now => {
-      const t = (now - t0) / 1000;
+      gaugeRAF = requestAnimationFrame(step);
+      if (isPaused()) { if (!tPause) tPause = now; return; }          // pausa congela o ponteiro
+      if (tPause) { frozen += now - tPause; tPause = 0; }
+      const t = (now - t0 - frozen) / 1000;
       let f;
       if (t < .3) f = 0;
-      else if (t < 1.9) f = 1.08 * T * easeInOut((t - .3) / 1.6);          // acelera e passa um pouco
-      else if (t < 2.3) f = T * (1.08 - .08 * easeOut((t - 1.9) / .4));    // volta e assenta no valor real
-      else f = T;
+      else if (t < HIT) { const u = (t - .3) / (HIT - .3); f = u * u * (2 - u); showVal(f); }   // pé no fundo, chega rápido
+      else {
+        const k = Math.floor((t - HIT) / CYCLE), ph = (t - HIT) % CYCLE;
+        if (k !== lastCycle) { lastCycle = k; slam(); if (k === 0) { vis.classList.add('maxed'); showVal(1); } }
+        // preso no limite: tremendo contra o batente
+        f = 1 - .006 - .012 * Math.abs(Math.sin(t * 61)) - .006 * Math.random();
+        // de vez em quando recua um pouco e tenta passar de novo
+        if (ph > 2.35) f -= .09 * Math.sin(Math.PI * (ph - 2.35) / (CYCLE - 2.35));
+      }
       set(f);
-      if (t < 2.3) gaugeRAF = requestAnimationFrame(step);
     };
     gaugeRAF = requestAnimationFrame(step);
   }
@@ -1584,7 +1634,7 @@ const CONFIG = {
     s.classList.remove('is-active', 'is-leaving');
     s.style.clipPath = '';
     s.setAttribute('aria-hidden', 'true');
-    if (s.classList.contains('s-perf')) cancelAnimationFrame(gaugeRAF);
+    if (s.classList.contains('s-perf')) { cancelAnimationFrame(gaugeRAF); const gv = $('[data-gauge]', s); if (gv) gv.parentElement.classList.remove('maxed', 'slam'); }
     if (video && s.classList.contains('s-video')) video.pause();
     if (s.classList.contains('s-reels')) reelsStop();
     if (s.classList.contains('s-team')) teamStop();
