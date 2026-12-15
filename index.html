@@ -248,7 +248,8 @@ html.wide .s-perf .layout{grid-template-columns:1.05fr .95fr}
 html.wide .s-perf .gauge{max-height:60cqh}
 html.tall .s-perf .vis{order:-1;width:100%;max-width:440px;align-self:center}
 html.tall .s-perf .txt{align-items:center;text-align:center;gap:calc(var(--gap) * .6)}
-html.tall .s-perf .money{font-size:min(12.5cqw,6.6cqh)}
+html.tall .s-perf .money{font-size:min(10cqw,5.4cqh)}
+html.wide .s-perf .money{font-size:calc(var(--num) * .5)}
 
 /* ---------- 05 MotorCore ---------- */
 .beam{position:absolute;z-index:1;left:0;top:16%;width:78%;height:68%;pointer-events:none;opacity:0;
@@ -707,18 +708,18 @@ html.tall .sumgrid{grid-template-columns:1fr 1fr}
 html.tall .sum b{font-size:calc(var(--title) * .95)}
 
 /* Mosaico do time */
-.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%}
+.mosaic{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}
 .face{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--gray);transition:transform .7s cubic-bezier(.3,1.3,.5,1),filter .7s ease,box-shadow .7s ease}
 .face img{width:100%;height:100%;object-fit:cover;display:block}
 .is-active .face{animation:faceIn 500ms cubic-bezier(.3,1.4,.5,1) var(--d) both}
 @keyframes faceIn{from{opacity:0;transform:scale(.6)}}
 .mosaic.picking .face:not(.on):not(.all){filter:brightness(.42) saturate(.5);transform:scale(.93)}
 .face.on{transform:scale(1.1);z-index:2;box-shadow:0 0 0 3px var(--red),0 12px 26px rgba(7,29,43,.35)}
-.face.all{background:var(--red);display:grid;place-items:center;text-align:center;padding:6px}
-.face.all b{color:#fff;font-size:max(10px,.95cqw);font-weight:700;line-height:1.15}
+.face.all{background:var(--red);display:grid;place-items:center;text-align:center;padding:6px;grid-column:span 3;aspect-ratio:auto}
+.face.all b{color:#fff;font-size:max(12px,1.3cqw);font-weight:700;line-height:1.15}
 html.wide .s-team .layout{grid-template-columns:.8fr 1.2fr}
 html.tall .mosaic{grid-template-columns:repeat(5,1fr);gap:3px}
-html.tall .face.all{grid-column:span 2;aspect-ratio:auto}
+html.tall .face.all{grid-column:span 5;min-height:44px}
 html.tall .face.all b{font-size:13px}
 
 /* Menu de compartilhar */
@@ -784,6 +785,14 @@ html.static .g-aura{opacity:1}
 /* As faixas de vídeo e de fotos ficam do tamanho da tela (sem isso elas cresciam até o tamanho de todo o conteúdo e sobrava um vão) */
 .s-reels .reels,.s-confra .confra{align-self:stretch!important;width:auto;min-width:0;max-width:none}
 .s-reels .txt{align-self:stretch!important}
+
+/* 812 reuniões: um ponto por reunião */
+.mdots{display:grid;grid-template-columns:repeat(28,1fr);gap:max(2px,.3cqw);width:min(36cqw,58cqh * 28 / 29);aspect-ratio:28 / 29;margin:auto}
+.mdots i{aspect-ratio:1;border-radius:50%;background:var(--red);opacity:0}
+.is-active .mdots i{animation:dotIn 320ms ease-out calc(300ms + var(--k) * 2.6ms) both}
+html.static .mdots i{opacity:1}
+html.tall .mdots{width:min(74cqw,30cqh * 28 / 29)}
+.s-reun .vis{display:grid;place-items:center}
 
 /* Modo estático (?estatico=1): tudo pronto, sem animação. Útil para revisão e para gerar imagens. */
 html.static body,html.static .stage *,html.static .stage *::before,html.static .stage *::after{animation:none!important;transition:none!important}
@@ -882,8 +891,8 @@ html.static .agent{border-top-color:var(--red)}
       <div class="layout">
         <div class="txt">
           <p class="kicker a-fade"><i class="bi bi-dinheiro" aria-hidden="true"></i>Performance</p>
-          <p class="money" data-gauge-value>R$ 5 milhões</p>
-          <p class="text" style="color:var(--fg)">gerenciados em mídia em 2026</p>
+          <p class="money" data-gauge-value>R$ 17,5 milhões</p>
+          <p class="text" style="color:var(--fg)">geridos em mídia no ano de 2026</p>
           <p class="small">Google, Meta, TikTok e ChatGPT Ads. Cada real medido até a venda.</p>
         </div>
         <div class="vis">
@@ -892,6 +901,20 @@ html.static .agent{border-top-color:var(--red)}
         </div>
       </div>
       <p class="foot">Mídia gerenciada: investimento dos clientes administrado pela Motorleads, não faturamento. Período: <span data-bind="periodo">[a confirmar]</span>. Resultados internos Motorleads.</p>
+    </section>
+
+    <!-- REUNIÕES · Ato 2 -->
+    <section class="slide s-reun" data-theme="white" data-act="2" data-name="Reuniões de vendas">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-experiencia" aria-hidden="true"></i>Vendas</p>
+          <p class="mega" data-num="812">812</p>
+          <h2 class="title a-up" style="--d:1500ms">reuniões de vendas realizadas em 2026</h2>
+          <p class="up a-up" style="--d:1700ms">cerca de 3 reuniões por dia útil</p>
+        </div>
+        <div class="vis"><div class="mdots" data-dots="812" aria-hidden="true"></div></div>
+      </div>
+      <p class="foot">812 reuniões ÷ 261 dias úteis de 2026 (segunda a sexta, sem descontar feriados) = 3,1 por dia útil. Resultados internos Motorleads, 2026. Cada ponto é uma reunião.</p>
     </section>
 
     <!-- 05 MOTORCORE · Ato 3 -->
@@ -1179,7 +1202,7 @@ html.static .agent{border-top-color:var(--red)}
       <div class="graf" data-graf="gray"></div>
       <div class="layout">
         <div class="txt">
-          <div class="count-big"><div class="odo plain" data-odo="5" data-delay="0" data-dur="900"></div><span class="emote" style="--d:2000ms" aria-hidden="true">📍</span></div>
+          <div class="count-big"><div class="odo plain" data-odo="6" data-delay="0" data-dur="900"></div><span class="emote" style="--d:2000ms" aria-hidden="true">📍</span></div>
           <h2 class="title a-up" style="--d:300ms">eventos em 2026</h2>
           <p class="text a-up" style="--d:400ms">2 deles feitos pela Motorleads. Onde o mercado se encontrou, a gente estava.</p>
         </div>
@@ -1190,11 +1213,12 @@ html.static .agent{border-top-color:var(--red)}
             <li style="--i:1"><b>2º Digital Day <span class="own">evento Motorleads</span></b><small>sede do TikTok · São Paulo</small></li>
             <li style="--i:2"><b>ExpoFenabrave</b><small>17 a 19/08 · São Paulo Expo</small></li>
             <li style="--i:3"><b>Dealer Night <span class="own">evento Motorleads</span></b><small>18/08 · Hotel Unique · São Paulo</small></li>
-            <li style="--i:4"><b>Fenatran</b><small>9 a 13/11 · São Paulo Expo</small></li>
+            <li style="--i:4"><b>Expointer</b><small>29/08 a 06/09 · Esteio · RS</small></li>
+            <li style="--i:5"><b>Fenatran</b><small>9 a 13/11 · São Paulo Expo</small></li>
           </ol>
         </div>
       </div>
-      <p class="foot">Fontes: posts do blog Motorleads de 18/02, 24/02, 28/08, 31/08 e 06/11/2026.</p>
+      <p class="foot">Fontes: posts do blog Motorleads de 18/02, 24/02, 28/08, 31/08 e 06/11/2026. Expointer: datas informadas pela Motorleads.</p>
     </section>
 
     <!-- 11 PARCERIAS · Ato 4 -->
@@ -1312,10 +1336,10 @@ html.static .agent{border-top-color:var(--red)}
 // Capas dos reels (um quadro de cada vídeo), embutidas para aparecer mesmo sem a pasta conteudo/
 const REEL_POSTERS = ["assets/img/dc2c51f485.jpg", "assets/img/ab1a65fbdb.jpg", "assets/img/a8f87a8c12.jpg", "assets/img/b6abbbee8f.jpg", "assets/img/34625d380d.jpg", "assets/img/2279116620.jpg", "assets/img/2dea74eef7.jpg", "assets/img/9c58e34955.jpg", "assets/img/99ac549149.jpg", "assets/img/efded4be7f.jpg"];
 // Fotos do time, recortadas em quadrado no rosto
-const TEAM_PHOTOS = ["assets/img/e930e11fa7.jpg", "assets/img/34a9788b42.jpg", "assets/img/24c7cbf155.jpg", "assets/img/d8ec16f97f.jpg", "assets/img/1f6ad5ffc9.jpg", "assets/img/0cf7963b05.jpg", "assets/img/e902f03615.jpg", "assets/img/adb44c97e2.jpg", "assets/img/e34b76b652.jpg", "assets/img/2fdab83994.jpg", "assets/img/5904a64ad7.jpg", "assets/img/54d7a52fb9.jpg", "assets/img/7717fd0dab.jpg", "assets/img/f4ee3fa5c3.jpg", "assets/img/c2113f9ab0.jpg", "assets/img/f4b30192bd.jpg", "assets/img/d4d1f67a11.jpg", "assets/img/cbfb374a0c.jpg", "assets/img/159b177058.jpg", "assets/img/5c65574020.jpg", "assets/img/283f056f94.jpg", "assets/img/d8d618c172.jpg", "assets/img/430042c0fe.jpg"];
+const TEAM_PHOTOS = ["assets/img/e930e11fa7.jpg", "assets/img/34a9788b42.jpg", "assets/img/24c7cbf155.jpg", "assets/img/d8ec16f97f.jpg", "assets/img/1f6ad5ffc9.jpg", "assets/img/0cf7963b05.jpg", "assets/img/e902f03615.jpg", "assets/img/adb44c97e2.jpg", "assets/img/e34b76b652.jpg", "assets/img/2fdab83994.jpg", "assets/img/5904a64ad7.jpg", "assets/img/54d7a52fb9.jpg", "assets/img/7717fd0dab.jpg", "assets/img/f4ee3fa5c3.jpg", "assets/img/c2113f9ab0.jpg", "assets/img/f4b30192bd.jpg", "assets/img/d4d1f67a11.jpg", "assets/img/cbfb374a0c.jpg", "assets/img/159b177058.jpg", "assets/img/5c65574020.jpg", "assets/img/283f056f94.jpg", "assets/img/d8d618c172.jpg", "assets/img/430042c0fe.jpg", "assets/img/time-24.jpg", "assets/img/time-25.jpg"];
 
 const CONFIG = {
-  midiaGerenciada2026Mi: 5,      // R$ 5 milhões em mídia gerenciada (informado pelo Vitor, dez/2026)   // R$ em milhões, ex.: 15.4 (Alisson). Velocímetro não vai ao ar com estimativa.
+  midiaGerenciada2026Mi: 17.5,   // R$ 17,5 milhões em mídia gerenciada no ano (informado pelo Vitor, dez/2026)   // R$ em milhões, ex.: 15.4 (Alisson). Velocímetro não vai ao ar com estimativa.
   leads2026: null,               // ex.: 1180000 (Alisson)
   periodo2026: null,             // ex.: "jan a nov/2026"
   blogs: { total: 585, motorleads: 135 },  // total estimado: blog da Motorleads + blogs dos clientes (Vitor, dez/2026); 135 = só o blog da Motorleads
@@ -1715,6 +1739,9 @@ const CONFIG = {
     };
     el._raf = requestAnimationFrame(step);
   }
+
+  // Pontos das reuniões: um ponto por reunião (812 = 28 colunas x 29 linhas)
+  $$('[data-dots]').forEach(el => { el.innerHTML = Array.from({ length: +el.dataset.dots }, (_, i) => `<i style="--k:${i}"></i>`).join(''); });
 
   /* ---------- Mosaico do time: 5 rostos em destaque, trocando ---------- */
   const mosaicEl = $('#mosaic');
