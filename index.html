@@ -786,13 +786,14 @@ html.static .g-aura{opacity:1}
 .s-reels .reels,.s-confra .confra{align-self:stretch!important;width:auto;min-width:0;max-width:none}
 .s-reels .txt{align-self:stretch!important}
 
-/* 812 reuniões: um ponto por reunião */
-.mdots{display:grid;grid-template-columns:repeat(28,1fr);gap:max(2px,.3cqw);width:min(36cqw,58cqh * 28 / 29);aspect-ratio:28 / 29;margin:auto}
-.mdots i{aspect-ratio:1;border-radius:50%;background:var(--red);opacity:0}
-.is-active .mdots i{animation:dotIn 320ms ease-out calc(300ms + var(--k) * 2.6ms) both}
-html.static .mdots i{opacity:1}
-html.tall .mdots{width:min(74cqw,30cqh * 28 / 29)}
-.s-reun .vis{display:grid;place-items:center}
+/* 812 reuniões: três cartões leves (só opacidade e deslocamento) */
+.s-reun .vis{display:grid;align-items:center}
+.rstats{list-style:none;margin:0;padding:0;display:grid;gap:max(10px,1.4cqh);width:100%;max-width:34em;justify-self:end}
+.rstats li{display:flex;align-items:center;gap:1.6cqw;padding:max(10px,1.5cqh) max(16px,1.8cqw);border:2px solid var(--navy);border-top:6px solid var(--red);background:#fff}
+.rstats b{font-size:calc(var(--num) * .3);line-height:1;color:var(--red);font-weight:800;min-width:2.5ch;flex:none}
+.rstats span{font-size:calc(var(--title) * .55);font-weight:600;line-height:1.2;color:var(--navy)}
+html.tall .rstats b{font-size:min(11cqw,5cqh)}
+html.tall .rstats span{font-size:max(15px,4cqw)}
 
 /* Modo estático (?estatico=1): tudo pronto, sem animação. Útil para revisão e para gerar imagens. */
 html.static body,html.static .stage *,html.static .stage *::before,html.static .stage *::after{animation:none!important;transition:none!important}
@@ -912,9 +913,15 @@ html.static .agent{border-top-color:var(--red)}
           <h2 class="title a-up" style="--d:1500ms">reuniões de vendas realizadas em 2026</h2>
           <p class="up a-up" style="--d:1700ms">cerca de 3 reuniões por dia útil</p>
         </div>
-        <div class="vis"><div class="mdots" data-dots="812" aria-hidden="true"></div></div>
+        <div class="vis">
+          <ul class="rstats">
+            <li class="a-up" style="--d:700ms"><b>3,1</b><span>reuniões por dia útil</span></li>
+            <li class="a-up" style="--d:900ms"><b>68</b><span>reuniões por mês, em média</span></li>
+            <li class="a-up" style="--d:1100ms"><b>261</b><span>dias úteis em 2026</span></li>
+          </ul>
+        </div>
       </div>
-      <p class="foot">812 reuniões ÷ 261 dias úteis de 2026 (segunda a sexta, sem descontar feriados) = 3,1 por dia útil. Resultados internos Motorleads, 2026. Cada ponto é uma reunião.</p>
+      <p class="foot">812 reuniões ÷ 261 dias úteis de 2026 (segunda a sexta, sem descontar feriados) = 3,1 por dia útil; ÷ 12 meses = 68 por mês. Resultados internos Motorleads, 2026.</p>
     </section>
 
     <!-- 05 MOTORCORE · Ato 3 -->
@@ -1739,9 +1746,6 @@ const CONFIG = {
     };
     el._raf = requestAnimationFrame(step);
   }
-
-  // Pontos das reuniões: um ponto por reunião (812 = 28 colunas x 29 linhas)
-  $$('[data-dots]').forEach(el => { el.innerHTML = Array.from({ length: +el.dataset.dots }, (_, i) => `<i style="--k:${i}"></i>`).join(''); });
 
   /* ---------- Mosaico do time: 5 rostos em destaque, trocando ---------- */
   const mosaicEl = $('#mosaic');
