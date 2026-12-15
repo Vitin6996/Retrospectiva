@@ -381,7 +381,7 @@ html.tall .tread{height:7px;margin-top:5px}
 .car{position:absolute;z-index:2;left:calc(var(--dot) / 2 - 13px);top:calc(var(--row) / 2 - 13px);width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,0,0,.25);opacity:0}
 .car img{width:17px;height:auto;display:block}
 .is-active .car{animation:drive 1500ms cubic-bezier(.45,.05,.4,1) 300ms both}
-@keyframes drive{0%{opacity:1;transform:translateY(0)}92%{opacity:1}100%{opacity:1;transform:translateY(calc(var(--row) * 4))}}
+@keyframes drive{0%{opacity:1;transform:translateY(0)}92%{opacity:1}100%{opacity:1;transform:translateY(calc(var(--row) * 5))}}
 .s-events .count-big{display:flex;align-items:flex-end;gap:.4em}
 
 html.wide .s-events .layout{grid-template-columns:.9fr 1.1fr}
@@ -391,7 +391,31 @@ html.tall .s-events .odo{font-size:min(16cqw,8cqh)}
 html.tall .s-events .graf{display:none}
 
 /* ---------- 11 Parcerias ---------- */
-.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw}
+.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:max(8px,.9cqw);width:100%}
+.selo{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 574 445'%3E%3Cpath d='M573.82 335.65l-114.97 0 -56.53 -166.17 -112.86 0c15.83,-45.77 31.66,-91.54 47.49,-137.3 5.59,-16.2 20.83,-27.06 37.96,-27.06l86.34 0 55.93 164.36 56.63 166.17z'/%3E%3Cpath d='M495.91 444.19l-201.3 0c-17.18,0 -32.46,-10.93 -38.01,-27.19l-27.77 -81.35 -56.53 -166.17 -114.96 0 47.39 -137.3c5.59,-16.2 20.84,-27.06 37.96,-27.06l90.86 0 55.93 164.36c18.88,55.39 37.76,110.78 56.63,166.17l112.76 0 37.05 108.54z'/%3E%3Cpolygon points='113.96,335.65 0,335.65 57.33,169.48'/%3E%3C/svg%3E");
+  position:relative;display:flex;flex-direction:column;width:calc((100% - 4 * max(8px,.9cqw)) / 5);font-size:max(7.5px,.82cqw);background:linear-gradient(155deg,#103349 0%,#061826 78%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);border-radius:.8em;overflow:hidden;isolation:isolate;color:#fff;text-align:left}
+.selo::after{content:"";position:absolute;right:-30%;top:-20%;width:72%;height:140%;z-index:-1;transform:skewX(18.8deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 14px,rgba(255,255,255,0) 14px 34px)}
+.selo-top{display:flex;align-items:center;justify-content:space-between;padding:1.05em 1.1em 0}
+.selo-m{display:block;width:1.95em;height:1.5em;background:var(--red);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.selo-flag{flex:none;display:block;width:2.15em;height:1.5em;border-radius:.18em;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.selo-br{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 21'%3E%3Crect width='30' height='21' fill='%23009739'/%3E%3Cpath d='M15 2.4 27.2 10.5 15 18.6 2.8 10.5z' fill='%23FEDD00'/%3E%3Ccircle cx='15' cy='10.5' r='4.5' fill='%23012169'/%3E%3Cpath d='M10.8 9.2a8.8 8.8 0 0 1 8.5 2.9' fill='none' stroke='%23fff' stroke-width='.95'/%3E%3C/svg%3E")}
+.selo-co{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 21'%3E%3Crect width='30' height='10.5' fill='%23FFCD00'/%3E%3Crect y='10.5' width='30' height='5.25' fill='%23003087'/%3E%3Crect y='15.75' width='30' height='5.25' fill='%23C8102E'/%3E%3C/svg%3E")}
+.selo-logo{display:grid;place-items:center;height:6.5em;padding:.45em 1.25em .55em}
+.selo-logo img{display:block;max-width:100%;max-height:100%;height:auto;object-fit:contain}
+.selo-tarja{position:relative;align-self:flex-start;margin:0 0 1.15em;padding:.52em 1.5em .52em 1.1em;font-size:.92em;font-weight:600;line-height:1.2;white-space:nowrap;isolation:isolate}
+.selo-tarja::before{content:"";position:absolute;inset:0 0 0 -1em;z-index:-1;background:var(--red);transform:skewX(-18.8deg);transform-origin:0 100%}
+.is-active .selo{animation:plateIn 380ms cubic-bezier(.3,1.35,.5,1) var(--d) both}
+html.wide .s-parc .layout{grid-template-columns:.62fr 1.38fr}
+html.tall .selo{width:calc((100% - 2 * 6px) / 3);font-size:max(6.4px,2.4cqw)}
+html.tall .selo-m{display:none}
+html.tall .selo-top{justify-content:flex-end}
+html.tall .selo-tarja{white-space:normal;padding-right:1em;font-size:.84em}
+html.tall .selo-logo{height:3.7em;padding:.2em .9em .3em}
+html.tall .selo-top{padding-top:.8em}
+html.tall .selo-tarja{margin-bottom:.7em;padding-top:.4em;padding-bottom:.4em}
+html.tall .s-parc .seals,html.tall .s-parc .newline{display:none}
+html.tall .plates{gap:5px}
+
 .plate{position:relative;overflow:hidden;background:#fff;border:1.5px solid var(--navy);min-height:10cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5em;font-size:var(--small);font-weight:700;line-height:1.15}
 .plate small{font-weight:400;font-size:.76em;color:var(--muted);letter-spacing:.05em;margin-top:.2em}
 .plate::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(215,215,213,.95) 50%,transparent 65%);transform:translateX(-130%)}
@@ -1104,51 +1128,6 @@ html.static .agent{border-top-color:var(--red)}
       <p class="foot">Meta Insights, 1º jan a 9 dez de 2026. Percentuais: aumento informado pela Meta.</p>
     </section>
 
-    <!-- DADOS 7 · CONVERSA -->
-    <section class="slide s-data s-conversa" data-theme="gray" data-act="3" data-name="Instagram: conversa">
-      <div class="layout">
-        <div class="txt">
-          <p class="kicker a-fade"><img class="k-logo" data-logo="instagram" alt="">Instagram: a conversa</p>
-        </div>
-        <div class="halves">
-          <div class="half a-up" style="--d:200ms"><p class="mega-s" data-num="7.5" data-dec="1" data-suf=" mil" data-delay="200">7,5 mil</p><p class="cap">interações com o conteúdo</p><p class="up">aumento de 98,3%</p></div>
-          <div class="half a-up" style="--d:500ms"><p class="mega-s" data-num="2.3" data-dec="1" data-suf=" mil" data-delay="500">2,3 mil</p><p class="cap">cliques no link do Instagram</p><p class="up">aumento de 171,8%</p></div>
-        </div>
-      </div>
-      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026. Percentuais: aumento informado pela Meta.</p>
-    </section>
-
-    <!-- DADOS 8 · SEGUIDORES -->
-    <section class="slide s-data s-seguidores" data-theme="white" data-act="3" data-name="Novos seguidores">
-      <div class="layout">
-        <div class="txt">
-          <p class="kicker a-fade"><img class="k-logo" data-logo="instagram" alt="">Instagram</p>
-          <p class="mega" data-num="1.3" data-dec="1" data-suf=" mil">1,3 mil</p>
-          <h2 class="title a-up" style="--d:1500ms">novos seguidores entraram na nossa história em 2026</h2>
-        </div>
-        <div class="vis">
-          <div class="perfil a-up" style="--d:900ms"><b data-num="6.4" data-dec="1" data-suf=" mil" data-delay="900">6,4 mil</b><span>visitas ao nosso perfil</span></div>
-          <div class="plus" aria-hidden="true"><i style="--k:0">+1</i><i style="--k:1">+1</i><i style="--k:2">+1</i><i style="--k:3">+1</i><i style="--k:4">+1</i><i style="--k:5">+1</i><i style="--k:6">+1</i><i style="--k:7">+1</i></div>
-        </div>
-      </div>
-      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026.</p>
-    </section>
-
-    <!-- DADOS 9 · FACEBOOK -->
-    <section class="slide s-data s-facebook" data-theme="dark" data-act="3" data-name="Pitada de Facebook">
-      <div class="layout">
-        <div class="txt">
-          <p class="kicker a-fade">Pitada de Facebook</p>
-          <h2 class="title-xl a-up" style="--d:100ms">O Facebook também veio pra festa</h2>
-          <p class="mega" data-num="453">453</p>
-          <p class="cap a-up" style="--d:1500ms">visualizações</p>
-          <p class="text a-up" style="--d:1600ms">Gente que chegou na hora certa, pegou um café e ficou olhando o movimento. Convidado discreto, mas que marcou presença. ☕</p>
-        </div>
-        <div class="vis"><img class="fb-float" data-logo="facebook" alt=""></div>
-      </div>
-      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026.</p>
-    </section>
-
     <!-- DADOS 10 · RESUMÃO -->
     <section class="slide s-data s-resumo" data-theme="red" data-act="3" data-name="Resumão do ano">
       <div class="layout">
@@ -1229,16 +1208,16 @@ html.static .agent{border-top-color:var(--red)}
     </section>
 
     <!-- 11 PARCERIAS · Ato 4 -->
-    <section class="slide s-parc" data-theme="gray" data-act="4" data-name="Parcerias e homologações">
+    <section class="slide s-parc" data-theme="dark" data-act="4" data-name="Parcerias e homologações">
       <div class="layout">
         <div class="txt">
-          <div class="odo plain" data-odo="12" data-delay="0" data-dur="1000"></div>
-          <h2 class="title a-up" style="--d:300ms">homologações de marcas e associações</h2>
+          <div class="odo plain" data-odo="17" data-delay="0" data-dur="1000"></div>
+          <h2 class="title a-up" style="--d:300ms">parceiros e sócios homologados</h2>
           <div class="seals">
-            <span class="chip chip-dark" style="--d:1900ms">Google Partner</span>
-            <span class="chip chip-dark" style="--d:1980ms">Meta Business Partner</span>
-            <span class="chip chip-dark" style="--d:2060ms">Meta Certified Media Buying</span>
-            <span class="chip chip-dark" style="--d:2140ms">TikTok Gold Partner</span>
+            <span class="chip chip-light" style="--d:1900ms">Google Partner</span>
+            <span class="chip chip-light" style="--d:1980ms">Meta Business Partner</span>
+            <span class="chip chip-light" style="--d:2060ms">Meta Certified Media Buying</span>
+            <span class="chip chip-light" style="--d:2140ms">TikTok Gold Partner</span>
           </div>
           <p class="newline a-fade" style="--d:2200ms"><b>Novo em 2026:</b> ChatGPT Ads, que chegou ao Brasil em agosto e a Motorleads opera ponta a ponta.</p>
         </div>
@@ -1362,10 +1341,25 @@ const CONFIG = {
     { nome: 'Gabriel Carvalho', cargo: 'Channel Sales Manager', foto: null },
     { nome: 'Bruno Estevam', cargo: 'Latam Sales Manager', foto: null }
   ],
+  // [arquivo em assets/parc, nome, bandeira, largura do logo (%), 1 = sócio homologado]. Fonte: motorleads.co (dez/2026)
   homologacoes: [
-    ['Mitsubishi'], ['DFM'], ['Toyota'], ['Suzuki'], ['Royal Enfield'], ['GAC'],
-    ['Bridgestone'], ['Continental'], ['Vipal'], ['Foton'],
-    ['AutoHonda', 'associação'], ['Assocom / Assobens', 'associação']
+    ['mitsubishi', 'Mitsubishi', 'br', 38, 0],
+    ['dfm', 'DFM', 'br', 71, 0],
+    ['toyota', 'Toyota', 'co', 95, 1],
+    ['suzuki', 'Suzuki', 'br', 90, 0],
+    ['royal-enfield', 'Royal Enfield', 'br', 100, 0],
+    ['gac', 'GAC', 'br', 85, 0],
+    ['autohonda', 'AutoHonda', 'br', 66, 0],
+    ['bridgestone', 'Bridgestone', 'br', 100, 0],
+    ['continental', 'Continental', 'br', 92, 0],
+    ['vipal', 'Vipal', 'br', 82, 0],
+    ['foton', 'Foton', 'co', 52, 1],
+    ['rd-station', 'RD Station', 'br', 92, 0],
+    ['nbs', 'NBS', 'br', 59, 0],
+    ['linx', 'Linx', 'br', 51, 0],
+    ['dealernet', 'Dealer.net', 'br', 68, 0],
+    ['microwork', 'MicroWork', 'br', 78, 0],
+    ['assocom-assobens', 'Assocom Assobens', 'br', 79, 0]
   ],
   // Preencha as URLs oficiais; redes sem URL não aparecem.
   redes: [
@@ -1411,8 +1405,8 @@ const CONFIG = {
   }
 
   // Placas de homologação
-  $('#plates').innerHTML = CONFIG.homologacoes.map(([n, t], i) =>
-    `<div class="plate" style="--d:${600 + i * 100}ms">${esc(n)}${t ? `<small>${esc(t)}</small>` : ''}</div>`).join('');
+  $('#plates').innerHTML = CONFIG.homologacoes.map(([f, n, flag, w, socio], i) =>
+    `<div class="selo" style="--d:${500 + i * 70}ms"><span class="selo-top"><i class="selo-m" aria-hidden="true"></i><i class="selo-flag selo-${flag}" role="img" aria-label="${flag === 'co' ? 'Colômbia' : 'Brasil'}"></i></span><span class="selo-logo"><img src="assets/parc/${f}.png" alt="${esc(n)}" style="width:${w}%" loading="lazy" decoding="async"></span><span class="selo-tarja"><span>${socio ? 'Sócio' : 'Parceiro'} homologado</span></span></div>`).join('');
   // Mosaico do time (fotos na pasta "fotos de funcionarios", recortadas no rosto). Publicar só com autorização de imagem.
   $('#mosaic').innerHTML = TEAM_PHOTOS.map((src, i) => `<div class="face" style="--d:${120 + i * 35}ms"><img src="${src}" alt=""></div>`).join('')
     + `<div class="face all" style="--d:${120 + TEAM_PHOTOS.length * 35}ms"><b>e todo o time</b></div>`;
