@@ -819,6 +819,35 @@ html.static .g-aura{opacity:1}
 html.tall .rstats b{font-size:min(11cqw,5cqh)}
 html.tall .rstats span{font-size:max(15px,4cqw)}
 
+/* Leads: carro 2D cruzando a tela (só transform, leve) */
+.s-leads .layout{display:flex!important;flex-direction:column;justify-content:flex-start;padding-top:2cqh}
+.s-leads .mega{font-size:calc(var(--num) * .92)}
+html.tall .s-leads .mega{font-size:min(calc(var(--num) * 1.05), 15.5cqw)}
+.road{position:absolute;left:0;right:0;bottom:calc(var(--pb) + 1cqh);height:24cqh;z-index:3;pointer-events:none;overflow:hidden}
+.car2d{position:absolute;left:0;bottom:3.2cqh;width:max(150px,19cqw);transform:translate3d(-30cqw,0,0);will-change:transform}
+.car2d-svg{display:block;width:100%;height:auto;overflow:visible}
+.is-active .car2d{animation:carRun 1.9s cubic-bezier(.35,.1,.75,.9) 500ms infinite}
+@keyframes carRun{0%{transform:translate3d(-30cqw,0,0)}78%,100%{transform:translate3d(108cqw,0,0)}}
+.is-active .car-body{animation:carBump .16s ease-in-out infinite alternate}
+@keyframes carBump{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+.wheel{transform-box:fill-box;transform-origin:center}
+.is-active .wheel{animation:wheelSpin .22s linear infinite}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+.streaks{position:absolute;right:98%;top:22%;width:70%;height:50%;display:block}
+.streaks i{position:absolute;right:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff);transform-origin:right center}
+.streaks i:nth-child(1){top:8%;width:90%}.streaks i:nth-child(2){top:46%;width:100%}.streaks i:nth-child(3){top:84%;width:70%}
+.is-active .streaks i{animation:streak .24s ease-in-out infinite alternate}
+.streaks i:nth-child(2){animation-delay:.08s!important}.streaks i:nth-child(3){animation-delay:.15s!important}
+@keyframes streak{from{transform:scaleX(.55);opacity:.55}to{transform:scaleX(1);opacity:1}}
+.lane{position:absolute;left:0;right:0;bottom:0;height:3.2cqh;border-top:3px solid rgba(255,255,255,.9);overflow:hidden}
+.lane i{position:absolute;left:0;top:1.3cqh;width:calc(100% + 120px);height:4px;background:repeating-linear-gradient(90deg,#fff 0 38px,transparent 38px 76px);opacity:.75}
+.is-active .lane i{animation:laneRun .18s linear infinite}
+@keyframes laneRun{to{transform:translate3d(-76px,0,0)}}
+html.static .car2d{animation:none!important;transform:translate3d(52cqw,0,0)}
+html.static .car-body,html.static .wheel,html.static .streaks i,html.static .lane i{animation:none!important}
+.stage.paused .car2d,.stage.paused .car-body,.stage.paused .wheel,.stage.paused .streaks i,.stage.paused .lane i{animation-play-state:paused}
+.s-leads .txt{align-self:stretch!important}
+
 /* Modo estático (?estatico=1): tudo pronto, sem animação. Útil para revisão e para gerar imagens. */
 html.static body,html.static .stage *,html.static .stage *::before,html.static .stage *::after{animation:none!important;transition:none!important}
 html.static .speedlines,html.static .warp,html.static .zip,html.static .flag-sweep,html.static .floaty,html.static .car{display:none}
@@ -930,6 +959,35 @@ html.static .agent{border-top-color:var(--red)}
         </div>
       </div>
       <p class="foot">Resultados internos Motorleads, 2026.</p>
+    </section>
+
+    <!-- LEADS GERADOS · Ato 2 -->
+    <section class="slide s-leads" data-theme="red" data-act="2" data-name="Leads gerados">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-click" aria-hidden="true"></i>Leads</p>
+          <p class="mega" data-num="1040710">1.040.710</p>
+          <h2 class="title a-up" style="--d:1500ms">leads gerados no ano</h2>
+        </div>
+      </div>
+      <div class="road" aria-hidden="true">
+        <div class="car2d">
+          <span class="streaks"><i></i><i></i><i></i></span>
+          <svg class="car2d-svg" viewBox="0 0 240 92" aria-hidden="true">
+              <g class="car-body">
+                <path d="M8 66V52q0-7 9-9l44-7 22-19q4-4 10-4h58q8 0 14 6l22 21 36 6q9 2 9 12v9z" fill="#071D2B"/>
+                <path d="M69 36l17-17h31v17zm56-17h25q4 0 7 3l16 14h-48z" fill="#D7D7D5"/>
+                <path d="M8 54h224v5H8z" fill="#fff" opacity=".9"/>
+                <rect x="222" y="46" width="10" height="6" rx="2" fill="#FFE98A"/>
+                <rect x="8" y="46" width="7" height="6" rx="2" fill="#FF0000"/>
+              </g>
+              <g class="wheel" style="--cx:62px"><circle cx="62" cy="68" r="17" fill="#0b0b0b"/><circle cx="62" cy="68" r="10" fill="#fff"/><path d="M62 58v20M52 68h20M55 61l14 14M69 61L55 75" stroke="#071D2B" stroke-width="2.4"/></g>
+              <g class="wheel" style="--cx:182px"><circle cx="182" cy="68" r="17" fill="#0b0b0b"/><circle cx="182" cy="68" r="10" fill="#fff"/><path d="M182 58v20M172 68h20M175 61l14 14M189 61L175 75" stroke="#071D2B" stroke-width="2.4"/></g>
+            </svg>
+        </div>
+        <div class="lane"><i></i></div>
+      </div>
+      <p class="foot">Leads gerados para os clientes, de todos os canais, de 01/01 a 16/12/2026. Resultados internos Motorleads.</p>
     </section>
 
     <!-- 04 VELOCÍMETRO · Ato 2 -->
