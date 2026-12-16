@@ -732,18 +732,18 @@ html.tall .sumgrid{grid-template-columns:1fr 1fr}
 html.tall .sum b{font-size:calc(var(--title) * .95)}
 
 /* Mosaico do time */
-.mosaic{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}
+.mosaic{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%}
 .face{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--gray);transition:transform .7s cubic-bezier(.3,1.3,.5,1),filter .7s ease,box-shadow .7s ease}
 .face img{width:100%;height:100%;object-fit:cover;display:block}
 .is-active .face{animation:faceIn 500ms cubic-bezier(.3,1.4,.5,1) var(--d) both}
 @keyframes faceIn{from{opacity:0;transform:scale(.6)}}
 .mosaic.picking .face:not(.on):not(.all){filter:brightness(.42) saturate(.5);transform:scale(.93)}
 .face.on{transform:scale(1.1);z-index:2;box-shadow:0 0 0 3px var(--red),0 12px 26px rgba(7,29,43,.35)}
-.face.all{background:var(--red);display:grid;place-items:center;text-align:center;padding:6px;grid-column:span 2;aspect-ratio:auto}
+.face.all{background:var(--red);display:grid;place-items:center;text-align:center;padding:6px;grid-column:span 5;aspect-ratio:auto}
 .face.all b{color:#fff;font-size:max(12px,1.3cqw);font-weight:700;line-height:1.15}
 html.wide .s-team .layout{grid-template-columns:.8fr 1.2fr}
 html.tall .mosaic{grid-template-columns:repeat(6,1fr);gap:3px}
-html.tall .face.all{grid-column:span 4}
+html.tall .face.all{grid-column:span 3}
 html.tall .face.all b{font-size:13px}
 
 /* Menu de compartilhar */
@@ -908,6 +908,28 @@ html.static .agent{border-top-color:var(--red)}
         </div>
       </div>
       <p class="foot">Estimativa interna Motorleads: blogs publicados em 2026 no blog da Motorleads e nos blogs dos clientes. Blog da Motorleads: inventário do site novo (01/12/2026) e posts de 08/12/2026.</p>
+    </section>
+
+    <!-- SITES PUBLICADOS · Ato 2 -->
+    <section class="slide s-site s-sites" data-theme="dark" data-act="2" data-name="Sites publicados">
+      <div class="layout">
+        <div class="txt">
+          <p class="kicker a-fade"><i class="bi bi-click" aria-hidden="true"></i>No ar</p>
+          <p class="mega" data-num="140">140</p>
+          <h2 class="title a-up" style="--d:1500ms">sites publicados em 2026</h2>
+        </div>
+        <div class="vis">
+          <span class="emote" style="--d:1500ms" aria-hidden="true">🌐</span>
+          <div class="site-float">
+            <div class="browser a-fade" role="img" aria-label="Exemplo de site publicado">
+              <div class="bbar"><i></i><i></i><i></i><span>motorleads.co</span></div>
+              <img class="site-shot" src="assets/img/70ce8900a6.jpg" alt="">
+            </div>
+            <div class="site-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Resultados internos Motorleads, 2026.</p>
     </section>
 
     <!-- 04 VELOCÍMETRO · Ato 2 -->
@@ -1322,7 +1344,7 @@ html.static .agent{border-top-color:var(--red)}
 // Capas dos reels (um quadro de cada vídeo), embutidas para aparecer mesmo sem a pasta conteudo/
 const REEL_POSTERS = ["assets/img/dc2c51f485.jpg", "assets/img/ab1a65fbdb.jpg", "assets/img/a8f87a8c12.jpg", "assets/img/b6abbbee8f.jpg", "assets/img/34625d380d.jpg", "assets/img/2279116620.jpg", "assets/img/2dea74eef7.jpg", "assets/img/9c58e34955.jpg", "assets/img/99ac549149.jpg", "assets/img/efded4be7f.jpg"];
 // Fotos do time, recortadas em quadrado no rosto
-const TEAM_PHOTOS = ["assets/img/e930e11fa7.jpg", "assets/img/34a9788b42.jpg", "assets/img/24c7cbf155.jpg", "assets/img/d8ec16f97f.jpg", "assets/img/1f6ad5ffc9.jpg", "assets/img/0cf7963b05.jpg", "assets/img/e902f03615.jpg", "assets/img/adb44c97e2.jpg", "assets/img/e34b76b652.jpg", "assets/img/2fdab83994.jpg", "assets/img/5904a64ad7.jpg", "assets/img/54d7a52fb9.jpg", "assets/img/7717fd0dab.jpg", "assets/img/f4ee3fa5c3.jpg", "assets/img/c2113f9ab0.jpg", "assets/img/f4b30192bd.jpg", "assets/img/d4d1f67a11.jpg", "assets/img/cbfb374a0c.jpg", "assets/img/159b177058.jpg", "assets/img/5c65574020.jpg", "assets/img/283f056f94.jpg", "assets/img/d8d618c172.jpg", "assets/img/430042c0fe.jpg", "assets/img/time-24.jpg", "assets/img/time-25.jpg", "assets/img/time-26.jpg"];
+const TEAM_PHOTOS = ["assets/img/e930e11fa7.jpg", "assets/img/34a9788b42.jpg", "assets/img/24c7cbf155.jpg", "assets/img/d8ec16f97f.jpg", "assets/img/1f6ad5ffc9.jpg", "assets/img/0cf7963b05.jpg", "assets/img/e902f03615.jpg", "assets/img/adb44c97e2.jpg", "assets/img/e34b76b652.jpg", "assets/img/2fdab83994.jpg", "assets/img/5904a64ad7.jpg", "assets/img/54d7a52fb9.jpg", "assets/img/7717fd0dab.jpg", "assets/img/f4ee3fa5c3.jpg", "assets/img/c2113f9ab0.jpg", "assets/img/f4b30192bd.jpg", "assets/img/d4d1f67a11.jpg", "assets/img/cbfb374a0c.jpg", "assets/img/159b177058.jpg", "assets/img/5c65574020.jpg", "assets/img/283f056f94.jpg", "assets/img/d8d618c172.jpg", "assets/img/430042c0fe.jpg", "assets/img/time-24.jpg", "assets/img/time-25.jpg", "assets/img/time-26.jpg", "assets/img/time-27.jpg"];
 
 const CONFIG = {
   midiaGerenciada2026Mi: 17.5,   // R$ 17,5 milhões em mídia gerenciada no ano (informado pelo Vitor, dez/2026)   // R$ em milhões, ex.: 15.4 (Alisson). Velocímetro não vai ao ar com estimativa.
