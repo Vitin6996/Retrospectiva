@@ -1407,7 +1407,7 @@ const CONFIG = {
     { nome: 'TikTok', url: null }, { nome: 'Substack', url: null }
   ],
   // Reels exibidos na tela 2 (arquivos na pasta conteudo/, ao lado deste index.html)
-  reels: ['DgaMtr2EnpC', 'DdwTps_BZzJ', 'DeCHjDVh_7N', 'Dc6PAYehJgU', 'DaDY0xJhTQJ', 'DZnFzdhB-Ld', 'DXNPVpAvpge', 'DXppG3wjcgw', 'Dezk7gBBiHZ', 'Df4xv8Vh8kb']
+  reels: []   // os 10 reels antigos (reel-01 a reel-10) saíram do carrossel em 17/12/2026; os arquivos seguem na pasta
     .map((code, i) => ({ code, src: `conteudo/reel-${String(i + 1).padStart(2, '0')}.mp4`, poster: REEL_POSTERS[i] }))
     .concat([
       { code: 'DfIPcjVvQq0', path: 'p', src: 'conteudo/reel-11.mp4', poster: 'assets/img/reel-11.jpg' },
