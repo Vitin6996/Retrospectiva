@@ -1408,7 +1408,16 @@ const CONFIG = {
   ],
   // Reels exibidos na tela 2 (arquivos na pasta conteudo/, ao lado deste index.html)
   reels: ['DgaMtr2EnpC', 'DdwTps_BZzJ', 'DeCHjDVh_7N', 'Dc6PAYehJgU', 'DaDY0xJhTQJ', 'DZnFzdhB-Ld', 'DXNPVpAvpge', 'DXppG3wjcgw', 'Dezk7gBBiHZ', 'Df4xv8Vh8kb']
-    .map((code, i) => ({ code, src: `conteudo/reel-${String(i + 1).padStart(2, '0')}.mp4`, poster: REEL_POSTERS[i] })),
+    .map((code, i) => ({ code, src: `conteudo/reel-${String(i + 1).padStart(2, '0')}.mp4`, poster: REEL_POSTERS[i] }))
+    .concat([
+      { code: 'DfIPcjVvQq0', path: 'p', src: 'conteudo/reel-11.mp4', poster: 'assets/img/reel-11.jpg' },
+      { code: 'DewoE_JPzWw', path: 'p', src: 'conteudo/reel-12.mp4', poster: 'assets/img/reel-12.jpg' },
+      { code: 'DefTJ4WP-g-', path: 'p', src: 'conteudo/reel-13.mp4', poster: 'assets/img/reel-13.jpg' },
+      { code: 'DZNkLDRO5kv', path: 'p', src: 'conteudo/reel-14.mp4', poster: 'assets/img/reel-14.jpg' },
+      { code: 'DQo4m_dgY8n', path: 'reel', src: 'conteudo/reel-15.mp4', poster: 'assets/img/reel-15.jpg' },
+      { code: 'Db9FEl5ID5x', path: 'p', src: null, poster: 'assets/img/reel-16.jpg' },
+      { code: 'DcTm_nKleem', path: 'p', src: null, poster: 'assets/img/reel-17.jpg' }
+    ]),
   utm: 'utm_source=emm&utm_medium=email&utm_campaign=retrospectiva-2026'
 };
 
@@ -1940,8 +1949,8 @@ const CONFIG = {
   const reelBox = reelTrack.parentElement;
   const NR = CONFIG.reels.length;
   reelTrack.innerHTML = [...CONFIG.reels, ...CONFIG.reels].map((r, i) =>
-    `<a class="reel" style="--d:${250 + (i % NR) * 70}ms" href="https://www.instagram.com/reel/${r.code}/" target="_blank" rel="noopener" ${i < NR ? `aria-label="Reel ${i + 1} no Instagram"` : 'aria-hidden="true" tabindex="-1"'}>
-      <img class="reel-poster" src="${r.poster}" alt=""><video data-src="${r.src}" muted loop playsinline preload="none" aria-hidden="true"></video>
+    `<a class="reel" style="--d:${250 + (i % NR) * 70}ms" href="https://www.instagram.com/${r.path || 'reel'}/${r.code}/" target="_blank" rel="noopener" ${i < NR ? `aria-label="Reel ${i + 1} no Instagram"` : 'aria-hidden="true" tabindex="-1"'}>
+      <img class="reel-poster" src="${r.poster}" alt="">${r.src ? `<video data-src="${r.src}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
       <img class="reel-ig" src="${LOGO_IMG.instagram.src}" alt="">
     </a>`).join('');
   const reelVids = $$('video', reelTrack);
