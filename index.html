@@ -70,7 +70,14 @@ html.wide .progress{top:3.4cqh}
 html.wide .topbar{top:5.4cqh}
 .logo{display:inline-block;font-size:15px;height:1.45em;aspect-ratio:9805/1490;background:var(--logo-img) left center/contain no-repeat;flex:none}
 html.wide .topbar .logo{font-size:max(14px,1.3cqw)}
-.tools{display:flex;gap:2px}
+.tools{display:flex;gap:2px;align-items:center}
+.lang-btn{display:inline-flex;align-items:center;height:30px;margin-right:6px;padding:2px;border:1.5px solid color-mix(in srgb,var(--fg) 40%,transparent);border-radius:999px;background:transparent;color:var(--fg);cursor:pointer;font:700 11px/1 Poppins,sans-serif;letter-spacing:.08em;opacity:.92;transition:opacity .2s,border-color .2s}
+.lang-btn:hover{opacity:1;border-color:var(--fg)}
+.lang-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lang-btn span{display:grid;place-items:center;min-width:27px;height:100%;padding:0 6px;border-radius:999px;transition:background .2s,color .2s}
+.lang-btn span.on{background:var(--fg);color:var(--bg)}
+html.wide .lang-btn{height:max(30px,2.3cqw);font-size:max(11px,.9cqw)}
+html.wide .lang-btn span{min-width:max(27px,2.1cqw)}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--fg);cursor:pointer;opacity:.8;transition:opacity .2s, background .2s}
 .icon-btn:hover{opacity:1;background:var(--faint)}
 .icon-btn:focus-visible,.btn:focus-visible,.nav-arrow:focus-visible,.links button:focus-visible,.links a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -877,6 +884,7 @@ html.static .agent{border-top-color:var(--red)}
     <div class="topbar">
       <span class="logo" role="img" aria-label="Motorleads"></span>
       <div class="tools">
+        <button class="lang-btn" type="button" data-action="lang" aria-label="Mudar idioma"><span data-l="pt">PT</span><span data-l="es">ES</span></button>
         <button class="icon-btn" type="button" data-action="pause" aria-label="Pausar ou continuar">
           <svg class="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>
           <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
@@ -1078,7 +1086,7 @@ html.static .agent{border-top-color:var(--red)}
           <h2 class="title-xl a-up" style="--d:1300ms">O novo site da Motorleads</h2>
           <p class="text a-up" style="--d:1400ms">Feito na nossa própria plataforma, a mesma que entregamos aos clientes. 3 idiomas e todos os posts migrados.</p>
           <p class="langs a-fade" style="--d:1400ms">PT · ES · EN</p>
-          <a class="btn btn-dark a-up" style="--d:1500ms" href="https://motorleads.co/" data-utm target="_blank" rel="noopener">Conhecer o site <span aria-hidden="true">→</span></a>
+          <a class="btn btn-dark a-up" style="--d:1500ms" href="https://motorleads.co/" data-es="https://es.motorleads.co/" data-utm target="_blank" rel="noopener">Conhecer o site <span aria-hidden="true">→</span></a>
         </div>
         <div class="vis">
           <span class="emote" style="--d:1500ms" aria-hidden="true">🚀</span>
@@ -1415,8 +1423,106 @@ const CONFIG = {
   const slides = $$('.slide', stage);
   const N = slides.length;
   const BG = { dark: '#071D2B', red: '#FF0000', gray: '#D7D7D5', white: '#FFFFFF' };
-  const fmtMi = v => v < 1 ? 'R$ ' + Math.round(v * 1000).toLocaleString('pt-BR') + ' mil' : 'R$ ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + (v < 2 ? ' milhão' : ' milhões');
+  const fmtMi = v => { const es = LANG === 'es'; return v < 1 ? 'R$ ' + Math.round(v * 1000).toLocaleString('pt-BR') + ' mil' : 'R$ ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + (v < 2 ? (es ? ' millón' : ' milhão') : (es ? ' millones' : ' milhões')); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- Idioma: PT (padrão) e ES ---------- */
+  const ES = {
+    // botões e acessibilidade
+    "Tela anterior": "Pantalla anterior", "Próxima tela": "Pantalla siguiente", "Pausar ou continuar": "Pausar o continuar",
+    "Compartilhar": "Compartir", "Ver de novo": "Ver de nuevo", "Tela": "Pantalla", "Copiar link": "Copiar enlace",
+    // capa
+    "O nosso ano em poucos cliques.": "Nuestro año en pocos clics.", "Começar": "Empezar",
+    "Toque nas laterais para avançar e voltar": "Toca los costados para avanzar y retroceder",
+    "Use as setas ← → do teclado": "Usa las flechas ← → del teclado",
+    // vídeos
+    "Conteúdo em vídeo": "Contenido en video", "Tudo o que a gente criou em 2026": "Todo lo que creamos en 2026", "Reels da Motorleads": "Reels de Motorleads",
+    // blogs, sites, leads
+    "Conteúdo": "Contenido", "blogposts publicados em 2026": "blogposts publicados en 2026",
+    "Criação de conteúdo para nossos clientes para reforçar o SEO, GEO e AEO dos sites feitos na nossa plataforma.": "Creación de contenido para nuestros clientes, para reforzar el SEO, GEO y AEO de los sitios hechos en nuestra plataforma.",
+    "No ar": "En línea", "sites publicados em 2026": "sitios publicados en 2026", "Exemplo de site publicado": "Ejemplo de sitio publicado",
+    "leads gerados no ano": "leads generados en el año", "integrados direto no CRM de cada operação": "integrados directamente al CRM de cada operación",
+    // performance
+    "geridos em mídia no ano de 2026": "gestionados en medios durante 2026",
+    "Google, Meta, TikTok e ChatGPT Ads. Cada real medido até a venda.": "Google, Meta, TikTok y ChatGPT Ads. Cada real medido hasta la venta.",
+    "Novo em 2026:": "Novedad 2026:",
+    "ChatGPT Ads, que chegou ao Brasil em agosto e a Motorleads opera ponta a ponta.": "ChatGPT Ads, que llegó a Brasil en agosto y que Motorleads opera de punta a punta.",
+    // reuniões
+    "Vendas": "Ventas", "reuniões de apresentação comercial para novas concessionárias e revendas": "reuniones de presentación comercial para nuevas concesionarias y agencias",
+    // motorcore
+    "Marco do ano": "Hito del año", "O cérebro da operação: sites, campanhas, IA e atendimento em um só lugar.": "El cerebro de la operación: sitios, campañas, IA y atención en un solo lugar.",
+    "Gestão de Clientes": "Gestión de Clientes", "Gestão de Performance e Mídia": "Gestión de Performance y Medios", "Criação de Sites": "Creación de Sitios", "Gestão de Demandas": "Gestión de Demandas",
+    "E mais todos agentes de atendimento, copy e campanhas, tudo dentro da mesma plataforma, conectando os serviços de ponta a ponta.": "Y además todos los agentes de atención, copy y campañas, todo dentro de la misma plataforma, conectando los servicios de punta a punta.",
+    // mms
+    "A MMS": "La MMS",
+    "Lançamos a segunda versão do nosso dashboard de marketing e vendas, trazendo o custo por venda e ROAS real da operação automotiva, conectando mais CRMs do mercado e trazendo mais indicadores.": "Lanzamos la segunda versión de nuestro dashboard de marketing y ventas, con el costo por venta y el ROAS real de la operación automotriz, conectando más CRMs del mercado y sumando más indicadores.",
+    "dados ilustrativos": "datos ilustrativos", "Custo por venda": "Costo por venta",
+    // novo site
+    "O novo site da Motorleads": "El nuevo sitio de Motorleads",
+    "Feito na nossa própria plataforma, a mesma que entregamos aos clientes. 3 idiomas e todos os posts migrados.": "Hecho en nuestra propia plataforma, la misma que entregamos a los clientes. 3 idiomas y todos los posts migrados.",
+    "Conhecer o site": "Conocer el sitio", "Página inicial do novo site motorleads.co": "Página de inicio del nuevo sitio motorleads.co",
+    // dados
+    "Nosso site em 2026": "Nuestro sitio en 2026", "Nosso site recebeu aproximadamente": "Nuestro sitio recibió aproximadamente",
+    "pessoas passaram por aqui": "personas pasaron por aquí", "cada ponto representa mil pessoas": "cada punto representa mil personas",
+    "De onde vieram": "De dónde vinieron", "E-mail e Google trouxeram a maior parte": "E-mail y Google trajeron la mayor parte",
+    "Curiosidade": "Curiosidad", "visitas vieram de assistentes de IA 🤖": "visitas vinieron de asistentes de IA 🤖",
+    "Do Brasil à América Latina": "De Brasil a América Latina", "pessoas do Brasil no nosso site": "personas de Brasil en nuestro sitio",
+    "E a Colômbia e o México já estão na mesa.": "Y Colombia y México ya están sobre la mesa.", "Colômbia": "Colombia",
+    "visualizações no Instagram": "visualizaciones en Instagram", "aumento de 145,1%": "aumento del 145,1%",
+    "de anúncios · aumento de 337,2%": "de anuncios · aumento del 337,2%", "do orgânico · aumento de 35,3%": "de orgánico · aumento del 35,3%",
+    "aumento de 239,5%": "aumento del 239,5%",
+    "Resumão": "Resumen", "2026 num prato só": "2026 en un solo plato", "visualizações no Instagram e no Facebook": "visualizaciones en Instagram y Facebook",
+    "aumento de 145,4%": "aumento del 145,4%", "de alcance no Instagram": "de alcance en Instagram", "visitas ao site (aproximadamente)": "visitas al sitio (aproximadamente)",
+    "pessoas passaram pelo nosso site": "personas pasaron por nuestro sitio",
+    // flora e eventos
+    "Prêmio HPD 2026 · Honda": "Premio HPD 2026 · Honda", "“A Motorleads faz parte desse prêmio.”": "“Motorleads forma parte de este premio.”",
+    "Sérgio Roveri, diretor": "Sérgio Roveri, director", "da rede Honda no Brasil, segundo a concessionária": "de la red Honda en Brasil, según la concesionaria",
+    "eventos em 2026": "eventos en 2026", "2 deles feitos pela Motorleads. Onde o mercado se encontrou, a gente estava.": "2 de ellos realizados por Motorleads. Donde el mercado se encontró, estuvimos nosotros.",
+    "Las Vegas · 2º ano seguido": "Las Vegas · 2.º año consecutivo", "2º Digital Day": "2.º Digital Day", "sede do TikTok · São Paulo": "sede de TikTok · São Paulo",
+    "17 a 19/08 · São Paulo Expo": "17 al 19/08 · São Paulo Expo", "29/08 a 06/09 · Esteio · RS": "29/08 al 06/09 · Esteio · RS", "9 a 13/11 · São Paulo Expo": "9 al 13/11 · São Paulo Expo",
+    // parcerias
+    "Homologações, recomendações e parcerias": "Homologaciones, recomendaciones y alianzas",
+    "Novos parceiros e renovação dos atuais mostra crescimento na confiança da Motorleads.": "Los nuevos socios y la renovación de los actuales muestran el crecimiento de la confianza en Motorleads.",
+    "Sócio homologado": "Socio homologado", "Parceiro homologado": "Aliado homologado",
+    // time e confraternização
+    "Quem fez": "Quién hizo posible", "acontecer": "",
+    "Por trás de cada número, gente. Um só time. Cliente em primeiro lugar.": "Detrás de cada número, hay personas. Un solo equipo. El cliente primero.",
+    "Fotos do time Motorleads": "Fotos del equipo Motorleads",
+    "Confraternização Motorleads": "Confraternización Motorleads", "Um brinde a 2026 🥂": "Un brindis por 2026 🥂", "Fotos da confraternização da Motorleads": "Fotos de la confraternización de Motorleads",
+    // final
+    "Obrigado": "Gracias", "Para quem vende com a gente.": "Para quienes venden con nosotros.", "Para quem constrói a Motorleads todos os dias.": "Para quienes construyen Motorleads todos los días.",
+    "começa com força total": "arranca con toda la fuerza", "A nossa meta: ajudar você a vender ainda mais.": "Nuestra meta: ayudarte a vender aún más.",
+    "Contagem regressiva para 2027": "Cuenta regresiva para 2027", "dias": "días",
+    "até a virada para 2027 (horário de Brasília)": "hasta el cambio a 2027 (hora de Brasilia)",
+    "Leads que viram venda": "Leads que se convierten en venta", "IA a favor da operação": "IA a favor de la operación", "Dados do clique à venda": "Datos del clic a la venta",
+    // mensagens do script
+    "Link copiado": "Enlace copiado", "Olha a retrospectiva 2026 da Motorleads:": "Mira la retrospectiva 2026 de Motorleads:",
+    "2027 chegou. Bora vender!": "¡Llegó 2027! ¡A vender!", "O vídeo ainda está em produção": "El video aún está en producción",
+    // nomes das telas (leitores de tela)
+    "Capa": "Portada", "Conteúdos em vídeo": "Contenidos en video", "Blogposts publicados": "Blogposts publicados", "Sites publicados": "Sitios publicados",
+    "Leads gerados": "Leads generados", "Reuniões de vendas": "Reuniones de ventas", "A MMS 2": "La MMS 2", "O novo site": "El nuevo sitio",
+    "Visitas ao site": "Visitas al sitio", "Pessoas no site": "Personas en el sitio", "De onde vieram as visitas": "De dónde vinieron las visitas",
+    "Instagram: visualizações": "Instagram: visualizaciones", "Resumão do ano": "Resumen del año", "Flora Motors e o prêmio HPD 2026": "Flora Motors y el premio HPD 2026",
+    "Parcerias e homologações": "Alianzas y homologaciones", "O time": "El equipo", "Confraternização": "Confraternización", "2027 com força total": "2027 con toda la fuerza"
+  };
+  const ES_RE = [[/^Reel (\d+) no Instagram$/, "Reel $1 en Instagram"]];
+  const META_ES = { d: "La retrospectiva Motorleads 2026: nuestro año en pocos clics.", og: "Nuestro año en pocos clics." };
+  const LS_KEY = 'ml-retro-lang';
+  let LANG = (() => {
+    const q = new URLSearchParams(location.search), p = q.get('lang') || q.get('idioma');
+    if (p === 'es' || p === 'pt') return p;
+    let saved = null; try { saved = localStorage.getItem(LS_KEY); } catch (_) {}
+    if (saved === 'es' || saved === 'pt') return saved;
+    return /^es/i.test(navigator.language || '') ? 'es' : 'pt';
+  })();
+  const norm = x => x.replace(/\s+/g, ' ').trim();
+  const trKey = key => {
+    if (LANG !== 'es') return undefined;
+    if (Object.prototype.hasOwnProperty.call(ES, key)) return ES[key];
+    for (const [re, rep] of ES_RE) if (re.test(key)) return key.replace(re, rep);
+    return undefined;
+  };
+  const t = x => { const r = trKey(norm(x)); return r === undefined ? x : r; };
 
   /* ---------- Dados nas telas ---------- */
   const B = CONFIG.blogs;
@@ -1428,7 +1534,7 @@ const CONFIG = {
   $$('[data-bind="leads"]').forEach(e => e.textContent = CONFIG.leads2026 ? '+ ' + CONFIG.leads2026.toLocaleString('pt-BR') + ' leads gerados' : '+ [X] leads gerados');
   $$('[data-bind="periodo"]').forEach(e => e.textContent = CONFIG.periodo2026 || '[a confirmar]');
   $$('[data-bind="vagas"]').forEach(e => e.textContent = CONFIG.vagasAbertas);
-  $$('a[data-utm]').forEach(a => a.href += (a.href.includes('?') ? '&' : '?') + CONFIG.utm);
+  $$('a[data-utm]').forEach(a => { a.dataset.base = a.getAttribute('href'); });   // o href final (com UTM e idioma) é montado em applyLang()
   if ($('#ctaWhats')) $('#ctaWhats').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.whatsappTexto);
   const soc = CONFIG.redes.filter(r => r.url);
   if ($('#socials')) {
@@ -1717,7 +1823,7 @@ const CONFIG = {
     $('.nav-arrow.prev').disabled = idx === 0;
     $('.nav-arrow.next').disabled = idx === N - 1;
     fills.forEach((f, i) => f.style.width = i < idx ? '100%' : i > idx ? '0%' : (dur() ? '0%' : '100%'));
-    live.textContent = `Tela ${idx + 1} de ${N}: ${s.dataset.name}`;
+    live.textContent = `${t('Tela')} ${idx + 1} de ${N}: ${t(s.dataset.name)}`;
     history.replaceState(null, '', '#' + (idx + 1));
     // Google Analytics: registra cada tela vista (funciona quando a tag do GA4 for colada no <head>)
     if (typeof window.gtag === 'function') window.gtag('event', 'retrospectiva_tela', { tela: idx + 1, nome_tela: s.dataset.name });
@@ -1806,7 +1912,7 @@ const CONFIG = {
     const u = k => $(`[data-u="${k}"]`, el);
     const tick2 = () => {
       let t = Math.max(0, Math.floor((target - Date.now()) / 1000));
-      if (t === 0) { el.classList.add('done'); el.nextElementSibling.textContent = '2027 chegou. Bora vender!'; }
+      if (t === 0) { el.classList.add('done'); el.nextElementSibling.textContent = t('2027 chegou. Bora vender!'); }
       const d = Math.floor(t / 86400); t -= d * 86400;
       const h = Math.floor(t / 3600); t -= h * 3600;
       const m = Math.floor(t / 60), sec = t - m * 60;
@@ -1975,15 +2081,19 @@ const CONFIG = {
     <button type="button" data-share="copy" role="menuitem"><span class="cp">🔗</span>Copiar link</button>`;
   stage.appendChild(shareMenu);
   $$('[data-logo]', shareMenu).forEach(i => { i.src = LOGO_IMG[i.dataset.logo].src; });
-  const shareUrl = () => location.href.split('#')[0];
+  const shareUrl = () => {
+    const u = new URL(location.href); u.hash = ''; u.searchParams.delete('idioma');
+    if (LANG === 'es') u.searchParams.set('lang', 'es'); else u.searchParams.delete('lang');
+    return u.toString();
+  };
   function share() { shareMenu.classList.toggle('open'); }
   shareMenu.addEventListener('click', async e => {
     const b = e.target.closest('[data-share]'); if (!b) return;
     e.stopPropagation();
-    const url = shareUrl(), txt = 'Olha a retrospectiva 2026 da Motorleads: ';
+    const url = shareUrl(), txt = t('Olha a retrospectiva 2026 da Motorleads:') + ' ';
     if (b.dataset.share === 'whatsapp') open('https://wa.me/?text=' + encodeURIComponent(txt + url), '_blank', 'noopener');
     else if (b.dataset.share === 'linkedin') open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url), '_blank', 'noopener');
-    else { try { await navigator.clipboard.writeText(url); say('Link copiado'); } catch (_) { say(url); } }
+    else { try { await navigator.clipboard.writeText(url); say(t('Link copiado')); } catch (_) { say(url); } }
     shareMenu.classList.remove('open');
   });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.share-menu,[data-action=share]')) shareMenu.classList.remove('open'); });
@@ -1995,14 +2105,64 @@ const CONFIG = {
     else if (a === 'prev') prevS();
     else if (a === 'replay') go(0);
     else if (a === 'share') share();
+    else if (a === 'lang') setLang(LANG === 'es' ? 'pt' : 'es');
     else if (a === 'pause') { userPaused = !userPaused; applyPause(); }
     else if (a === 'sound') {
-      if (!video) { say('O vídeo ainda está em produção'); return; }
+      if (!video) { say(t('O vídeo ainda está em produção')); return; }
       video.muted = !video.muted; if (!video.muted) video.play().catch(() => {});
       $$('[data-action=sound] span').forEach(s => s.textContent = video.muted ? 'Ativar o som' : 'Som ligado');
     }
   });
   addEventListener('resize', () => window.__setMode());
+
+
+  /* ---------- Troca de idioma (texto, atributos, links e mensagens) ---------- */
+  const textOrig = new WeakMap(), attrOrig = new WeakMap();
+  const META_PT = { d: $('meta[name=description]').content, og: $('meta[property="og:description"]').content };
+  const SKIP = '[data-gauge-value],[data-num],[data-count],[data-odo],[data-u],#live,script,style';
+  function applyLang() {
+    const es = LANG === 'es';
+    document.documentElement.lang = es ? 'es' : 'pt-BR';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) {
+      const p = n.parentElement;
+      if (!p || p.closest(SKIP)) continue;
+      if (!textOrig.has(n)) textOrig.set(n, n.nodeValue);
+      const o = textOrig.get(n), key = norm(o);
+      if (!key) continue;
+      const r = trKey(key);
+      if (r === undefined) { if (n.nodeValue !== o) n.nodeValue = o; continue; }
+      const m = o.match(/^(\s*)[\s\S]*?(\s*)$/);
+      n.nodeValue = m[1] + r + m[2];
+    }
+    $$('[aria-label],img[alt]').forEach(el => ['aria-label', 'alt'].forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      let o = attrOrig.get(el); if (!o) attrOrig.set(el, o = {});
+      if (!(a in o)) o[a] = el.getAttribute(a);
+      const r = trKey(norm(o[a]));
+      el.setAttribute(a, r === undefined ? o[a] : r);
+    }));
+    $('meta[name=description]').content = es ? META_ES.d : META_PT.d;
+    $('meta[property="og:description"]').content = es ? META_ES.og : META_PT.og;
+    $$('a[data-utm]').forEach(a => {
+      const base = es && a.dataset.es ? a.dataset.es : a.dataset.base;
+      a.href = base + (base.includes('?') ? '&' : '?') + CONFIG.utm;
+    });
+    const th = $('.thanks text'); if (th) th.setAttribute('textLength', es ? 546 : 630);   // "Gracias" é mais curto que "Obrigado"
+    const gv = $('[data-gauge-value]');
+    if (gv && CONFIG.midiaGerenciada2026Mi != null && (!gv.closest('.slide').classList.contains('is-active') || $('[data-gauge]').parentElement.classList.contains('maxed'))) gv.textContent = fmtMi(CONFIG.midiaGerenciada2026Mi);
+    const lb = $('.lang-btn');
+    $$('span', lb).forEach(sp => sp.classList.toggle('on', sp.dataset.l === LANG));
+    lb.setAttribute('aria-label', es ? 'Cambiar idioma: Español. Toca para Português' : 'Mudar idioma: Português. Toque para Español');
+    if (idx >= 0) live.textContent = `${t('Tela')} ${idx + 1} de ${N}: ${t(slides[idx].dataset.name)}`;
+  }
+  function setLang(l) {
+    LANG = l;
+    try { localStorage.setItem(LS_KEY, l); } catch (_) {}
+    applyLang();
+  }
+  applyLang();
 
   slides.forEach(s => s.setAttribute('aria-hidden', 'true'));
   const start = parseInt(location.hash.slice(1), 10);
