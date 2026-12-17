@@ -958,7 +958,7 @@ html.static .agent{border-top-color:var(--red)}
           <div class="site-float">
             <div class="browser a-fade" role="img" aria-label="Exemplo de site publicado">
               <div class="bbar"><i></i><i></i><i></i><span>motorleads.co</span></div>
-              <img class="site-shot" src="assets/img/70ce8900a6.jpg" alt="">
+              <img class="site-shot" src="assets/img/70ce8900a6.jpg" data-es="assets/img/site-es.jpg" alt="">
             </div>
             <div class="site-shadow" aria-hidden="true"></div>
           </div>
@@ -1093,7 +1093,7 @@ html.static .agent{border-top-color:var(--red)}
           <div class="site-float">
             <div class="browser a-fade" role="img" aria-label="Página inicial do novo site motorleads.co">
               <div class="bbar"><i></i><i></i><i></i><span>motorleads.co</span></div>
-              <img class="site-shot" src="assets/img/70ce8900a6.jpg" alt="">
+              <img class="site-shot" src="assets/img/70ce8900a6.jpg" data-es="assets/img/site-es.jpg" alt="">
             </div>
             <div class="site-shadow" aria-hidden="true"></div>
           </div>
@@ -2149,6 +2149,7 @@ const CONFIG = {
       const base = es && a.dataset.es ? a.dataset.es : a.dataset.base;
       a.href = base + (base.includes('?') ? '&' : '?') + CONFIG.utm;
     });
+    $$('img[data-es]').forEach(i => { if (!i.dataset.pt) i.dataset.pt = i.getAttribute('src'); i.src = es ? i.dataset.es : i.dataset.pt; });
     const th = $('.thanks text'); if (th) th.setAttribute('textLength', es ? 546 : 630);   // "Gracias" é mais curto que "Obrigado"
     const gv = $('[data-gauge-value]');
     if (gv && CONFIG.midiaGerenciada2026Mi != null && (!gv.closest('.slide').classList.contains('is-active') || $('[data-gauge]').parentElement.classList.contains('maxed'))) gv.textContent = fmtMi(CONFIG.midiaGerenciada2026Mi);
