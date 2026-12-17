@@ -405,7 +405,8 @@ html.tall .s-events .graf{display:none}
 .selo-tarja{position:relative;align-self:flex-start;margin:0 0 1.15em;padding:.52em 1.5em .52em 1.1em;font-size:.92em;font-weight:600;line-height:1.2;white-space:nowrap;isolation:isolate}
 .selo-tarja::before{content:"";position:absolute;inset:0 0 0 -1em;z-index:-1;background:var(--red);transform:skewX(-18.8deg);transform-origin:0 100%}
 .is-active .selo{animation:plateIn 380ms cubic-bezier(.3,1.35,.5,1) var(--d) both}
-html.wide .s-parc .layout{grid-template-columns:.62fr 1.38fr}
+html.wide .s-parc .layout{grid-template-columns:.66fr 1.34fr}
+html.wide .s-parc .title{font-size:calc(var(--title) * .78);overflow-wrap:break-word}
 html.tall .selo{width:calc((100% - 2 * 6px) / 3);font-size:max(6.4px,2.4cqw)}
 html.tall .selo-m{display:none}
 html.tall .selo-top{justify-content:flex-end}
@@ -413,7 +414,6 @@ html.tall .selo-tarja{white-space:normal;padding-right:1em;font-size:.84em}
 html.tall .selo-logo{height:3.7em;padding:.2em .9em .3em}
 html.tall .selo-top{padding-top:.8em}
 html.tall .selo-tarja{margin-bottom:.7em;padding-top:.4em;padding-bottom:.4em}
-html.tall .s-parc .seals,html.tall .s-parc .newline{display:none}
 html.tall .plates{gap:5px}
 
 .plate{position:relative;overflow:hidden;background:#fff;border:1.5px solid var(--navy);min-height:10cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5em;font-size:var(--small);font-weight:700;line-height:1.15}
@@ -430,7 +430,8 @@ html.tall .plates{gap:5px}
 .newline b{color:var(--fg)}
 html.tall .plates{gap:6px}
 html.tall .plate{min-height:42px;font-size:10.5px;padding:4px}
-html.tall .s-parc .odo{font-size:min(16cqw,8cqh)}
+html.tall .s-parc .odo{font-size:min(11cqw,5.4cqh)}
+html.tall .s-parc .title{font-size:min(6.4cqw,3.5cqh)}
 html.tall .seals .chip{font-size:10.5px;min-height:28px;padding:0 .7em}
 
 /* ---------- 12 Time ---------- */
@@ -808,6 +809,9 @@ html.static .g-aura{opacity:1}
 
 /* 812 reuniões: três cartões leves (só opacidade e deslocamento) */
 .s-reun .vis{display:grid;align-items:center}
+.s-reun .layout{grid-template-columns:1fr!important}
+.s-reun .txt{align-self:stretch!important;align-items:center;text-align:center}
+.s-reun .title{max-width:20em}
 .rstats{list-style:none;margin:0;padding:0;display:grid;gap:max(10px,1.4cqh);width:100%;max-width:34em;justify-self:end}
 .rstats li{display:flex;align-items:center;gap:1.6cqw;padding:max(10px,1.5cqh) max(16px,1.8cqw);border:2px solid var(--navy);border-top:6px solid var(--red);background:#fff}
 .rstats b{font-size:calc(var(--num) * .3);line-height:1;color:var(--red);font-weight:800;min-width:2.5ch;flex:none}
@@ -910,7 +914,7 @@ html.static .agent{border-top-color:var(--red)}
     </section>
 
     <!-- 03 BLOGS · Ato 2 -->
-    <section class="slide s-blogs" data-theme="red" data-act="2" data-name="Blogs publicados">
+    <section class="slide s-blogs" data-theme="red" data-act="2" data-name="Blogposts publicados">
       <div class="speedlines" aria-hidden="true"><i style="--x:10%;--y:18%;--w:40%;--t:-.5s"></i><i style="--x:50%;--y:80%;--w:35%;--t:-2.5s"></i><i style="--x:35%;--y:90%;--w:40%;--t:-4s"></i></div>
       <div class="layout">
         <div class="txt">
@@ -919,9 +923,8 @@ html.static .agent{border-top-color:var(--red)}
             <div class="odo boxes count" data-count-bind="blogs.total"></div>
             <span class="emote only-tall" style="--d:1900ms" aria-hidden="true">✍️</span>
           </div>
-          <h2 class="cap a-up" style="--d:1500ms">blogs publicados em 2026</h2>
-          <p class="text a-up" style="--d:1600ms">Somando o blog da Motorleads e os blogs dos nossos clientes.</p>
-          <p class="est a-fade" style="--d:1700ms">*Número estimado.</p>
+          <h2 class="cap a-up" style="--d:1500ms">blogposts publicados em 2026</h2>
+          <p class="text a-up" style="--d:1600ms">Criação de conteúdo para nossos clientes para reforçar o SEO, GEO e AEO dos sites feitos na nossa plataforma.</p>
           <div class="chips only-tall a-up" style="--d:1600ms"><span class="chip chip-light" data-bind="blogs.cliChip">Clientes 450</span><span class="chip chip-dark" data-bind="blogs.mlChip">Motorleads 135</span></div>
         </div>
         <div class="vis only-wide">
@@ -932,7 +935,6 @@ html.static .agent{border-top-color:var(--red)}
           </div>
         </div>
       </div>
-      <p class="foot">Estimativa interna Motorleads: blogs publicados em 2026 no blog da Motorleads e nos blogs dos clientes. Blog da Motorleads: inventário do site novo (01/12/2026) e posts de 08/12/2026.</p>
     </section>
 
     <!-- SITES PUBLICADOS · Ato 2 -->
@@ -954,7 +956,6 @@ html.static .agent{border-top-color:var(--red)}
           </div>
         </div>
       </div>
-      <p class="foot">Resultados internos Motorleads, 2026.</p>
     </section>
 
     <!-- LEADS GERADOS · Ato 2 -->
@@ -962,8 +963,9 @@ html.static .agent{border-top-color:var(--red)}
       <div class="layout">
         <div class="txt">
           <p class="kicker a-fade"><i class="bi bi-click" aria-hidden="true"></i>Leads</p>
-          <p class="mega" data-num="1040710">1.040.710</p>
+          <p class="mega" data-num="1345710">1.345.710</p>
           <h2 class="title a-up" style="--d:1500ms">leads gerados no ano</h2>
+          <p class="text a-up" style="--d:1800ms">integrados direto no CRM de cada operação</p>
         </div>
       </div>
       <div class="road" aria-hidden="true">
@@ -983,7 +985,6 @@ html.static .agent{border-top-color:var(--red)}
         </div>
         <div class="lane"><i></i></div>
       </div>
-      <p class="foot">Leads gerados para os clientes, de todos os canais, de 01/01 a 16/12/2026. Resultados internos Motorleads.</p>
     </section>
 
     <!-- 04 VELOCÍMETRO · Ato 2 -->
@@ -995,13 +996,19 @@ html.static .agent{border-top-color:var(--red)}
           <p class="money" data-gauge-value>R$ 17,5 milhões</p>
           <p class="text" style="color:var(--fg)">geridos em mídia no ano de 2026</p>
           <p class="small">Google, Meta, TikTok e ChatGPT Ads. Cada real medido até a venda.</p>
+          <div class="seals">
+            <span class="chip chip-light" style="--d:1900ms">Google Partner</span>
+            <span class="chip chip-light" style="--d:1980ms">Meta Business Partner</span>
+            <span class="chip chip-light" style="--d:2060ms">Meta Certified Media Buying</span>
+            <span class="chip chip-light" style="--d:2140ms">TikTok Gold Partner</span>
+          </div>
+          <p class="newline a-fade" style="--d:2200ms"><b>Novo em 2026:</b> ChatGPT Ads, que chegou ao Brasil em agosto e a Motorleads opera ponta a ponta.</p>
         </div>
         <div class="vis">
           <span class="emote" style="--d:2400ms" aria-hidden="true">🏁</span>
           <svg class="gauge" viewBox="0 0 320 250" data-gauge aria-hidden="true"></svg>
         </div>
       </div>
-      <p class="foot">Mídia gerenciada: investimento dos clientes administrado pela Motorleads, não faturamento. Período: <span data-bind="periodo">[a confirmar]</span>. Resultados internos Motorleads.</p>
     </section>
 
     <!-- REUNIÕES · Ato 2 -->
@@ -1010,18 +1017,9 @@ html.static .agent{border-top-color:var(--red)}
         <div class="txt">
           <p class="kicker a-fade"><i class="bi bi-experiencia" aria-hidden="true"></i>Vendas</p>
           <p class="mega" data-num="812">812</p>
-          <h2 class="title a-up" style="--d:1500ms">reuniões de vendas realizadas em 2026</h2>
-          <p class="up a-up" style="--d:1700ms">cerca de 3 reuniões por dia útil</p>
-        </div>
-        <div class="vis">
-          <ul class="rstats">
-            <li class="a-up" style="--d:700ms"><b>3,1</b><span>reuniões por dia útil</span></li>
-            <li class="a-up" style="--d:900ms"><b>68</b><span>reuniões por mês, em média</span></li>
-            <li class="a-up" style="--d:1100ms"><b>261</b><span>dias úteis em 2026</span></li>
-          </ul>
+          <h2 class="title a-up" style="--d:1500ms">reuniões de apresentação comercial para novas concessionárias e revendas</h2>
         </div>
       </div>
-      <p class="foot">812 reuniões ÷ 261 dias úteis de 2026 (segunda a sexta, sem descontar feriados) = 3,1 por dia útil; ÷ 12 meses = 68 por mês. Resultados internos Motorleads, 2026.</p>
     </section>
 
     <!-- 05 MOTORCORE · Ato 3 -->
@@ -1037,26 +1035,23 @@ html.static .agent{border-top-color:var(--red)}
         <div class="vis">
           <span class="emote" style="--d:1700ms" aria-hidden="true">🤖</span>
           <div class="agents">
-            <div class="agent" style="--d:1000ms"><b>Bia</b><span>triagem</span></div>
-            <div class="agent" style="--d:1150ms"><b>Estrategista</b><span class="only-wide">agente de IA</span></div>
-            <div class="agent" style="--d:1300ms"><b>Analista</b><span class="only-wide">agente de IA</span></div>
-            <div class="agent" style="--d:1450ms"><b>QA</b><span class="only-wide">agente de IA</span></div>
-            <p class="small more a-fade" style="--d:1600ms">E mais: Copywriter, Designers, Performance e o agente de sites. Decisões importantes passam por aprovação humana.</p>
+            <div class="agent" style="--d:1000ms"><b>Gestão de Clientes</b></div>
+            <div class="agent" style="--d:1150ms"><b>Gestão de Performance e Mídia</b></div>
+            <div class="agent" style="--d:1300ms"><b>Criação de Sites</b></div>
+            <div class="agent" style="--d:1450ms"><b>Gestão de Demandas</b></div>
+            <p class="small more a-fade" style="--d:1600ms">E mais todos agentes de atendimento, copy e campanhas, tudo dentro da mesma plataforma, conectando os serviços de ponta a ponta.</p>
           </div>
         </div>
       </div>
-      <p class="foot">Fonte: post "MotorCore: IA da Motorleads" (11/09/2026).</p>
     </section>
 
     <!-- 06 MMS 2 · Ato 3 -->
-    <section class="slide s-mms" data-theme="gray" data-act="3" data-name="A MMS 2 e o MMS CRM">
+    <section class="slide s-mms" data-theme="gray" data-act="3" data-name="A MMS 2">
       <div class="layout">
         <div class="txt">
           <div class="dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
           <h2 class="mms-title a-up" style="--d:600ms">A MMS <em>2</em></h2>
-          <p class="text a-up" style="--d:700ms"><b>Do clique à nota fiscal:</b> custo por venda e ROAS real, cruzando a nota do DMS com o lead que originou a compra.</p>
-          <p class="text a-up" style="--d:800ms"><b>MMS CRM:</b> um agente de IA por setor.</p>
-          <p class="sectors a-fade" style="--d:900ms">Novos · Seminovos · Oficina · Peças · Acessórios · F&amp;I</p>
+          <p class="text a-up" style="--d:700ms">Lançamos a segunda versão do nosso dashboard de marketing e vendas, trazendo o custo por venda e ROAS real da operação automotiva, conectando mais CRMs do mercado e trazendo mais indicadores.</p>
         </div>
         <div class="vis">
           <div class="panel a-up" style="--d:300ms">
@@ -1073,7 +1068,6 @@ html.static .agent{border-top-color:var(--red)}
           </div>
         </div>
       </div>
-      <p class="foot">Fonte: páginas MMS Dashboard e MMS CRM em motorleads.co. Painel com dados ilustrativos.</p>
     </section>
 
     <!-- 07 SITE NOVO · Ato 3 -->
@@ -1097,7 +1091,6 @@ html.static .agent{border-top-color:var(--red)}
           </div>
         </div>
       </div>
-      <p class="foot">299 posts migrados (190 PT e 109 ES). Fonte: inventário do site novo (01/12/2026).</p>
     </section>
 
     <!-- DADOS 1 · VISITAS -->
@@ -1111,7 +1104,6 @@ html.static .agent{border-top-color:var(--red)}
         </div>
         <div class="vis"><div class="pulse" aria-hidden="true"><i></i><i></i><i></i><span class="bi bi-click"></span></div></div>
       </div>
-      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Valor aproximado: soma dos canais, arredondada pelo GA4.</p>
     </section>
 
     <!-- DADOS 2 · PESSOAS -->
@@ -1126,7 +1118,6 @@ html.static .agent{border-top-color:var(--red)}
           <p class="small a-fade" style="--d:1800ms">cada ponto representa mil pessoas</p>
         </div>
       </div>
-      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Usuários no site.</p>
     </section>
 
     <!-- DADOS 3 · DE ONDE VIERAM -->
@@ -1144,7 +1135,6 @@ html.static .agent{border-top-color:var(--red)}
           <div class="curio a-up" style="--d:1300ms"><small>Curiosidade</small><b data-num="240" data-delay="1300">240</b><span>visitas vieram de assistentes de IA 🤖</span></div>
         </div>
       </div>
-      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Visitas por canal de origem.</p>
     </section>
 
     <!-- DADOS 4 · BRASIL E LATAM -->
@@ -1164,7 +1154,6 @@ html.static .agent{border-top-color:var(--red)}
           </div>
         </div>
       </div>
-      <p class="foot">Google Analytics, 1º jan a 9 dez de 2026. Pessoas por país.</p>
     </section>
 
     <!-- DADOS 5 · INSTAGRAM VISUALIZAÇÕES -->
@@ -1186,7 +1175,6 @@ html.static .agent{border-top-color:var(--red)}
           </div>
         </div>
       </div>
-      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026. Percentuais: aumento informado pela Meta.</p>
     </section>
 
     <!-- DADOS 6 · ALCANCE -->
@@ -1201,7 +1189,6 @@ html.static .agent{border-top-color:var(--red)}
         </div>
         <div class="vis"></div>
       </div>
-      <p class="foot">Meta Insights, 1º jan a 9 dez de 2026. Percentuais: aumento informado pela Meta.</p>
     </section>
 
     <!-- DADOS 10 · RESUMÃO -->
@@ -1218,7 +1205,6 @@ html.static .agent{border-top-color:var(--red)}
           <div class="sum a-up" style="--d:750ms"><b data-num="44" data-suf=" mil" data-delay="750">44 mil</b><span>pessoas passaram pelo nosso site</span></div>
         </div>
       </div>
-      <p class="foot">Google Analytics e Meta Insights, 1º jan a 9 dez de 2026.</p>
     </section>
 
     <!-- 08 FLORA · Ato 4 -->
@@ -1237,7 +1223,6 @@ html.static .agent{border-top-color:var(--red)}
           <p class="small a-fade" style="--d:1500ms">da rede Honda no Brasil, segundo a concessionária</p>
         </div>
       </div>
-      <p class="foot">Prêmio HPD 2026 da Honda Automóveis do Brasil. Top 3 conforme declaração da concessionária. Fonte: post de 29/10/2026.</p>
     </section>
 
     <!-- 10 EVENTOS · Ato 4 -->
@@ -1261,7 +1246,6 @@ html.static .agent{border-top-color:var(--red)}
           </ol>
         </div>
       </div>
-      <p class="foot">Fontes: posts do blog Motorleads de 18/02, 24/02, 28/08, 31/08 e 06/11/2026. Expointer: datas informadas pela Motorleads.</p>
     </section>
 
     <!-- 11 PARCERIAS · Ato 4 -->
@@ -1269,20 +1253,13 @@ html.static .agent{border-top-color:var(--red)}
       <div class="layout">
         <div class="txt">
           <div class="odo plain" data-odo="17" data-delay="0" data-dur="1000"></div>
-          <h2 class="title a-up" style="--d:300ms">parceiros e sócios homologados</h2>
-          <div class="seals">
-            <span class="chip chip-light" style="--d:1900ms">Google Partner</span>
-            <span class="chip chip-light" style="--d:1980ms">Meta Business Partner</span>
-            <span class="chip chip-light" style="--d:2060ms">Meta Certified Media Buying</span>
-            <span class="chip chip-light" style="--d:2140ms">TikTok Gold Partner</span>
-          </div>
-          <p class="newline a-fade" style="--d:2200ms"><b>Novo em 2026:</b> ChatGPT Ads, que chegou ao Brasil em agosto e a Motorleads opera ponta a ponta.</p>
+          <h2 class="title a-up" style="--d:300ms">Homologações, recomendações e parcerias</h2>
+          <p class="newline a-fade" style="--d:1900ms">Novos parceiros e renovação dos atuais mostra crescimento na confiança da Motorleads.</p>
         </div>
         <div class="vis">
           <div class="plates" id="plates"></div>
         </div>
       </div>
-      <p class="foot">Fonte: motorleads.co, dezembro de 2026. ChatGPT Ads no Brasil desde 04/08/2026 (post de 01/09/2026).</p>
     </section>
 
     <!-- 12 TIME · Ato 5 -->
@@ -1292,7 +1269,6 @@ html.static .agent{border-top-color:var(--red)}
           <span class="emote" style="--d:1400ms" aria-hidden="true">🙌</span>
           <h2 class="title-xl a-up">Quem fez <span class="red">2026</span> acontecer</h2>
           <p class="text a-up" style="--d:100ms">Por trás de cada número, gente. Um só time. Cliente em primeiro lugar.</p>
-          <a class="vagas a-up" style="--d:1300ms" href="https://motorleads.co/trabalhe-conosco" data-utm target="_blank" rel="noopener"><span>Vem com a gente: <span data-bind="vagas">4</span> vagas abertas →</span></a>
         </div>
         <div class="vis">
           <div class="mosaic" id="mosaic" aria-label="Fotos do time Motorleads"></div>
@@ -1356,7 +1332,6 @@ html.static .agent{border-top-color:var(--red)}
           </div>
         </div>
       </div>
-      <p class="foot">Visão publicada em Quem somos: ser a principal referência em tecnologia para marketing digital e vendas automotivas nas Américas.</p>
     </section>
 
     <div class="hud" aria-hidden="true">
