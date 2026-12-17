@@ -1407,9 +1407,11 @@ const CONFIG = {
     { nome: 'TikTok', url: null }, { nome: 'Substack', url: null }
   ],
   // Reels exibidos na tela 2 (arquivos na pasta conteudo/, ao lado deste index.html)
-  reels: []   // os 10 reels antigos (reel-01 a reel-10) saíram do carrossel em 17/12/2026; os arquivos seguem na pasta
-    .map((code, i) => ({ code, src: `conteudo/reel-${String(i + 1).padStart(2, '0')}.mp4`, poster: REEL_POSTERS[i] }))
-    .concat([
+  // Carrossel da tela 2, por idioma: PT = os 10 reels originais; ES = os 7 posts novos (5 vídeos + 2 carrosséis de imagem)
+  reels: {
+    pt: ['DgaMtr2EnpC', 'DdwTps_BZzJ', 'DeCHjDVh_7N', 'Dc6PAYehJgU', 'DaDY0xJhTQJ', 'DZnFzdhB-Ld', 'DXNPVpAvpge', 'DXppG3wjcgw', 'Dezk7gBBiHZ', 'Df4xv8Vh8kb']
+      .map((code, i) => ({ code, src: `conteudo/reel-${String(i + 1).padStart(2, '0')}.mp4`, poster: REEL_POSTERS[i] })),
+    es: [
       { code: 'DfIPcjVvQq0', path: 'p', src: 'conteudo/reel-11.mp4', poster: 'assets/img/reel-11.jpg' },
       { code: 'DewoE_JPzWw', path: 'p', src: 'conteudo/reel-12.mp4', poster: 'assets/img/reel-12.jpg' },
       { code: 'DefTJ4WP-g-', path: 'p', src: 'conteudo/reel-13.mp4', poster: 'assets/img/reel-13.jpg' },
@@ -1417,7 +1419,8 @@ const CONFIG = {
       { code: 'DQo4m_dgY8n', path: 'reel', src: 'conteudo/reel-15.mp4', poster: 'assets/img/reel-15.jpg' },
       { code: 'Db9FEl5ID5x', path: 'p', src: null, poster: 'assets/img/reel-16.jpg' },
       { code: 'DcTm_nKleem', path: 'p', src: null, poster: 'assets/img/reel-17.jpg' }
-    ]),
+    ]
+  },
   utm: 'utm_source=emm&utm_medium=email&utm_campaign=retrospectiva-2026'
 };
 
@@ -1947,14 +1950,19 @@ const CONFIG = {
   /* ---------- Vitrine de reels (tela 2) ---------- */
   const reelTrack = $('#reelTrack');
   const reelBox = reelTrack.parentElement;
-  const NR = CONFIG.reels.length;
-  reelTrack.innerHTML = [...CONFIG.reels, ...CONFIG.reels].map((r, i) =>
-    `<a class="reel" style="--d:${250 + (i % NR) * 70}ms" href="https://www.instagram.com/${r.path || 'reel'}/${r.code}/" target="_blank" rel="noopener" ${i < NR ? `aria-label="Reel ${i + 1} no Instagram"` : 'aria-hidden="true" tabindex="-1"'}>
+  let NR = 0, reelVids = [], reelBuilt = null;
+  function buildReels() {
+    const list = CONFIG.reels[LANG] || CONFIG.reels.pt;
+    NR = list.length; reelBuilt = LANG;
+    reelTrack.innerHTML = [...list, ...list].map((r, i) =>
+      `<a class="reel" style="--d:${250 + (i % NR) * 70}ms" href="https://www.instagram.com/${r.path || 'reel'}/${r.code}/" target="_blank" rel="noopener" ${i < NR ? `aria-label="Reel ${i + 1} no Instagram"` : 'aria-hidden="true" tabindex="-1"'}>
       <img class="reel-poster" src="${r.poster}" alt="">${r.src ? `<video data-src="${r.src}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
       <img class="reel-ig" src="${LOGO_IMG.instagram.src}" alt="">
     </a>`).join('');
-  const reelVids = $$('video', reelTrack);
-  reelVids.forEach(v => { v.muted = true; });
+    reelVids = $$('video', reelTrack);
+    reelVids.forEach(v => { v.muted = true; });
+  }
+  buildReels();
   let reelAnim = null, reelOn = false;
   const reelIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
@@ -1976,6 +1984,14 @@ const CONFIG = {
   }
   reelBox.addEventListener('mouseenter', () => { if (reelAnim) reelAnim.pause(); });
   reelBox.addEventListener('mouseleave', () => { if (reelAnim && reelOn && !isPaused()) reelAnim.play(); });
+  function reelsRebuild() {   // troca de idioma: monta a trilha do idioma novo
+    if (reelBuilt === LANG) return;
+    const was = reelOn;
+    if (reelAnim) { reelAnim.cancel(); reelAnim = null; }
+    reelVids.forEach(v => { v.pause(); if (reelIO) reelIO.unobserve(v); });
+    buildReels();
+    if (was) reelsStart();
+  }
   function reelsStop() {
     reelOn = false;
     if (reelAnim) { reelAnim.cancel(); reelAnim = null; }
@@ -2132,6 +2148,7 @@ const CONFIG = {
   function applyLang() {
     const es = LANG === 'es';
     document.documentElement.lang = es ? 'es' : 'pt-BR';
+    reelsRebuild();   // carrossel da tela 2: PT = reels originais, ES = posts novos
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = walker.nextNode())) {
